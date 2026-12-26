@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Spot & Futures PnL + Fee Calculator — BS Free Crypto Tools</title>
+  <meta name="description" content="Free client-side crypto Spot & Futures profit, loss, fee, breakeven, margin ROI, and liquidation calculator with instant PNG Trade Card export.">
+  <meta property="og:title" content="Crypto Spot & Futures PnL + Fee Calculator — BS Free Crypto Tools">
+  <meta property="og:description" content="Free client-side crypto Spot & Futures profit, loss, fee, breakeven, margin ROI, and liquidation calculator with instant PNG Trade Card export.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/pnl-calculator/">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/pnl-calculator/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Crypto Spot & Futures PnL + Fee Calculator",
+  "url": "https://bs-crypto-tools.netlify.app/pnl-calculator/",
+  "description": "Free client-side crypto Spot & Futures profit, loss, fee, breakeven, margin ROI, and liquidation calculator with instant PNG Trade Card export.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <style>
+:root {
+  --bg: #0b0f17;
+  --bg-card: #121826;
+  --bg-elev: #182133;
+  --border: #243047;
+  --border-hi: #334566;
+  --text: #eef2f8;
+  --muted: #93a3bc;
+  --accent: #06b6d4;
+  --accent-hi: #22d3ee;
+  --green: #10b981;
+  --green-bg: rgba(16, 185, 129, 0.12);
+  --red: #ef4444;
+  --red-bg: rgba(239, 68, 68, 0.12);
+  --amber: #f59e0b;
+  --radius: 12px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(11, 15, 23, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand:hover { text-decoration: none; }
+.brand-badge {
+  background: linear-gradient(135deg, #06b6d4, #10b981);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 7px;
+  letter-spacing: 0.04em;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nav a {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav a:hover {
+  background: var(--bg-elev);
+  color: var(--text);
+  text-decoration: none;
+}
+.nav a.active {
+  background: rgba(59, 130, 246, 0.16);
+  color: var(--accent-hi);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+.hero {
+  margin-bottom: 28px;
+}
+.hero h1 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.hero p {
+  color: var(--muted);
+  max-width: 720px;
+  font-size: 1rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 20px;
+  align-items: start;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+@media (max-width: 860px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.card h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+.card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 560px) {
+  .field-grid { grid-template-columns: 1fr; }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+input[type="number"], input[type="text"] {
+  width: 100%;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.98rem;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus {
+  border-color: var(--accent);
+}
+input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.seg-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.seg-btn {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.seg-btn:hover { color: var(--text); border-color: var(--border-hi); }
+.seg-btn.active {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: var(--accent);
+  color: #fff;
+}
+.seg-btn.active-green {
+  background: var(--green-bg);
+  border-color: var(--green);
+  color: #34d399;
+}
+.seg-btn.active-red {
+  background: var(--red-bg);
+  border-color: var(--red);
+  color: #f87171;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.preset-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.preset-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-hi);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { opacity: 0.92; text-decoration: none; }
+.btn-secondary {
+  background: var(--bg-elev);
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-secondary:hover { border-color: var(--border-hi); }
+.btn-emerald {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: var(--green);
+  color: #34d399;
+}
+.btn-emerald:hover { background: rgba(16, 185, 129, 0.28); }
+
+.stat-hero {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.stat-hero .k {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.stat-hero .v {
+  font-family: var(--mono);
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-top: 4px;
+}
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.neu { color: var(--text); }
+
+.stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--bg-elev);
+  border-radius: 8px;
+  border: 1px solid rgba(36, 48, 71, 0.7);
+  gap: 12px;
+}
+.stat-row .k { font-size: 0.86rem; color: var(--muted); }
+.stat-row .v { font-family: var(--mono); font-size: 0.94rem; font-weight: 700; text-align: right; }
+
+.note {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.warn-box {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  display: none;
+}
+
+/* Support Footer */
+.support-panel {
+  margin-top: 42px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.support-panel h2 {
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+.support-panel > p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (max-width: 760px) {
+  .wallet-grid { grid-template-columns: 1fr; }
+}
+.wallet-item {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wallet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.wallet-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-hi);
+}
+.copy-btn {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: var(--accent-hi);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.copy-btn:hover { background: rgba(59, 130, 246, 0.28); }
+.wallet-addr {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text);
+  word-break: break-all;
+}
+.disclaimer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+</style>
+</head>
+<body>
+  
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-badge">BS</span>
+      <span>BS Free Crypto Tools</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Hub</a><a href="/pnl-calculator/" class="active">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a>
+    </nav>
+  </div>
+</header>
+  <main class="container">
+    
+<section class="hero">
+  <h1>Crypto Spot &amp; Futures PnL + Fee Calculator</h1>
+  <p>Calculate exact Net PnL, trading fees, fee-adjusted breakeven, ROI on margin, and estimated liquidation price. Export a clean PNG Trade Card in one click.</p>
+</section>
+
+<div class="grid-2">
+  <section class="card" aria-label="PnL Inputs">
+    <h2>Trade Parameters</h2>
+
+    <div class="seg-group" role="group" aria-label="Market Type">
+      <button type="button" class="seg-btn active" id="modeSpot">Spot</button>
+      <button type="button" class="seg-btn" id="modeFutures">Futures</button>
+    </div>
+
+    <div class="seg-group" id="sideGroup" role="group" aria-label="Trade Side" style="display:none;">
+      <button type="button" class="seg-btn active-green" id="sideLong">Long</button>
+      <button type="button" class="seg-btn" id="sideShort">Short</button>
+    </div>
+
+    <div class="seg-group" role="group" aria-label="Size Input Mode">
+      <button type="button" class="seg-btn active" id="sizeUsd">Size in USD</button>
+      <button type="button" class="seg-btn" id="sizeQty">Size in Qty</button>
+    </div>
+
+    <div class="field">
+      <label for="pairLabel">Trading Pair (Optional, for Trade Card)</label>
+      <input type="text" id="pairLabel" autocomplete="off">
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for="entryPrice">Entry Price (USD)</label>
+        <input type="number" id="entryPrice" step="any" min="0">
+      </div>
+      <div class="field">
+        <label for="exitPrice">Exit Price (USD)</label>
+        <input type="number" id="exitPrice" step="any" min="0">
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for="posSize" id="posSizeLabel">Position Size (USD)</label>
+        <input type="number" id="posSize" step="any" min="0">
+      </div>
+      <div class="field" id="levField" style="display:none;">
+        <label for="leverage">Leverage (1x to 125x)</label>
+        <input type="number" id="leverage" step="1" min="1" max="125">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Quick Exchange Fee Presets</label>
+      <div class="preset-row">
+        <button type="button" class="preset-btn" data-fe="0.1" data-fx="0.1">Binance Spot (0.10%)</button>
+        <button type="button" class="preset-btn" data-fe="0.02" data-fx="0.05">Binance Futures (0.02% / 0.05%)</button>
+        <button type="button" class="preset-btn" data-fe="0.02" data-fx="0.055">Bybit Futures (0.02% / 0.055%)</button>
+        <button type="button" class="preset-btn" data-fe="0" data-fx="0">Zero Fee (0%)</button>
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for="entryFeePct">Entry Fee (%)</label>
+        <input type="number" id="entryFeePct" step="any" min="0">
+      </div>
+      <div class="field">
+        <label for="exitFeePct">Exit Fee (%)</label>
+        <input type="number" id="exitFeePct" step="any" min="0">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="calcBtn">Calculate</button>
+      <button type="button" class="btn btn-secondary" id="resetBtn">Reset</button>
+      <button type="button" class="btn btn-emerald" id="exportCardBtn">Export Trade Card (PNG)</button>
+    </div>
+    <div class="warn-box" id="pnlWarn"></div>
+  </section>
+
+  <section class="card" aria-label="PnL Results">
+    <h2>Trade Summary</h2>
+    <div class="stat-hero">
+      <div class="k">Net Profit / Loss</div>
+      <div class="v neu" id="outNetPnl">--</div>
+    </div>
+    <div class="stat-list">
+      <div class="stat-row"><span class="k">ROI % on Margin</span><span class="v" id="outRoiMargin">--</span></div>
+      <div class="stat-row"><span class="k">Net Return % on Notional</span><span class="v" id="outNetPct">--</span></div>
+      <div class="stat-row"><span class="k">Gross PnL</span><span class="v" id="outGrossPnl">--</span></div>
+      <div class="stat-row"><span class="k">Total Fees (Entry + Exit)</span><span class="v" id="outTotalFees">--</span></div>
+      <div class="stat-row"><span class="k">Fee-Adjusted Breakeven</span><span class="v" id="outBreakeven">--</span></div>
+      <div class="stat-row"><span class="k">Position Notional / Margin</span><span class="v" id="outNotionalMargin">--</span></div>
+      <div class="stat-row"><span class="k">Est. Isolated Liquidation</span><span class="v" id="outLiq">--</span></div>
+    </div>
+    <p class="note">Liquidation estimate assumes isolated margin with a 0.50% maintenance margin rate (excludes funding fees).</p>
+  </section>
+</div>
+<canvas id="tradeCardCanvas" width="1200" height="675" style="display:none;"></canvas>
+    
+<div id="bs-native-sponsor" data-slot="pnl"></div>
+
+<section class="support-panel" aria-label="Support These Free Tools">
+  <h2>Support These Free Tools</h2>
+  <p>100% free, client-side, zero sign-up, and zero tracking. If these calculators help you trade smarter or save on fees, you can support ongoing development with a tip on any network below:</p>
+  <div class="wallet-grid">
+    
+    <div class="wallet-item">
+      <div class="wallet-top">
+        <span class="wallet-label">EVM (ETH / Polygon / Base / Arbitrum / BNB)</span>
+        <button type="button" class="copy-btn" data-copy="0xDAeFa46C6b3097B322c21ff275bca3838A36A29b" id="copyBtn0">Copy</button>
+      </div>
+      <div class="wallet-addr">0xDAeFa46C6b3097B322c21ff275bca3838A36A29b</div>
+    </div>
+    <div class="wallet-item">
+      <div class="wallet-top">
+        <span class="wallet-label">BTC (Native SegWit)</span>
+        <button type="button" class="copy-btn" data-copy="bc1qtnfy5p0hppl8udewk0wqcj4jsgpqcgmwv562f6" id="copyBtn1">Copy</button>
+      </div>
+      <div class="wallet-addr">bc1qtnfy5p0hppl8udewk0wqcj4jsgpqcgmwv562f6</div>
+    </div>
+    <div class="wallet-item">
+      <div class="wallet-top">
+        <span class="wallet-label">SOL (Solana)</span>
+        <button type="button" class="copy-btn" data-copy="5Ci6bW6dz9PYyHaocEzdJepS5PFE9bGDZViE5iw8yyXs" id="copyBtn2">Copy</button>
+      </div>
+      <div class="wallet-addr">5Ci6bW6dz9PYyHaocEzdJepS5PFE9bGDZViE5iw8yyXs</div>
+    </div>
+    <div class="wallet-item">
+      <div class="wallet-top">
+        <span class="wallet-label">Tron (TRC-20)</span>
+        <button type="button" class="copy-btn" data-copy="TJByrW8GohK34x2psex9FFekM8KUdgVhdx" id="copyBtn3">Copy</button>
+      </div>
+      <div class="wallet-addr">TJByrW8GohK34x2psex9FFekM8KUdgVhdx</div>
+    </div>
+  </div>
+  <div id="bs-footer-strip"></div>
+  <div class="disclaimer">
+    <span>Estimates for educational use only, not financial advice.</span>
+    <span>BS Free Crypto Tools &middot; Runs 100% locally in your browser</span>
+  </div>
+</section>
+  </main>
+  <script>
+(function initCopyButtons() {
+  document.querySelectorAll('.copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var addr = btn.getAttribute('data-copy');
+      if (!addr) return;
+      function markCopied() {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function() { btn.textContent = orig; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(markCopied).catch(function() {
+          fallbackCopy(addr);
+          markCopied();
+        });
+      } else {
+        fallbackCopy(addr);
+        markCopied();
+      }
+    });
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+})();
+
+
+(function() {
+  var state = { mode: 'spot', side: 'long', sizeMode: 'usd', lastResult: null };
+
+  var el = {
+    modeSpot: document.getElementById('modeSpot'),
+    modeFutures: document.getElementById('modeFutures'),
+    sideGroup: document.getElementById('sideGroup'),
+    sideLong: document.getElementById('sideLong'),
+    sideShort: document.getElementById('sideShort'),
+    sizeUsd: document.getElementById('sizeUsd'),
+    sizeQty: document.getElementById('sizeQty'),
+    posSizeLabel: document.getElementById('posSizeLabel'),
+    levField: document.getElementById('levField'),
+    pairLabel: document.getElementById('pairLabel'),
+    entryPrice: document.getElementById('entryPrice'),
+    exitPrice: document.getElementById('exitPrice'),
+    posSize: document.getElementById('posSize'),
+    leverage: document.getElementById('leverage'),
+    entryFeePct: document.getElementById('entryFeePct'),
+    exitFeePct: document.getElementById('exitFeePct'),
+    warn: document.getElementById('pnlWarn'),
+    outNetPnl: document.getElementById('outNetPnl'),
+    outRoiMargin: document.getElementById('outRoiMargin'),
+    outNetPct: document.getElementById('outNetPct'),
+    outGrossPnl: document.getElementById('outGrossPnl'),
+    outTotalFees: document.getElementById('outTotalFees'),
+    outBreakeven: document.getElementById('outBreakeven'),
+    outNotionalMargin: document.getElementById('outNotionalMargin'),
+    outLiq: document.getElementById('outLiq')
+  };
+
+  function fmtUsd(n) {
+    var sign = n < 0 ? '-' : '';
+    return sign + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function fmtPrice(n) {
+    if (!isFinite(n)) return '--';
+    var abs = Math.abs(n);
+    var dec = abs >= 1000 ? 2 : abs >= 1 ? 4 : 6;
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: dec });
+  }
+  function fmtSignedUsd(n) {
+    return (n > 0 ? '+' : '') + fmtUsd(n);
+  }
+  function fmtSignedPct(n) {
+    return (n > 0 ? '+' : '') + n.toFixed(2) + '%';
+  }
+
+  function computePnL(p) {
+    var entry = p.entry, exit = p.exit, size = p.size;
+    var lev = p.mode === 'futures' ? Math.min(125, Math.max(1, p.leverage || 1)) : 1;
+    var notionalEntry = p.sizeMode === 'usd' ? size : size * entry;
+    var qty = p.sizeMode === 'usd' ? size / entry : size;
+    var notionalExit = qty * exit;
+    var dir = (p.mode === 'futures' && p.side === 'short') ? -1 : 1;
+    var grossPnl = dir * (exit - entry) * qty;
+    var fe = (p.entryFeePct || 0) / 100;
+    var fx = (p.exitFeePct || 0) / 100;
+    var entryFee = notionalEntry * fe;
+    var exitFee = notionalExit * fx;
+    var totalFees = entryFee + exitFee;
+    var netPnl = grossPnl - totalFees;
+    var margin = notionalEntry / lev;
+    var roiMarginPct = margin > 0 ? (netPnl / margin) * 100 : 0;
+    var netNotionalPct = notionalEntry > 0 ? (netPnl / notionalEntry) * 100 : 0;
+    var breakeven = dir === 1
+      ? entry * (1 + fe) / Math.max(1e-9, (1 - fx))
+      : entry * (1 - fe) / (1 + fx);
+    var liqPrice = null;
+    if (p.mode === 'futures') {
+      var mmr = 0.005;
+      liqPrice = dir === 1
+        ? (lev <= 1 ? 0 : Math.max(0, entry * (1 - (1 / lev) + mmr)))
+        : entry * (1 + (1 / lev) - mmr);
+    }
+    return {
+      mode: p.mode, side: dir === 1 ? 'long' : 'short', lev: lev,
+      entry: entry, exit: exit, qty: qty,
+      notionalEntry: notionalEntry, margin: margin,
+      grossPnl: grossPnl, entryFee: entryFee, exitFee: exitFee, totalFees: totalFees,
+      netPnl: netPnl, roiMarginPct: roiMarginPct, netNotionalPct: netNotionalPct,
+      breakeven: breakeven, liqPrice: liqPrice
+    };
+  }
+
+  function showWarn(msg) {
+    el.warn.textContent = msg;
+    el.warn.style.display = msg ? 'block' : 'none';
+  }
+
+  function clearOutputs() {
+    state.lastResult = null;
+    el.outNetPnl.textContent = '--';
+    el.outNetPnl.className = 'v neu';
+    el.outRoiMargin.textContent = '--';
+    el.outRoiMargin.className = 'v';
+    el.outNetPct.textContent = '--';
+    el.outGrossPnl.textContent = '--';
+    el.outTotalFees.textContent = '--';
+    el.outBreakeven.textContent = '--';
+    el.outNotionalMargin.textContent = '--';
+    el.outLiq.textContent = '--';
+  }
+
+  function calculate() {
+    showWarn('');
+    var entry = parseFloat(el.entryPrice.value);
+    var exit = parseFloat(el.exitPrice.value);
+    var size = parseFloat(el.posSize.value);
+    if (!(entry > 0) || !(exit > 0) || !(size > 0)) {
+      clearOutputs();
+      return;
+    }
+    var levRaw = parseFloat(el.leverage.value);
+    var feRaw = parseFloat(el.entryFeePct.value);
+    var fxRaw = parseFloat(el.exitFeePct.value);
+    if (state.mode === 'futures' && !isNaN(levRaw) && (levRaw < 1 || levRaw > 125)) {
+      showWarn('Leverage must be between 1x and 125x.');
+    }
+    var res = computePnL({
+      mode: state.mode,
+      side: state.side,
+      sizeMode: state.sizeMode,
+      entry: entry,
+      exit: exit,
+      size: size,
+      leverage: isNaN(levRaw) ? 1 : levRaw,
+      entryFeePct: isNaN(feRaw) ? 0 : Math.max(0, feRaw),
+      exitFeePct: isNaN(fxRaw) ? 0 : Math.max(0, fxRaw)
+    });
+    state.lastResult = res;
+    var cls = res.netPnl > 0 ? 'pos' : res.netPnl < 0 ? 'neg' : 'neu';
+    el.outNetPnl.textContent = fmtSignedUsd(res.netPnl);
+    el.outNetPnl.className = 'v ' + cls;
+    el.outRoiMargin.textContent = fmtSignedPct(res.roiMarginPct);
+    el.outRoiMargin.className = 'v ' + cls;
+    el.outNetPct.textContent = fmtSignedPct(res.netNotionalPct);
+    el.outGrossPnl.textContent = fmtSignedUsd(res.grossPnl);
+    el.outTotalFees.textContent = fmtUsd(res.totalFees) + ' (' + fmtUsd(res.entryFee) + ' + ' + fmtUsd(res.exitFee) + ')';
+    el.outBreakeven.textContent = fmtPrice(res.breakeven);
+    el.outNotionalMargin.textContent = fmtUsd(res.notionalEntry) + ' / ' + fmtUsd(res.margin);
+    el.outLiq.textContent = res.liqPrice === null ? 'N/A (Spot)' : fmtPrice(res.liqPrice);
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    el.modeSpot.className = 'seg-btn' + (mode === 'spot' ? ' active' : '');
+    el.modeFutures.className = 'seg-btn' + (mode === 'futures' ? ' active' : '');
+    el.sideGroup.style.display = mode === 'futures' ? 'flex' : 'none';
+    el.levField.style.display = mode === 'futures' ? 'flex' : 'none';
+    calculate();
+  }
+  function setSide(side) {
+    state.side = side;
+    el.sideLong.className = 'seg-btn' + (side === 'long' ? ' active-green' : '');
+    el.sideShort.className = 'seg-btn' + (side === 'short' ? ' active-red' : '');
+    calculate();
+  }
+  function setSizeMode(sm) {
+    state.sizeMode = sm;
+    el.sizeUsd.className = 'seg-btn' + (sm === 'usd' ? ' active' : '');
+    el.sizeQty.className = 'seg-btn' + (sm === 'qty' ? ' active' : '');
+    el.posSizeLabel.textContent = sm === 'usd' ? 'Position Size (USD)' : 'Position Quantity (Coins)';
+    calculate();
+  }
+
+  function exportTradeCard() {
+    if (!state.lastResult) {
+      showWarn('Enter Entry Price, Exit Price, and Position Size first to generate a Trade Card.');
+      return;
+    }
+    var r = state.lastResult;
+    var canvas = document.getElementById('tradeCardCanvas');
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    var isPos = r.netPnl >= 0;
+    var accent = isPos ? '#10b981' : '#ef4444';
+
+    // Dark gradient background
+    var grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#0a0f1c');
+    grad.addColorStop(0.55, '#111827');
+    grad.addColorStop(1, isPos ? '#0b221e' : '#241016');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle grid lines
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+    ctx.lineWidth = 1;
+    for (var x = 60; x < W; x += 60) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (var y = 60; y < H; y += 60) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+
+    // Outer border
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 4;
+    ctx.strokeRect(24, 24, W - 48, H - 48);
+
+    // Header badge & Pair
+    var pairText = (el.pairLabel.value || '').trim().toUpperCase() || 'CRYPTO TRADE';
+    ctx.fillStyle = '#eef2f8';
+    ctx.font = '800 44px system-ui, -apple-system, sans-serif';
+    ctx.fillText(pairText, 64, 112);
+
+    var modeBadge = r.mode === 'futures'
+      ? ('FUTURES  •  ' + r.side.toUpperCase() + '  •  ' + r.lev + 'x')
+      : 'SPOT  •  LONG';
+    ctx.fillStyle = isPos ? 'rgba(16, 185, 129, 0.18)' : 'rgba(239, 68, 68, 0.18)';
+    ctx.fillRect(64, 134, 420, 42);
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(64, 134, 420, 42);
+    ctx.fillStyle = isPos ? '#34d399' : '#f87171';
+    ctx.font = '700 20px system-ui, -apple-system, sans-serif';
+    ctx.fillText(modeBadge, 82, 162);
+
+    // Big ROI & Net PnL
+    ctx.fillStyle = '#93a3bc';
+    ctx.font = '600 22px system-ui, -apple-system, sans-serif';
+    ctx.fillText('NET PNL  /  MARGIN ROI', 64, 244);
+
+    ctx.fillStyle = accent;
+    ctx.font = '800 84px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(fmtSignedPct(r.roiMarginPct), 64, 338);
+
+    ctx.fillStyle = '#eef2f8';
+    ctx.font = '700 42px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(fmtSignedUsd(r.netPnl), 64, 404);
+
+    // Metrics strip
+    var items = [
+      { k: 'ENTRY PRICE', v: fmtPrice(r.entry) },
+      { k: 'EXIT PRICE', v: fmtPrice(r.exit) },
+      { k: 'TOTAL FEES', v: fmtUsd(r.totalFees) },
+      { k: 'BREAKEVEN', v: fmtPrice(r.breakeven) }
+    ];
+    var boxY = 468, boxW = 252, gap = 22;
+    for (var i = 0; i < items.length; i++) {
+      var bx = 64 + i * (boxW + gap);
+      ctx.fillStyle = 'rgba(24, 33, 51, 0.88)';
+      ctx.fillRect(bx, boxY, boxW, 96);
+      ctx.strokeStyle = '#243047';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(bx, boxY, boxW, 96);
+      ctx.fillStyle = '#93a3bc';
+      ctx.font = '600 15px system-ui, -apple-system, sans-serif';
+      ctx.fillText(items[i].k, bx + 18, boxY + 34);
+      ctx.fillStyle = '#eef2f8';
+      ctx.font = '700 26px ui-monospace, Menlo, Consolas, monospace';
+      ctx.fillText(items[i].v, bx + 18, boxY + 74);
+    }
+
+    // Footer credit
+    ctx.fillStyle = '#64748b';
+    ctx.font = '600 18px system-ui, -apple-system, sans-serif';
+    ctx.fillText('BS Free Crypto Tools  •  100% Client-Side PnL Calculator', 64, 622);
+    ctx.textAlign = 'right';
+    ctx.fillText('Educational Estimate Only', W - 64, 622);
+    ctx.textAlign = 'left';
+
+    var link = document.createElement('a');
+    link.download = 'bs-trade-card.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+
+  el.modeSpot.addEventListener('click', function() { setMode('spot'); });
+  el.modeFutures.addEventListener('click', function() { setMode('futures'); });
+  el.sideLong.addEventListener('click', function() { setSide('long'); });
+  el.sideShort.addEventListener('click', function() { setSide('short'); });
+  el.sizeUsd.addEventListener('click', function() { setSizeMode('usd'); });
+  el.sizeQty.addEventListener('click', function() { setSizeMode('qty'); });
+
+  document.querySelectorAll('.preset-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      el.entryFeePct.value = btn.getAttribute('data-fe');
+      el.exitFeePct.value = btn.getAttribute('data-fx');
+      calculate();
+    });
+  });
+
+  ['entryPrice', 'exitPrice', 'posSize', 'leverage', 'entryFeePct', 'exitFeePct'].forEach(function(id) {
+    el[id].addEventListener('input', calculate);
+  });
+  document.getElementById('calcBtn').addEventListener('click', calculate);
+  document.getElementById('exportCardBtn').addEventListener('click', exportTradeCard);
+  document.getElementById('resetBtn').addEventListener('click', function() {
+    ['pairLabel', 'entryPrice', 'exitPrice', 'posSize', 'leverage', 'entryFeePct', 'exitFeePct'].forEach(function(id) {
+      el[id].value = '';
+    });
+    showWarn('');
+    clearOutputs();
+  });
+})();
+</script>
+<script src="/assets/monetize.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live BTC &amp; ETH Fee Calculator + Market Pulse — BS Free Crypto Tools</title>
+  <meta name="description" content="Convert live Bitcoin sat/vB and Ethereum Gwei into exact USD costs for standard sends, ERC-20 transfers, and DEX swaps, plus live Crypto Fear &amp; Greed Market Pulse.">
+  <meta property="og:title" content="Live BTC &amp; ETH Fee Calculator + Market Pulse">
+  <meta property="og:description" content="Exact USD transfer &amp; swap fees from live mempool.space, Ethereum RPC, and DefiLlama public endpoints.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/gas-fee-calculator/">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/gas-fee-calculator/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Live BTC & ETH Fee Calculator + Market Pulse",
+  "url": "https://bs-crypto-tools.netlify.app/gas-fee-calculator/",
+  "description": "Convert live Bitcoin sat/vB and Ethereum Gwei into exact USD costs for standard sends, ERC-20 transfers, and DEX swaps, plus live Crypto Fear & Greed Market Pulse.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <style>
+:root {
+  --bg: #0b0f17;
+  --bg-card: #121826;
+  --bg-elev: #182133;
+  --border: #243047;
+  --border-hi: #334566;
+  --text: #eef2f8;
+  --muted: #93a3bc;
+  --accent: #06b6d4;
+  --accent-hi: #22d3ee;
+  --green: #10b981;
+  --green-bg: rgba(16, 185, 129, 0.12);
+  --red: #ef4444;
+  --red-bg: rgba(239, 68, 68, 0.12);
+  --amber: #f59e0b;
+  --radius: 12px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 15, 23, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+.brand:hover { text-decoration: none; }
+.brand-badge {
+  background: linear-gradient(135deg, #06b6d4, #10b981);
+  color: #061018; font-size: 0.78rem; font-weight: 800; padding: 4px 8px; border-radius: 7px; letter-spacing: 0.04em;
+}
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav a { color: var(--muted); font-size: 0.88rem; font-weight: 500; padding: 7px 11px; border-radius: 8px; transition: background 0.15s, color 0.15s; }
+.nav a:hover { background: var(--bg-elev); color: var(--text); text-decoration: none; }
+.nav a.active { background: rgba(6, 182, 212, 0.16); color: var(--accent-hi); border: 1px solid rgba(34, 211, 238, 0.35); }
+.container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }
+.hero { margin-bottom: 26px; }
+.hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+.hero p { color: var(--muted); max-width: 760px; font-size: 0.98rem; }
+.grid-2 { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 20px; align-items: start; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.card h2 { font-size: 1.08rem; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+.card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 8px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.field label { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+input[type="number"], input[type="text"] {
+  width: 100%; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px;
+  color: var(--text); font-family: var(--mono); font-size: 0.96rem; padding: 10px 12px; outline: none; transition: border-color 0.15s;
+}
+input:focus { border-color: var(--accent); }
+.seg-group { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.seg-btn {
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
+  font-family: var(--font); font-size: 0.83rem; font-weight: 600; padding: 8px 13px; border-radius: 8px; cursor: pointer;
+}
+.seg-btn:hover { color: var(--text); border-color: var(--border-hi); }
+.seg-btn.active { background: rgba(6, 182, 212, 0.2); border-color: var(--accent); color: #fff; }
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.preset-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  font-size: 0.78rem; font-weight: 600; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+.preset-btn:hover { border-color: var(--accent); color: var(--accent-hi); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: var(--font); font-size: 0.88rem; font-weight: 700; padding: 10px 16px;
+  border-radius: 9px; border: 1px solid transparent; cursor: pointer; transition: opacity 0.15s, background 0.15s;
+}
+.btn-primary { background: linear-gradient(135deg, #06b6d4, #10b981); color: #061018; }
+.btn-primary:hover { opacity: 0.92; text-decoration: none; }
+.btn-secondary { background: var(--bg-elev); border-color: var(--border); color: var(--text); }
+.btn-secondary:hover { border-color: var(--border-hi); }
+.btn-emerald { background: rgba(16, 185, 129, 0.16); border-color: var(--green); color: #34d399; }
+.btn-emerald:hover { background: rgba(16, 185, 129, 0.26); }
+.stat-hero { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+.stat-hero .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-hero .v { font-family: var(--mono); font-size: 1.68rem; font-weight: 800; margin-top: 4px; }
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.warn { color: var(--amber); }
+.neu { color: var(--text); }
+.stat-list { display: flex; flex-direction: column; gap: 10px; }
+.stat-row {
+  display: flex; justify-content: space-between; align-items: center; padding: 10px 12px;
+  background: var(--bg-elev); border-radius: 8px; border: 1px solid rgba(36, 48, 71, 0.75); gap: 12px;
+}
+.stat-row .k { font-size: 0.85rem; color: var(--muted); }
+.stat-row .v { font-family: var(--mono); font-size: 0.92rem; font-weight: 700; text-align: right; }
+.note { font-size: 0.81rem; color: var(--muted); margin-top: 10px; }
+.status-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 18px; font-size: 0.84rem;
+}
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 7px; }
+.status-dot.loading { background: var(--amber); }
+.status-dot.offline { background: var(--red); }
+.pulse-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 720px) { .pulse-box { grid-template-columns: 1fr; } }
+.pulse-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.pulse-item .k { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.pulse-item .v { font-family: var(--mono); font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
+.pulse-item .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.bar-wrap { margin: 14px 0; }
+.bar-track { height: 12px; border-radius: 999px; background: #0f172a; border: 1px solid var(--border); overflow: hidden; display: flex; }
+.bar-circ { background: #10b981; height: 100%; transition: width 0.2s; }
+.bar-unlock { background: #f59e0b; height: 100%; transition: width 0.2s; }
+.bar-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--muted); margin-top: 7px; }
+.bar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot-c { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+.dot-u { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
+.dot-l { width: 8px; height: 8px; border-radius: 50%; background: #334155; }
+.support-panel { margin-top: 40px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.support-panel h2 { font-size: 1.06rem; margin-bottom: 6px; }
+.support-panel > p { font-size: 0.87rem; color: var(--muted); margin-bottom: 16px; }
+.wallet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 760px) { .wallet-grid { grid-template-columns: 1fr; } }
+.wallet-item { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.wallet-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.wallet-label { font-size: 0.8rem; font-weight: 700; color: var(--accent-hi); }
+.copy-btn {
+  background: rgba(6, 182, 212, 0.14); border: 1px solid rgba(34, 211, 238, 0.35); color: var(--accent-hi);
+  font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(6, 182, 212, 0.25); }
+.wallet-addr { font-family: var(--mono); font-size: 0.78rem; color: var(--text); word-break: break-all; }
+.disclaimer {
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+}
+.tool-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: border-color 0.15s, transform 0.15s; }
+.tool-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tool-tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--accent-hi);
+  background: rgba(6, 182, 212, 0.13); border: 1px solid rgba(34, 211, 238, 0.3);
+  padding: 3px 8px; border-radius: 6px; margin-bottom: 10px; font-family: var(--mono);
+}
+.tool-card p { color: var(--muted); font-size: 0.89rem; }
+.pill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+@media (max-width: 800px) { .pill-grid { grid-template-columns: 1fr; } }
+.pill-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.pill-box h3 { font-size: 0.94rem; margin-bottom: 5px; }
+.pill-box p { font-size: 0.84rem; color: var(--muted); }
+</style>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-badge">BS</span>
+      <span>BS Free Crypto Tools</span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/" class="active">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a></nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Live BTC &amp; ETH Fee Calculator + Market Pulse</h1>
+    <p>Check exact USD transaction costs for Bitcoin sends, ETH transfers, ERC-20 tokens, and DEX swaps using free public endpoints. Override any fee rate or price manually at any time. Strictly informational.</p>
+  </section>
+
+  <div class="status-bar" aria-live="polite">
+    <div><span class="status-dot loading" id="liveDot"></span><span id="liveStatus">Fetching live fees, prices, and Market Pulse...</span></div>
+    <button type="button" class="btn btn-secondary" id="refreshBtn" style="padding:6px 12px;font-size:0.8rem;">Refresh Live Data</button>
+  </div>
+
+  <section class="pulse-box" aria-label="Live Prices and Market Pulse">
+    <div class="pulse-item">
+      <div class="k">Bitcoin (BTC / USD)</div>
+      <div class="v neu" id="pulseBtc">--</div>
+      <div class="sub" id="pulseBtcFee">Mempool: -- sat/vB</div>
+    </div>
+    <div class="pulse-item">
+      <div class="k">Ethereum (ETH / USD)</div>
+      <div class="v neu" id="pulseEth">--</div>
+      <div class="sub" id="pulseEthGas">Gas: -- Gwei</div>
+    </div>
+    <div class="pulse-item">
+      <div class="k">Crypto Fear &amp; Greed Index (Info Only)</div>
+      <div class="v neu" id="pulseFng">--</div>
+      <div class="sub" id="pulseFngSub">Source: alternative.me</div>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <section class="card" aria-label="Fee Rate and Price Inputs">
+      <h2>Fee Rates &amp; Manual Overrides</h2>
+      <div class="field-grid">
+        <div class="field">
+          <label for="inBtcPrice">BTC Price (USD)</label>
+          <input type="number" id="inBtcPrice" step="any" min="0">
+        </div>
+        <div class="field">
+          <label for="inEthPrice">ETH Price (USD)</label>
+          <input type="number" id="inEthPrice" step="any" min="0">
+        </div>
+      </div>
+
+      <h3 style="margin-top:6px;color:var(--accent-hi);">Bitcoin Fee Tiers (sat/vB)</h3>
+      <div class="field-grid">
+        <div class="field">
+          <label for="inBtcFast">Fastest / Next Block (sat/vB)</label>
+          <input type="number" id="inBtcFast" step="any" min="0">
+        </div>
+        <div class="field">
+          <label for="inBtcHalf">30-Minute Target (sat/vB)</label>
+          <input type="number" id="inBtcHalf" step="any" min="0">
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="inBtcHour">1-Hour Economy (sat/vB)</label>
+          <input type="number" id="inBtcHour" step="any" min="0">
+        </div>
+        <div class="field">
+          <label for="inCustomVb">Custom BTC Size (vBytes)</label>
+          <input type="number" id="inCustomVb" step="1" min="1" value="140">
+        </div>
+      </div>
+
+      <h3 style="margin-top:6px;color:var(--accent-hi);">Ethereum Gas (Gwei)</h3>
+      <div class="field-grid">
+        <div class="field">
+          <label for="inEthGwei">ETH Gas Price (Gwei)</label>
+          <input type="number" id="inEthGwei" step="any" min="0">
+        </div>
+        <div class="field">
+          <label for="inCustomGas">Custom EVM Gas Limit (units)</label>
+          <input type="number" id="inCustomGas" step="1000" min="21000" value="120000">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="applyFallbackBtn">Load Typical Baseline</button>
+        <button type="button" class="btn btn-secondary" id="resetBtn">Clear Inputs</button>
+      </div>
+      <p class="note">Public data sources: <code>mempool.space</code>, <code>coins.llama.fi</code>, public Ethereum RPC, and <code>api.alternative.me</code>. All math runs locally in your browser.</p>
+    </section>
+
+    <div>
+      <section class="card" aria-label="Estimated Transaction Costs">
+        <h2>Estimated Transaction Costs (USD)</h2>
+
+        <h3 style="color:var(--accent-hi);margin-bottom:10px;">Bitcoin On-Chain</h3>
+        <div class="stat-list" style="margin-bottom:16px;">
+          <div class="stat-row">
+            <span class="k">BTC Standard Send (140 vB &middot; Fastest)</span>
+            <span class="v pos" id="outBtcStdFast">--</span>
+          </div>
+          <div class="stat-row">
+            <span class="k">BTC Standard Send (140 vB &middot; 30-Min)</span>
+            <span class="v neu" id="outBtcStdHalf">--</span>
+          </div>
+          <div class="stat-row">
+            <span class="k">BTC Standard Send (140 vB &middot; 1-Hour)</span>
+            <span class="v neu" id="outBtcStdHour">--</span>
+          </div>
+          <div class="stat-row">
+            <span class="k">BTC Fast / Multi-Input Send (225 vB &middot; Fastest)</span>
+            <span class="v neu" id="outBtcFast225">--</span>
+          </div>
+          <div class="stat-row">
+            <span class="k">Custom BTC TX (<span id="lblCustomVb">140</span> vB &middot; Fastest)</span>
+            <span class="v neu" id="outBtcCustom">--</span>
+          </div>
+        </div>
+
+        <h3 style="color:var(--accent-hi);margin-bottom:10px;">Ethereum Mainnet</h3>
+        <div class="stat-list">
+          <div class="stat-row">
+            <span class="k">ETH Native Transfer (21,000 gas)</span>
+            <span class="v pos" id="outEthTransfer">--</span>
+          </div>
+          <div class="stat-row">
+            <span class="k">ERC-20 Token Transfer (65,000 gas)</span>
+            <span class="v neu" id="outErc20">--</span>
+          </div>
+          <div class="stat-row">
+            <span class="k">DEX Swap (180,000 gas)</span>
+            <span class="v neu" id="outDexSwap">--</span>
+          </div>
+          <div class="stat-row">
+            <span class="k">Custom EVM TX (<span id="lblCustomGas">120,000</span> gas)</span>
+            <span class="v neu" id="outEthCustom">--</span>
+          </div>
+        </div>
+        <p class="note" id="lastUpdated">Waiting for live feed or manual input.</p>
+      </section>
+
+      <div id="bs-native-sponsor" data-slot="gas"></div>
+    </div>
+  </div>
+
+  <section class="support-panel" aria-label="Support These Free Tools">
+  <h2>Support These Free Tools</h2>
+  <p>100% free, client-side, zero sign-up, and zero tracking. If these calculators help you trade smarter or save on fees, you can support ongoing development with a tip on any network below:</p>
+  <div class="wallet-grid">
+    <div class="wallet-item"><div class="wallet-top"><span class="wallet-label">EVM (ETH / Polygon / Base / Arbitrum / BNB)</span><button type="button" class="copy-btn" data-copy="0xDAeFa46C6b3097B322c21ff275bca3838A36A29b" id="copyBtn0">Copy</button></div><div class="wallet-addr">0xDAeFa46C6b3097B322c21ff275bca3838A36A29b</div></div>
+    <div class="wallet-item"><div class="wallet-top"><span class="wallet-label">BTC (Native SegWit)</span><button type="button" class="copy-btn" data-copy="bc1qtnfy5p0hppl8udewk0wqcj4jsgpqcgmwv562f6" id="copyBtn1">Copy</button></div><div class="wallet-addr">bc1qtnfy5p0hppl8udewk0wqcj4jsgpqcgmwv562f6</div></div>
+    <div class="wallet-item"><div class="wallet-top"><span class="wallet-label">SOL (Solana)</span><button type="button" class="copy-btn" data-copy="5Ci6bW6dz9PYyHaocEzdJepS5PFE9bGDZViE5iw8yyXs" id="copyBtn2">Copy</button></div><div class="wallet-addr">5Ci6bW6dz9PYyHaocEzdJepS5PFE9bGDZViE5iw8yyXs</div></div>
+    <div class="wallet-item"><div class="wallet-top"><span class="wallet-label">TRON (TRC-20)</span><button type="button" class="copy-btn" data-copy="TJByrW8GohK34x2psex9FFekM8KUdgVhdx" id="copyBtn3">Copy</button></div><div class="wallet-addr">TJByrW8GohK34x2psex9FFekM8KUdgVhdx</div></div>
+  </div>
+  <div id="bs-footer-strip"></div>
+  <div class="disclaimer">
+    <span>Informational &amp; mathematical tools only — not financial, investment, or trading advice.</span>
+    <span>Contact &amp; Sponsors: <a href="https://github.com/bsgptlab/crypto-tools-lab/issues">GitHub Issues</a></span>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var ids = ["inBtcPrice","inEthPrice","inBtcFast","inBtcHalf","inBtcHour","inCustomVb","inEthGwei","inCustomGas"];
+  var el = {};
+  ids.forEach(function(id){ el[id] = document.getElementById(id); });
+
+  function num(input) {
+    var v = parseFloat(input.value);
+    return isFinite(v) && v >= 0 ? v : NaN;
+  }
+  function fmtUsd(n) {
+    if (!isFinite(n)) return "--";
+    var dec = n < 0.1 ? 4 : n < 10 ? 3 : 2;
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: dec });
+  }
+  function fmtCoin(n, sym) {
+    if (!isFinite(n)) return "";
+    return " (" + n.toFixed(6) + " " + sym + ")";
+  }
+  function calcBtcCost(vb, satVb, btcPrice) {
+    if (!isFinite(vb) || !isFinite(satVb) || !isFinite(btcPrice)) return null;
+    var btc = (vb * satVb) / 1e8;
+    return { btc: btc, usd: btc * btcPrice };
+  }
+  function calcEthCost(gasUnits, gwei, ethPrice) {
+    if (!isFinite(gasUnits) || !isFinite(gwei) || !isFinite(ethPrice)) return null;
+    var eth = (gasUnits * gwei) / 1e9;
+    return { eth: eth, usd: eth * ethPrice };
+  }
+
+  function render() {
+    var btcP = num(el.inBtcPrice);
+    var ethP = num(el.inEthPrice);
+    var fast = num(el.inBtcFast);
+    var half = num(el.inBtcHalf);
+    var hour = num(el.inBtcHour);
+    var cVb = num(el.inCustomVb);
+    var gwei = num(el.inEthGwei);
+    var cGas = num(el.inCustomGas);
+
+    document.getElementById("lblCustomVb").textContent = isFinite(cVb) ? Math.round(cVb).toLocaleString("en-US") : "--";
+    document.getElementById("lblCustomGas").textContent = isFinite(cGas) ? Math.round(cGas).toLocaleString("en-US") : "--";
+
+    var b1 = calcBtcCost(140, fast, btcP);
+    var b2 = calcBtcCost(140, half, btcP);
+    var b3 = calcBtcCost(140, hour, btcP);
+    var b4 = calcBtcCost(225, fast, btcP);
+    var b5 = calcBtcCost(cVb, fast, btcP);
+
+    document.getElementById("outBtcStdFast").textContent = b1 ? fmtUsd(b1.usd) + fmtCoin(b1.btc, "BTC") : "--";
+    document.getElementById("outBtcStdHalf").textContent = b2 ? fmtUsd(b2.usd) + fmtCoin(b2.btc, "BTC") : "--";
+    document.getElementById("outBtcStdHour").textContent = b3 ? fmtUsd(b3.usd) + fmtCoin(b3.btc, "BTC") : "--";
+    document.getElementById("outBtcFast225").textContent = b4 ? fmtUsd(b4.usd) + fmtCoin(b4.btc, "BTC") : "--";
+    document.getElementById("outBtcCustom").textContent = b5 ? fmtUsd(b5.usd) + fmtCoin(b5.btc, "BTC") : "--";
+
+    var e1 = calcEthCost(21000, gwei, ethP);
+    var e2 = calcEthCost(65000, gwei, ethP);
+    var e3 = calcEthCost(180000, gwei, ethP);
+    var e4 = calcEthCost(cGas, gwei, ethP);
+
+    document.getElementById("outEthTransfer").textContent = e1 ? fmtUsd(e1.usd) + fmtCoin(e1.eth, "ETH") : "--";
+    document.getElementById("outErc20").textContent = e2 ? fmtUsd(e2.usd) + fmtCoin(e2.eth, "ETH") : "--";
+    document.getElementById("outDexSwap").textContent = e3 ? fmtUsd(e3.usd) + fmtCoin(e3.eth, "ETH") : "--";
+    document.getElementById("outEthCustom").textContent = e4 ? fmtUsd(e4.usd) + fmtCoin(e4.eth, "ETH") : "--";
+  }
+
+  function fetchEthGas() {
+    var body = JSON.stringify({ jsonrpc: "2.0", method: "eth_gasPrice", params: [], id: 1 });
+    var opts = { method: "POST", headers: { "Content-Type": "application/json" }, body: body };
+    return fetch("https://ethereum-rpc.publicnode.com", opts)
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (d && d.result) return parseInt(d.result, 16) / 1e9;
+        throw new Error("no result");
+      })
+      .catch(function(){
+        return fetch("https://cloudflare-eth.com", opts)
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            if (d && d.result) return parseInt(d.result, 16) / 1e9;
+            throw new Error("fallback failed");
+          });
+      });
+  }
+
+  function loadLive() {
+    var dot = document.getElementById("liveDot");
+    var st = document.getElementById("liveStatus");
+    dot.className = "status-dot loading";
+    st.textContent = "Fetching live fees, prices, and Market Pulse...";
+
+    var pMempool = fetch("https://mempool.space/api/v1/fees/recommended").then(function(r){ return r.json(); });
+    var pPrices = fetch("https://coins.llama.fi/prices/current/coingecko:bitcoin,coingecko:ethereum").then(function(r){ return r.json(); });
+    var pGas = fetchEthGas();
+    var pFng = fetch("https://api.alternative.me/fng/?limit=1").then(function(r){ return r.json(); });
+
+    Promise.allSettled([pMempool, pPrices, pGas, pFng]).then(function(res){
+      var okCount = 0;
+
+      if (res[0].status === "fulfilled" && res[0].value && typeof res[0].value.fastestFee === "number") {
+        var m = res[0].value;
+        el.inBtcFast.value = m.fastestFee;
+        el.inBtcHalf.value = m.halfHourFee;
+        el.inBtcHour.value = m.hourFee;
+        document.getElementById("pulseBtcFee").textContent = "Mempool: " + m.fastestFee + " / " + m.halfHourFee + " / " + m.hourFee + " sat/vB";
+        okCount++;
+      }
+      if (res[1].status === "fulfilled" && res[1].value && res[1].value.coins) {
+        var c = res[1].value.coins;
+        if (c["coingecko:bitcoin"] && c["coingecko:bitcoin"].price) {
+          var bp = c["coingecko:bitcoin"].price;
+          el.inBtcPrice.value = bp.toFixed(2);
+          document.getElementById("pulseBtc").textContent = "$" + bp.toLocaleString("en-US", { maximumFractionDigits: 2 });
+        }
+        if (c["coingecko:ethereum"] && c["coingecko:ethereum"].price) {
+          var ep = c["coingecko:ethereum"].price;
+          el.inEthPrice.value = ep.toFixed(2);
+          document.getElementById("pulseEth").textContent = "$" + ep.toLocaleString("en-US", { maximumFractionDigits: 2 });
+        }
+        okCount++;
+      }
+      if (res[2].status === "fulfilled" && isFinite(res[2].value)) {
+        var g = Math.max(0.01, res[2].value);
+        el.inEthGwei.value = g.toFixed(2);
+        document.getElementById("pulseEthGas").textContent = "Gas: " + g.toFixed(2) + " Gwei";
+        okCount++;
+      }
+      if (res[3].status === "fulfilled" && res[3].value && res[3].value.data && res[3].value.data[0]) {
+        var f = res[3].value.data[0];
+        var fEl = document.getElementById("pulseFng");
+        fEl.textContent = f.value + " / 100 (" + f.value_classification + ")";
+        var fv = parseInt(f.value, 10);
+        fEl.className = "v " + (fv >= 60 ? "pos" : fv <= 35 ? "neg" : "warn");
+        var ts = f.timestamp ? new Date(parseInt(f.timestamp, 10) * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "Latest";
+        document.getElementById("pulseFngSub").textContent = "Updated: " + ts + " · Informational only";
+        okCount++;
+      }
+
+      var nowStr = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      if (okCount === 4) {
+        dot.className = "status-dot";
+        st.textContent = "All 4 live feeds synced (" + nowStr + ")";
+      } else if (okCount > 0) {
+        dot.className = "status-dot loading";
+        st.textContent = okCount + "/4 live feeds synced (" + nowStr + ") — enter missing values manually.";
+      } else {
+        dot.className = "status-dot offline";
+        st.textContent = "Live feeds unreachable — use manual inputs or Load Typical Baseline.";
+      }
+      document.getElementById("lastUpdated").textContent = "Last checked: " + nowStr + " (local browser time).";
+      render();
+    });
+  }
+
+  ids.forEach(function(id){ el[id].addEventListener("input", render); });
+  document.getElementById("refreshBtn").addEventListener("click", loadLive);
+  document.getElementById("applyFallbackBtn").addEventListener("click", function(){
+    el.inBtcPrice.value = "95000";
+    el.inEthPrice.value = "3200";
+    el.inBtcFast.value = "12";
+    el.inBtcHalf.value = "8";
+    el.inBtcHour.value = "5";
+    el.inCustomVb.value = "140";
+    el.inEthGwei.value = "15";
+    el.inCustomGas.value = "120000";
+    render();
+  });
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    ids.forEach(function(id){ el[id].value = ""; });
+    render();
+  });
+
+  loadLive();
+})();
+
+(function(){
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var val = btn.getAttribute('data-copy');
+      if (!val) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function(){
+          var old = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(function(){ btn.textContent = old; }, 1400);
+        });
+      }
+    });
+  });
+})();
+
+</script>
+<script src="/assets/monetize.js" defer></script>
+</body>
+</html>

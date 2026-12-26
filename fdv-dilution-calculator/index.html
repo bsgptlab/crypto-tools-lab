@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Token FDV &amp; Unlock Dilution Calculator — BS Free Crypto Tools</title>
+  <meta name="description" content="Calculate crypto Market Cap, Fully Diluted Valuation (FDV), FDV/MCap ratio, supply overhang %, and flat-MCap diluted prices with shareable URLs and PNG Dilution Cards.">
+  <meta property="og:title" content="Token FDV &amp; Unlock Dilution Calculator">
+  <meta property="og:description" content="100% client-side FDV overhang &amp; unlock dilution math with shareable links and 1-click PNG Dilution Card export.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/fdv-dilution-calculator/">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/fdv-dilution-calculator/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Token FDV & Unlock Dilution Calculator",
+  "url": "https://bs-crypto-tools.netlify.app/fdv-dilution-calculator/",
+  "description": "Calculate crypto Market Cap, Fully Diluted Valuation (FDV), FDV/MCap ratio, supply overhang %, and flat-MCap diluted prices with shareable URLs and PNG Dilution Cards.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <style>
+:root {
+  --bg: #0b0f17;
+  --bg-card: #121826;
+  --bg-elev: #182133;
+  --border: #243047;
+  --border-hi: #334566;
+  --text: #eef2f8;
+  --muted: #93a3bc;
+  --accent: #06b6d4;
+  --accent-hi: #22d3ee;
+  --green: #10b981;
+  --green-bg: rgba(16, 185, 129, 0.12);
+  --red: #ef4444;
+  --red-bg: rgba(239, 68, 68, 0.12);
+  --amber: #f59e0b;
+  --radius: 12px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 15, 23, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+.brand:hover { text-decoration: none; }
+.brand-badge {
+  background: linear-gradient(135deg, #06b6d4, #10b981);
+  color: #061018; font-size: 0.78rem; font-weight: 800; padding: 4px 8px; border-radius: 7px; letter-spacing: 0.04em;
+}
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav a { color: var(--muted); font-size: 0.88rem; font-weight: 500; padding: 7px 11px; border-radius: 8px; transition: background 0.15s, color 0.15s; }
+.nav a:hover { background: var(--bg-elev); color: var(--text); text-decoration: none; }
+.nav a.active { background: rgba(6, 182, 212, 0.16); color: var(--accent-hi); border: 1px solid rgba(34, 211, 238, 0.35); }
+.container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }
+.hero { margin-bottom: 26px; }
+.hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+.hero p { color: var(--muted); max-width: 760px; font-size: 0.98rem; }
+.grid-2 { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 20px; align-items: start; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.card h2 { font-size: 1.08rem; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+.card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 8px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.field label { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+input[type="number"], input[type="text"] {
+  width: 100%; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px;
+  color: var(--text); font-family: var(--mono); font-size: 0.96rem; padding: 10px 12px; outline: none; transition: border-color 0.15s;
+}
+input:focus { border-color: var(--accent); }
+.seg-group { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.seg-btn {
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
+  font-family: var(--font); font-size: 0.83rem; font-weight: 600; padding: 8px 13px; border-radius: 8px; cursor: pointer;
+}
+.seg-btn:hover { color: var(--text); border-color: var(--border-hi); }
+.seg-btn.active { background: rgba(6, 182, 212, 0.2); border-color: var(--accent); color: #fff; }
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.preset-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  font-size: 0.78rem; font-weight: 600; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+.preset-btn:hover { border-color: var(--accent); color: var(--accent-hi); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: var(--font); font-size: 0.88rem; font-weight: 700; padding: 10px 16px;
+  border-radius: 9px; border: 1px solid transparent; cursor: pointer; transition: opacity 0.15s, background 0.15s;
+}
+.btn-primary { background: linear-gradient(135deg, #06b6d4, #10b981); color: #061018; }
+.btn-primary:hover { opacity: 0.92; text-decoration: none; }
+.btn-secondary { background: var(--bg-elev); border-color: var(--border); color: var(--text); }
+.btn-secondary:hover { border-color: var(--border-hi); }
+.btn-emerald { background: rgba(16, 185, 129, 0.16); border-color: var(--green); color: #34d399; }
+.btn-emerald:hover { background: rgba(16, 185, 129, 0.26); }
+.stat-hero { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+.stat-hero .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-hero .v { font-family: var(--mono); font-size: 1.68rem; font-weight: 800; margin-top: 4px; }
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.warn { color: var(--amber); }
+.neu { color: var(--text); }
+.stat-list { display: flex; flex-direction: column; gap: 10px; }
+.stat-row {
+  display: flex; justify-content: space-between; align-items: center; padding: 10px 12px;
+  background: var(--bg-elev); border-radius: 8px; border: 1px solid rgba(36, 48, 71, 0.75); gap: 12px;
+}
+.stat-row .k { font-size: 0.85rem; color: var(--muted); }
+.stat-row .v { font-family: var(--mono); font-size: 0.92rem; font-weight: 700; text-align: right; }
+.note { font-size: 0.81rem; color: var(--muted); margin-top: 10px; }
+.status-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 18px; font-size: 0.84rem;
+}
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 7px; }
+.status-dot.loading { background: var(--amber); }
+.status-dot.offline { background: var(--red); }
+.pulse-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 720px) { .pulse-box { grid-template-columns: 1fr; } }
+.pulse-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.pulse-item .k { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.pulse-item .v { font-family: var(--mono); font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
+.pulse-item .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.bar-wrap { margin: 14px 0; }
+.bar-track { height: 12px; border-radius: 999px; background: #0f172a; border: 1px solid var(--border); overflow: hidden; display: flex; }
+.bar-circ { background: #10b981; height: 100%; transition: width 0.2s; }
+.bar-unlock { background: #f59e0b; height: 100%; transition: width 0.2s; }
+.bar-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--muted); margin-top: 7px; }
+.bar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot-c { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+.dot-u { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
+.dot-l { width: 8px; height: 8px; border-radius: 50%; background: #334155; }
+.support-panel { margin-top: 40px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.support-panel h2 { font-size: 1.06rem; margin-bottom: 6px; }
+.support-panel > p { font-size: 0.87rem; color: var(--muted); margin-bottom: 16px; }
+.wallet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 760px) { .wallet-grid { grid-template-columns: 1fr; } }
+.wallet-item { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.wallet-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.wallet-label { font-size: 0.8rem; font-weight: 700; color: var(--accent-hi); }
+.copy-btn {
+  background: rgba(6, 182, 212, 0.14); border: 1px solid rgba(34, 211, 238, 0.35); color: var(--accent-hi);
+  font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(6, 182, 212, 0.25); }
+.wallet-addr { font-family: var(--mono); font-size: 0.78rem; color: var(--text); word-break: break-all; }
+.disclaimer {
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+}
+.tool-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: border-color 0.15s, transform 0.15s; }
+.tool-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tool-tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--accent-hi);
+  background: rgba(6, 182, 212, 0.13); border: 1px solid rgba(34, 211, 238, 0.3);
+  padding: 3px 8px; border-radius: 6px; margin-bottom: 10px; font-family: var(--mono);
+}
+.tool-card p { color: var(--muted); font-size: 0.89rem; }
+.pill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+@media (max-width: 800px) { .pill-grid { grid-template-columns: 1fr; } }
+.pill-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.pill-box h3 { font-size: 0.94rem; margin-bottom: 5px; }
+.pill-box p { font-size: 0.84rem; color: var(--muted); }
+</style>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-badge">BS</span>
+      <span>BS Free Crypto Tools</span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/" class="active">FDV Dilution</a></nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Token FDV &amp; Unlock Dilution Calculator</h1>
+    <p>Measure circulating vs. fully diluted supply overhang, flat-market-cap diluted prices after upcoming unlocks, and the capital needed to hold current price. Share setups via URL or export a PNG Dilution Card.</p>
+  </section>
+
+  <div class="grid-2">
+    <section class="card" aria-label="FDV Inputs">
+      <h2>Supply &amp; Unlock Parameters</h2>
+
+      <div class="preset-row" aria-label="Quick Scenarios">
+        <button type="button" class="preset-btn" data-preset="low">Low-Float TGE (15% Circ)</button>
+        <button type="button" class="preset-btn" data-preset="mid">Mid-Cycle (45% Circ)</button>
+        <button type="button" class="preset-btn" data-preset="high">Mature (85% Circ)</button>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="inSym">Token Ticker (Optional)</label>
+          <input type="text" id="inSym" maxlength="16">
+        </div>
+        <div class="field">
+          <label for="inPrice">Current Token Price (USD)</label>
+          <input type="number" id="inPrice" step="any" min="0">
+        </div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="inCirc">Circulating Supply (Tokens)</label>
+          <input type="number" id="inCirc" step="any" min="0">
+        </div>
+        <div class="field">
+          <label for="inTotal">Max / Total Supply (Tokens)</label>
+          <input type="number" id="inTotal" step="any" min="0">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Custom Unlock Input Mode</label>
+        <div class="seg-group" style="margin-bottom:4px;">
+          <button type="button" class="seg-btn active" id="modePct">% of Remaining Locked</button>
+          <button type="button" class="seg-btn" id="modeTokens">Additional Tokens</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="inUnlock" id="lblUnlock">Custom Unlock (% of Locked Supply)</label>
+        <input type="number" id="inUnlock" step="any" min="0">
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="exportPngBtn">Export Dilution Card (PNG)</button>
+        <button type="button" class="btn btn-emerald" id="copyLinkBtn">Copy Share Link</button>
+        <button type="button" class="btn btn-secondary" id="resetBtn">Reset</button>
+      </div>
+      <p class="note">Pure supply math (100% client-side, zero API calls). Flat-MCap diluted price assumes market capitalization stays constant while circulating supply expands.</p>
+    </section>
+
+    <div>
+      <section class="card" aria-label="FDV Dilution Results">
+        <h2>Dilution &amp; Valuation Breakdown</h2>
+
+        <div class="stat-hero">
+          <div class="k">Flat-MCap Price at Full Unlock</div>
+          <div class="v warn" id="outFullPrice">--</div>
+          <div class="note" id="outFullDelta" style="margin-top:4px;">Enter price, circulating supply, and total supply.</div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-track">
+            <div class="bar-circ" id="barCirc" style="width:0%"></div>
+            <div class="bar-unlock" id="barUnlock" style="width:0%"></div>
+          </div>
+          <div class="bar-legend">
+            <span><i class="dot-c"></i>Circulating: <strong id="legCirc">--</strong></span>
+            <span><i class="dot-u"></i>Custom Unlock: <strong id="legUnlock">--</strong></span>
+            <span><i class="dot-l"></i>Still Locked: <strong id="legLocked">--</strong></span>
+          </div>
+        </div>
+
+        <div class="stat-list">
+          <div class="stat-row">
+            <span class="k">Current Market Cap</span>
+            <span class="v neu" id="outMcap">--</span>
+          </div>
+          <div class="stat-row">
+            <span class="k">Fully Diluted Valuation (FDV)</span>
+            <span class="v neu" id="outFdv">--</span>
+          </div>
+          <div class="stat-row">
+            <span class="k">FDV / Market Cap Ratio</span>
+            <span class="v warn" id="outRatio">--</span>
+          </div>
+          <div class="stat-row">
+            <span class="k">Locked Supply Overhang</span>
+            <span class="v neg" id="outOverhang">--</span>
+          </div>
+          <div class="stat-row">
+            <span class="k">Flat-MCap Price After Custom Unlock</span>
+            <span class="v neu" id="outCustomPrice">--</span>
+          </div>
+          <div class="stat-row">
+            <span class="k">MCap Needed to Hold Price (Full Unlock)</span>
+            <span class="v pos" id="outHoldMcap">--</span>
+          </div>
+        </div>
+      </section>
+
+      <div id="bs-native-sponsor" data-slot="fdv"></div>
+    </div>
+  </div>
+
+  <section class="support-panel" aria-label="Support These Free Tools">
+  <h2>Support These Free Tools</h2>
+  <p>100% free, client-side, zero sign-up, and zero tracking. If these calculators help you trade smarter or save on fees, you can support ongoing development with a tip on any network below:</p>
+  <div class="wallet-grid">
+    <div class="wallet-item"><div class="wallet-top"><span class="wallet-label">EVM (ETH / Polygon / Base / Arbitrum / BNB)</span><button type="button" class="copy-btn" data-copy="0xDAeFa46C6b3097B322c21ff275bca3838A36A29b" id="copyBtn0">Copy</button></div><div class="wallet-addr">0xDAeFa46C6b3097B322c21ff275bca3838A36A29b</div></div>
+    <div class="wallet-item"><div class="wallet-top"><span class="wallet-label">BTC (Native SegWit)</span><button type="button" class="copy-btn" data-copy="bc1qtnfy5p0hppl8udewk0wqcj4jsgpqcgmwv562f6" id="copyBtn1">Copy</button></div><div class="wallet-addr">bc1qtnfy5p0hppl8udewk0wqcj4jsgpqcgmwv562f6</div></div>
+    <div class="wallet-item"><div class="wallet-top"><span class="wallet-label">SOL (Solana)</span><button type="button" class="copy-btn" data-copy="5Ci6bW6dz9PYyHaocEzdJepS5PFE9bGDZViE5iw8yyXs" id="copyBtn2">Copy</button></div><div class="wallet-addr">5Ci6bW6dz9PYyHaocEzdJepS5PFE9bGDZViE5iw8yyXs</div></div>
+    <div class="wallet-item"><div class="wallet-top"><span class="wallet-label">TRON (TRC-20)</span><button type="button" class="copy-btn" data-copy="TJByrW8GohK34x2psex9FFekM8KUdgVhdx" id="copyBtn3">Copy</button></div><div class="wallet-addr">TJByrW8GohK34x2psex9FFekM8KUdgVhdx</div></div>
+  </div>
+  <div id="bs-footer-strip"></div>
+  <div class="disclaimer">
+    <span>Informational &amp; mathematical tools only — not financial, investment, or trading advice.</span>
+    <span>Contact &amp; Sponsors: <a href="https://github.com/bsgptlab/crypto-tools-lab/issues">GitHub Issues</a></span>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var inSym = document.getElementById("inSym");
+  var inPrice = document.getElementById("inPrice");
+  var inCirc = document.getElementById("inCirc");
+  var inTotal = document.getElementById("inTotal");
+  var inUnlock = document.getElementById("inUnlock");
+  var lblUnlock = document.getElementById("lblUnlock");
+  var modePct = document.getElementById("modePct");
+  var modeTokens = document.getElementById("modeTokens");
+
+  var unlockMode = "pct";
+  var lastCalc = null;
+
+  function num(el) {
+    var v = parseFloat(el.value);
+    return isFinite(v) && v >= 0 ? v : NaN;
+  }
+  function fmtUsdBig(n) {
+    if (!isFinite(n)) return "--";
+    var abs = Math.abs(n);
+    if (abs >= 1e12) return "$" + (n / 1e12).toFixed(2) + "T";
+    if (abs >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+    if (abs >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
+    if (abs >= 1e3) return "$" + (n / 1e3).toFixed(2) + "K";
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function fmtPrice(n) {
+    if (!isFinite(n)) return "--";
+    var abs = Math.abs(n);
+    var dec = abs >= 1000 ? 2 : abs >= 1 ? 4 : 6;
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: dec });
+  }
+
+  function setMode(m) {
+    unlockMode = m;
+    modePct.classList.toggle("active", m === "pct");
+    modeTokens.classList.toggle("active", m === "tokens");
+    lblUnlock.textContent = m === "pct" ? "Custom Unlock (% of Locked Supply)" : "Custom Unlock (Additional Tokens)";
+    calculate();
+  }
+
+  function calculate() {
+    var p = num(inPrice);
+    var c = num(inCirc);
+    var t = num(inTotal);
+    var uVal = num(inUnlock);
+    var sym = (inSym.value || "").trim().toUpperCase();
+
+    if (!isFinite(p) || !isFinite(c) || !isFinite(t) || c <= 0 || t <= 0 || c > t) {
+      lastCalc = null;
+      document.getElementById("outFullPrice").textContent = "--";
+      document.getElementById("outFullDelta").textContent = c > t ? "Circulating supply cannot exceed Max/Total supply." : "Enter price, circulating supply, and total supply.";
+      ["outMcap","outFdv","outRatio","outOverhang","outCustomPrice","outHoldMcap","legCirc","legUnlock","legLocked"].forEach(function(id){
+        document.getElementById(id).textContent = "--";
+      });
+      document.getElementById("barCirc").style.width = "0%";
+      document.getElementById("barUnlock").style.width = "0%";
+      return;
+    }
+
+    var locked = Math.max(0, t - c);
+    var mcap = p * c;
+    var fdv = p * t;
+    var ratio = fdv / mcap;
+    var overhangPct = (locked / t) * 100;
+    var fullPrice = mcap / t;
+    var fullDropPct = ((fullPrice - p) / p) * 100;
+
+    var addTokens = 0;
+    if (isFinite(uVal) && uVal > 0) {
+      addTokens = unlockMode === "pct" ? locked * Math.min(100, uVal) / 100 : Math.min(locked, uVal);
+    }
+    var postCirc = c + addTokens;
+    var customPrice = mcap / postCirc;
+    var customDropPct = ((customPrice - p) / p) * 100;
+    var extraMcap = Math.max(0, fdv - mcap);
+
+    var circPct = (c / t) * 100;
+    var unlockBarPct = (addTokens / t) * 100;
+    var remainPct = Math.max(0, 100 - circPct - unlockBarPct);
+
+    document.getElementById("outFullPrice").textContent = fmtPrice(fullPrice);
+    document.getElementById("outFullDelta").textContent = fullDropPct.toFixed(1) + "% vs current price (" + fmtPrice(p) + ") at constant Market Cap";
+    document.getElementById("outMcap").textContent = fmtUsdBig(mcap);
+    document.getElementById("outFdv").textContent = fmtUsdBig(fdv);
+    document.getElementById("outRatio").textContent = ratio.toFixed(2) + "x";
+    document.getElementById("outOverhang").textContent = overhangPct.toFixed(1) + "% locked";
+    document.getElementById("outCustomPrice").textContent = addTokens > 0 ? (fmtPrice(customPrice) + " (" + customDropPct.toFixed(1) + "%)") : fmtPrice(p) + " (0% unlock)";
+    document.getElementById("outHoldMcap").textContent = fmtUsdBig(fdv) + " (+" + fmtUsdBig(extraMcap) + ")";
+
+    document.getElementById("barCirc").style.width = circPct.toFixed(2) + "%";
+    document.getElementById("barUnlock").style.width = unlockBarPct.toFixed(2) + "%";
+    document.getElementById("legCirc").textContent = circPct.toFixed(1) + "%";
+    document.getElementById("legUnlock").textContent = unlockBarPct.toFixed(1) + "%";
+    document.getElementById("legLocked").textContent = remainPct.toFixed(1) + "%";
+
+    lastCalc = {
+      sym: sym || "TOKEN",
+      price: p,
+      mcap: mcap,
+      fdv: fdv,
+      ratio: ratio,
+      overhangPct: overhangPct,
+      fullPrice: fullPrice,
+      fullDropPct: fullDropPct,
+      customPrice: customPrice,
+      customDropPct: customDropPct,
+      circPct: circPct,
+      unlockBarPct: unlockBarPct
+    };
+  }
+
+  function buildShareUrl() {
+    var params = new URLSearchParams();
+    if (inPrice.value) params.set("p", inPrice.value);
+    if (inCirc.value) params.set("c", inCirc.value);
+    if (inTotal.value) params.set("t", inTotal.value);
+    if (inUnlock.value) params.set("u", inUnlock.value);
+    if (unlockMode !== "pct") params.set("m", unlockMode);
+    if (inSym.value.trim()) params.set("s", inSym.value.trim().toUpperCase());
+    return window.location.origin + window.location.pathname + (params.toString() ? "?" + params.toString() : "");
+  }
+
+  function loadFromQuery() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.has("s")) inSym.value = params.get("s");
+    if (params.has("p")) inPrice.value = params.get("p");
+    if (params.has("c")) inCirc.value = params.get("c");
+    if (params.has("t")) inTotal.value = params.get("t");
+    if (params.has("m") && params.get("m") === "tokens") setMode("tokens");
+    if (params.has("u")) inUnlock.value = params.get("u");
+    calculate();
+  }
+
+  function exportPng() {
+    if (!lastCalc) return;
+    var canvas = document.createElement("canvas");
+    canvas.width = 1200;
+    canvas.height = 675;
+    var ctx = canvas.getContext("2d");
+
+    var grad = ctx.createLinearGradient(0, 0, 1200, 675);
+    grad.addColorStop(0, "#0b0f17");
+    grad.addColorStop(1, "#121b2d");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1200, 675);
+
+    ctx.strokeStyle = "#243047";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(24, 24, 1152, 627);
+
+    ctx.fillStyle = "#22d3ee";
+    ctx.font = "700 22px system-ui, -apple-system, sans-serif";
+    ctx.fillText("FDV & UNLOCK DILUTION SNAPSHOT", 64, 86);
+
+    ctx.fillStyle = "#eef2f8";
+    ctx.font = "800 50px system-ui, -apple-system, sans-serif";
+    ctx.fillText(lastCalc.sym + "  ·  " + fmtPrice(lastCalc.price), 64, 148);
+
+    ctx.fillStyle = "#182133";
+    ctx.fillRect(64, 184, 1072, 132);
+    ctx.strokeStyle = "rgba(34,211,238,0.35)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(64, 184, 1072, 132);
+
+    ctx.fillStyle = "#93a3bc";
+    ctx.font = "600 20px system-ui, -apple-system, sans-serif";
+    ctx.fillText("FLAT-MCAP PRICE AT FULL UNLOCK", 92, 224);
+
+    ctx.fillStyle = "#f59e0b";
+    ctx.font = "800 52px ui-monospace, Menlo, monospace";
+    ctx.fillText(fmtPrice(lastCalc.fullPrice) + " (" + lastCalc.fullDropPct.toFixed(1) + "%)", 92, 286);
+
+    var tiles = [
+      ["CURRENT MARKET CAP", fmtUsdBig(lastCalc.mcap), "#eef2f8"],
+      ["FULLY DILUTED (FDV)", fmtUsdBig(lastCalc.fdv), "#22d3ee"],
+      ["FDV / MCAP RATIO", lastCalc.ratio.toFixed(2) + "x", "#f59e0b"],
+      ["LOCKED OVERHANG", lastCalc.overhangPct.toFixed(1) + "%", "#ef4444"]
+    ];
+    for (var i = 0; i < tiles.length; i++) {
+      var x = 64 + i * 272;
+      ctx.fillStyle = "#182133";
+      ctx.fillRect(x, 344, 256, 130);
+      ctx.strokeStyle = "#243047";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(x, 344, 256, 130);
+
+      ctx.fillStyle = "#93a3bc";
+      ctx.font = "600 15px system-ui, -apple-system, sans-serif";
+      ctx.fillText(tiles[i][0], x + 20, 384);
+
+      ctx.fillStyle = tiles[i][2];
+      ctx.font = "800 32px ui-monospace, Menlo, monospace";
+      ctx.fillText(tiles[i][1], x + 20, 438);
+    }
+
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(64, 506, 1072, 22);
+    var cw = Math.round(1072 * (lastCalc.circPct / 100));
+    var uw = Math.round(1072 * (lastCalc.unlockBarPct / 100));
+    ctx.fillStyle = "#10b981";
+    ctx.fillRect(64, 506, cw, 22);
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(64 + cw, 506, uw, 22);
+
+    ctx.fillStyle = "#93a3bc";
+    ctx.font = "600 18px system-ui, -apple-system, sans-serif";
+    ctx.fillText("Circulating: " + lastCalc.circPct.toFixed(1) + "%   ·   Custom Unlock Price: " + fmtPrice(lastCalc.customPrice), 64, 562);
+
+    ctx.fillStyle = "#64748b";
+    ctx.font = "500 17px system-ui, -apple-system, sans-serif";
+    ctx.fillText("Informational math only — not financial advice.", 64, 622);
+
+    ctx.fillStyle = "#22d3ee";
+    ctx.font = "700 20px ui-monospace, Menlo, monospace";
+    ctx.textAlign = "right";
+    ctx.fillText("bs-crypto-tools.netlify.app", 1136, 622);
+    ctx.textAlign = "left";
+
+    var link = document.createElement("a");
+    link.download = (lastCalc.sym.toLowerCase() || "token") + "-fdv-dilution-card.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }
+
+  modePct.addEventListener("click", function(){ setMode("pct"); });
+  modeTokens.addEventListener("click", function(){ setMode("tokens"); });
+  [inSym, inPrice, inCirc, inTotal, inUnlock].forEach(function(el){ el.addEventListener("input", calculate); });
+
+  document.querySelectorAll("[data-preset]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var p = btn.getAttribute("data-preset");
+      setMode("pct");
+      if (p === "low") {
+        inSym.value = "TGE"; inPrice.value = "2.50"; inCirc.value = "150000000"; inTotal.value = "1000000000"; inUnlock.value = "20";
+      } else if (p === "mid") {
+        inSym.value = "MID"; inPrice.value = "1.20"; inCirc.value = "450000000"; inTotal.value = "1000000000"; inUnlock.value = "15";
+      } else {
+        inSym.value = "MAT"; inPrice.value = "8.00"; inCirc.value = "850000000"; inTotal.value = "1000000000"; inUnlock.value = "25";
+      }
+      calculate();
+    });
+  });
+
+  document.getElementById("copyLinkBtn").addEventListener("click", function(){
+    var url = buildShareUrl();
+    var btn = this;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){
+        var old = btn.textContent;
+        btn.textContent = "Link Copied!";
+        setTimeout(function(){ btn.textContent = old; }, 1500);
+      });
+    }
+  });
+  document.getElementById("exportPngBtn").addEventListener("click", exportPng);
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    [inSym, inPrice, inCirc, inTotal, inUnlock].forEach(function(el){ el.value = ""; });
+    setMode("pct");
+    calculate();
+  });
+
+  loadFromQuery();
+})();
+
+(function(){
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var val = btn.getAttribute('data-copy');
+      if (!val) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function(){
+          var old = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(function(){ btn.textContent = old; }, 1400);
+        });
+      }
+    });
+  });
+})();
+
+</script>
+<script src="/assets/monetize.js" defer></script>
+</body>
+</html>
