@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Position Size & Risk/Reward Calculator — BS Free Crypto Tools</title>
+  <meta name="description" content="Calculate exact crypto position size in coins and USD from your account balance, risk percentage, entry, stop-loss, and take-profit levels.">
+  <meta property="og:title" content="Crypto Position Size & Risk/Reward Calculator — BS Free Crypto Tools">
+  <meta property="og:description" content="Calculate exact crypto position size in coins and USD from your account balance, risk percentage, entry, stop-loss, and take-profit levels.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/position-size-calculator/">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/position-size-calculator/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Crypto Position Size & Risk/Reward Calculator",
+  "url": "https://bs-crypto-tools.netlify.app/position-size-calculator/",
+  "description": "Calculate exact crypto position size in coins and USD from your account balance, risk percentage, entry, stop-loss, and take-profit levels.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <style>
+:root {
+  --bg: #0b0f17;
+  --bg-card: #121826;
+  --bg-elev: #182133;
+  --border: #243047;
+  --border-hi: #334566;
+  --text: #eef2f8;
+  --muted: #93a3bc;
+  --accent: #06b6d4;
+  --accent-hi: #22d3ee;
+  --green: #10b981;
+  --green-bg: rgba(16, 185, 129, 0.12);
+  --red: #ef4444;
+  --red-bg: rgba(239, 68, 68, 0.12);
+  --amber: #f59e0b;
+  --radius: 12px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(11, 15, 23, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand:hover { text-decoration: none; }
+.brand-badge {
+  background: linear-gradient(135deg, #06b6d4, #10b981);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 7px;
+  letter-spacing: 0.04em;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nav a {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav a:hover {
+  background: var(--bg-elev);
+  color: var(--text);
+  text-decoration: none;
+}
+.nav a.active {
+  background: rgba(59, 130, 246, 0.16);
+  color: var(--accent-hi);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+.hero {
+  margin-bottom: 28px;
+}
+.hero h1 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.hero p {
+  color: var(--muted);
+  max-width: 720px;
+  font-size: 1rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 20px;
+  align-items: start;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+@media (max-width: 860px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.card h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+.card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 560px) {
+  .field-grid { grid-template-columns: 1fr; }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+input[type="number"], input[type="text"] {
+  width: 100%;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.98rem;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus {
+  border-color: var(--accent);
+}
+input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.seg-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.seg-btn {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.seg-btn:hover { color: var(--text); border-color: var(--border-hi); }
+.seg-btn.active {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: var(--accent);
+  color: #fff;
+}
+.seg-btn.active-green {
+  background: var(--green-bg);
+  border-color: var(--green);
+  color: #34d399;
+}
+.seg-btn.active-red {
+  background: var(--red-bg);
+  border-color: var(--red);
+  color: #f87171;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.preset-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.preset-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-hi);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { opacity: 0.92; text-decoration: none; }
+.btn-secondary {
+  background: var(--bg-elev);
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-secondary:hover { border-color: var(--border-hi); }
+.btn-emerald {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: var(--green);
+  color: #34d399;
+}
+.btn-emerald:hover { background: rgba(16, 185, 129, 0.28); }
+
+.stat-hero {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.stat-hero .k {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.stat-hero .v {
+  font-family: var(--mono);
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-top: 4px;
+}
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.neu { color: var(--text); }
+
+.stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--bg-elev);
+  border-radius: 8px;
+  border: 1px solid rgba(36, 48, 71, 0.7);
+  gap: 12px;
+}
+.stat-row .k { font-size: 0.86rem; color: var(--muted); }
+.stat-row .v { font-family: var(--mono); font-size: 0.94rem; font-weight: 700; text-align: right; }
+
+.note {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.warn-box {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  display: none;
+}
+
+/* Support Footer */
+.support-panel {
+  margin-top: 42px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.support-panel h2 {
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+.support-panel > p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (max-width: 760px) {
+  .wallet-grid { grid-template-columns: 1fr; }
+}
+.wallet-item {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wallet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.wallet-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-hi);
+}
+.copy-btn {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: var(--accent-hi);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.copy-btn:hover { background: rgba(59, 130, 246, 0.28); }
+.wallet-addr {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text);
+  word-break: break-all;
+}
+.disclaimer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+</style>
+</head>
+<body>
+  
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-badge">BS</span>
+      <span>BS Free Crypto Tools</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/" class="active">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a>
+    </nav>
+  </div>
+</header>
+  <main class="container">
+    
+<section class="hero">
+  <h1>Crypto Position Size &amp; Risk/Reward Calculator</h1>
+  <p>Protect your capital on every trade. Enter your account balance, risk percentage, entry, stop-loss, and optional take-profit to get exact position sizing and Risk:Reward ratio.</p>
+</section>
+
+<div class="grid-2">
+  <section class="card" aria-label="Position Size Inputs">
+    <h2>Risk &amp; Levels</h2>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for="acctBalance">Account Balance (USD)</label>
+        <input type="number" id="acctBalance" step="any" min="0">
+      </div>
+      <div class="field">
+        <label for="riskPct">Risk per Trade (%)</label>
+        <input type="number" id="riskPct" step="any" min="0">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Quick Risk % Presets</label>
+      <div class="preset-row">
+        <button type="button" class="preset-btn" data-risk="0.5">0.5%</button>
+        <button type="button" class="preset-btn" data-risk="1">1%</button>
+        <button type="button" class="preset-btn" data-risk="2">2%</button>
+        <button type="button" class="preset-btn" data-risk="3">3%</button>
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for="posEntry">Entry Price (USD)</label>
+        <input type="number" id="posEntry" step="any" min="0">
+      </div>
+      <div class="field">
+        <label for="posStop">Stop-Loss Price (USD)</label>
+        <input type="number" id="posStop" step="any" min="0">
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for="posTarget">Take-Profit Price (USD, Optional)</label>
+        <input type="number" id="posTarget" step="any" min="0">
+      </div>
+      <div class="field">
+        <label for="posLeverage">Leverage (Optional, default 1x)</label>
+        <input type="number" id="posLeverage" step="1" min="1" max="125">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="posCalcBtn">Calculate</button>
+      <button type="button" class="btn btn-secondary" id="posResetBtn">Reset</button>
+    </div>
+    <div class="warn-box" id="posWarn"></div>
+  </section>
+
+  <section class="card" aria-label="Position Size Results">
+    <h2>Position Sizing Plan</h2>
+    <div class="stat-hero">
+      <div class="k">Position Size (USD Notional)</div>
+      <div class="v neu" id="outPosUsd">--</div>
+    </div>
+    <div class="stat-list">
+      <div class="stat-row"><span class="k">Detected Direction</span><span class="v" id="outDir">--</span></div>
+      <div class="stat-row"><span class="k">Position Size (Units / Coins)</span><span class="v" id="outPosUnits">--</span></div>
+      <div class="stat-row"><span class="k">Risk Amount ($)</span><span class="v neg" id="outRiskUsd">--</span></div>
+      <div class="stat-row"><span class="k">Required Margin ($)</span><span class="v" id="outReqMargin">--</span></div>
+      <div class="stat-row"><span class="k">Stop-Loss Distance (%)</span><span class="v" id="outSlDist">--</span></div>
+      <div class="stat-row"><span class="k">Potential Profit ($)</span><span class="v pos" id="outPotProfit">--</span></div>
+      <div class="stat-row"><span class="k">Risk : Reward Ratio</span><span class="v" id="outRR">--</span></div>
+    </div>
+  </section>
+</div>
+    
+<div id="bs-native-sponsor" data-slot="position"></div>
+
+<section class="support-panel" aria-label="Support These Free Tools">
+  <h2>Support These Free Tools</h2>
+  <p>100% free, client-side, zero sign-up, and zero tracking. If these calculators help you trade smarter or save on fees, you can support ongoing development with a tip on any network below:</p>
+  <div class="wallet-grid">
+    
+    <div class="wallet-item">
+      <div class="wallet-top">
+        <span class="wallet-label">EVM (ETH / Polygon / Base / Arbitrum / BNB)</span>
+        <button type="button" class="copy-btn" data-copy="0xDAeFa46C6b3097B322c21ff275bca3838A36A29b" id="copyBtn0">Copy</button>
+      </div>
+      <div class="wallet-addr">0xDAeFa46C6b3097B322c21ff275bca3838A36A29b</div>
+    </div>
+    <div class="wallet-item">
+      <div class="wallet-top">
+        <span class="wallet-label">BTC (Native SegWit)</span>
+        <button type="button" class="copy-btn" data-copy="bc1qtnfy5p0hppl8udewk0wqcj4jsgpqcgmwv562f6" id="copyBtn1">Copy</button>
+      </div>
+      <div class="wallet-addr">bc1qtnfy5p0hppl8udewk0wqcj4jsgpqcgmwv562f6</div>
+    </div>
+    <div class="wallet-item">
+      <div class="wallet-top">
+        <span class="wallet-label">SOL (Solana)</span>
+        <button type="button" class="copy-btn" data-copy="5Ci6bW6dz9PYyHaocEzdJepS5PFE9bGDZViE5iw8yyXs" id="copyBtn2">Copy</button>
+      </div>
+      <div class="wallet-addr">5Ci6bW6dz9PYyHaocEzdJepS5PFE9bGDZViE5iw8yyXs</div>
+    </div>
+    <div class="wallet-item">
+      <div class="wallet-top">
+        <span class="wallet-label">Tron (TRC-20)</span>
+        <button type="button" class="copy-btn" data-copy="TJByrW8GohK34x2psex9FFekM8KUdgVhdx" id="copyBtn3">Copy</button>
+      </div>
+      <div class="wallet-addr">TJByrW8GohK34x2psex9FFekM8KUdgVhdx</div>
+    </div>
+  </div>
+  <div id="bs-footer-strip"></div>
+  <div class="disclaimer">
+    <span>Estimates for educational use only, not financial advice.</span>
+    <span>BS Free Crypto Tools &middot; Runs 100% locally in your browser</span>
+  </div>
+</section>
+  </main>
+  <script>
+(function initCopyButtons() {
+  document.querySelectorAll('.copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var addr = btn.getAttribute('data-copy');
+      if (!addr) return;
+      function markCopied() {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function() { btn.textContent = orig; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(markCopied).catch(function() {
+          fallbackCopy(addr);
+          markCopied();
+        });
+      } else {
+        fallbackCopy(addr);
+        markCopied();
+      }
+    });
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+})();
+
+
+(function() {
+  var el = {
+    acctBalance: document.getElementById('acctBalance'),
+    riskPct: document.getElementById('riskPct'),
+    posEntry: document.getElementById('posEntry'),
+    posStop: document.getElementById('posStop'),
+    posTarget: document.getElementById('posTarget'),
+    posLeverage: document.getElementById('posLeverage'),
+    warn: document.getElementById('posWarn'),
+    outPosUsd: document.getElementById('outPosUsd'),
+    outDir: document.getElementById('outDir'),
+    outPosUnits: document.getElementById('outPosUnits'),
+    outRiskUsd: document.getElementById('outRiskUsd'),
+    outReqMargin: document.getElementById('outReqMargin'),
+    outSlDist: document.getElementById('outSlDist'),
+    outPotProfit: document.getElementById('outPotProfit'),
+    outRR: document.getElementById('outRR')
+  };
+
+  function fmtUsd(n) {
+    var sign = n < 0 ? '-' : '';
+    return sign + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function fmtUnits(n) {
+    var dec = Math.abs(n) >= 100 ? 2 : Math.abs(n) >= 1 ? 4 : 6;
+    return n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: dec });
+  }
+  function showWarn(msg) {
+    el.warn.textContent = msg;
+    el.warn.style.display = msg ? 'block' : 'none';
+  }
+  function clearOut() {
+    ['outPosUsd','outDir','outPosUnits','outRiskUsd','outReqMargin','outSlDist','outPotProfit','outRR'].forEach(function(k) {
+      el[k].textContent = '--';
+    });
+  }
+
+  function calculate() {
+    showWarn('');
+    var bal = parseFloat(el.acctBalance.value);
+    var rPct = parseFloat(el.riskPct.value);
+    var entry = parseFloat(el.posEntry.value);
+    var sl = parseFloat(el.posStop.value);
+    var tp = parseFloat(el.posTarget.value);
+    var levRaw = parseFloat(el.posLeverage.value);
+    var lev = isNaN(levRaw) || levRaw < 1 ? 1 : Math.min(125, levRaw);
+
+    if (!(bal > 0) || !(rPct > 0) || !(entry > 0) || !(sl > 0)) {
+      clearOut();
+      return;
+    }
+    if (entry === sl) {
+      clearOut();
+      showWarn('Entry Price and Stop-Loss Price cannot be equal.');
+      return;
+    }
+
+    var isLong = sl < entry;
+    var riskAmount = bal * (rPct / 100);
+    var slDiff = Math.abs(entry - sl);
+    var slDistPct = (slDiff / entry) * 100;
+    var units = riskAmount / slDiff;
+    var posUsd = units * entry;
+    var reqMargin = posUsd / lev;
+
+    el.outPosUsd.textContent = fmtUsd(posUsd);
+    el.outDir.textContent = isLong ? 'Long' : 'Short';
+    el.outDir.className = 'v ' + (isLong ? 'pos' : 'neg');
+    el.outPosUnits.textContent = fmtUnits(units);
+    el.outRiskUsd.textContent = '-' + fmtUsd(riskAmount);
+    el.outReqMargin.textContent = fmtUsd(reqMargin) + (lev > 1 ? ' (' + lev + 'x)' : '');
+    el.outSlDist.textContent = slDistPct.toFixed(2) + '%';
+
+    if (reqMargin > bal) {
+      showWarn('Required margin exceeds your account balance. Lower risk %, widen stop-loss, or adjust leverage.');
+    }
+
+    if (tp > 0) {
+      var validTp = isLong ? tp > entry : tp < entry;
+      if (!validTp) {
+        el.outPotProfit.textContent = '--';
+        el.outRR.textContent = '--';
+        showWarn(isLong ? 'For a Long trade, Take-Profit should be above Entry Price.' : 'For a Short trade, Take-Profit should be below Entry Price.');
+      } else {
+        var potProfit = units * Math.abs(tp - entry);
+        var rr = potProfit / riskAmount;
+        el.outPotProfit.textContent = '+' + fmtUsd(potProfit);
+        el.outRR.textContent = '1 : ' + rr.toFixed(2);
+      }
+    } else {
+      el.outPotProfit.textContent = '--';
+      el.outRR.textContent = '--';
+    }
+  }
+
+  document.querySelectorAll('.preset-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      el.riskPct.value = btn.getAttribute('data-risk');
+      calculate();
+    });
+  });
+  ['acctBalance','riskPct','posEntry','posStop','posTarget','posLeverage'].forEach(function(k) {
+    el[k].addEventListener('input', calculate);
+  });
+  document.getElementById('posCalcBtn').addEventListener('click', calculate);
+  document.getElementById('posResetBtn').addEventListener('click', function() {
+    ['acctBalance','riskPct','posEntry','posStop','posTarget','posLeverage'].forEach(function(k) {
+      el[k].value = '';
+    });
+    showWarn('');
+    clearOut();
+  });
+})();
+</script>
+<script src="/assets/monetize.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto DCA & Average Entry Calculator — BS Free Crypto Tools</title>
+  <meta name="description" content="Calculate weighted average entry price, total invested capital, total coins, breakeven target, and unrealized PnL across multiple crypto DCA buys.">
+  <meta property="og:title" content="Crypto DCA & Average Entry Calculator — BS Free Crypto Tools">
+  <meta property="og:description" content="Calculate weighted average entry price, total invested capital, total coins, breakeven target, and unrealized PnL across multiple crypto DCA buys.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/dca-calculator/">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/dca-calculator/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Crypto DCA & Average Entry Calculator",
+  "url": "https://bs-crypto-tools.netlify.app/dca-calculator/",
+  "description": "Calculate weighted average entry price, total invested capital, total coins, breakeven target, and unrealized PnL across multiple crypto DCA buys.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <style>
+:root {
+  --bg: #0b0f17;
+  --bg-card: #121826;
+  --bg-elev: #182133;
+  --border: #243047;
+  --border-hi: #334566;
+  --text: #eef2f8;
+  --muted: #93a3bc;
+  --accent: #06b6d4;
+  --accent-hi: #22d3ee;
+  --green: #10b981;
+  --green-bg: rgba(16, 185, 129, 0.12);
+  --red: #ef4444;
+  --red-bg: rgba(239, 68, 68, 0.12);
+  --amber: #f59e0b;
+  --radius: 12px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(11, 15, 23, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand:hover { text-decoration: none; }
+.brand-badge {
+  background: linear-gradient(135deg, #06b6d4, #10b981);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 7px;
+  letter-spacing: 0.04em;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nav a {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav a:hover {
+  background: var(--bg-elev);
+  color: var(--text);
+  text-decoration: none;
+}
+.nav a.active {
+  background: rgba(59, 130, 246, 0.16);
+  color: var(--accent-hi);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+.hero {
+  margin-bottom: 28px;
+}
+.hero h1 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.hero p {
+  color: var(--muted);
+  max-width: 720px;
+  font-size: 1rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 20px;
+  align-items: start;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+@media (max-width: 860px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.card h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+.card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 560px) {
+  .field-grid { grid-template-columns: 1fr; }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+input[type="number"], input[type="text"] {
+  width: 100%;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.98rem;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus {
+  border-color: var(--accent);
+}
+input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.seg-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.seg-btn {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.seg-btn:hover { color: var(--text); border-color: var(--border-hi); }
+.seg-btn.active {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: var(--accent);
+  color: #fff;
+}
+.seg-btn.active-green {
+  background: var(--green-bg);
+  border-color: var(--green);
+  color: #34d399;
+}
+.seg-btn.active-red {
+  background: var(--red-bg);
+  border-color: var(--red);
+  color: #f87171;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.preset-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.preset-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-hi);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { opacity: 0.92; text-decoration: none; }
+.btn-secondary {
+  background: var(--bg-elev);
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-secondary:hover { border-color: var(--border-hi); }
+.btn-emerald {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: var(--green);
+  color: #34d399;
+}
+.btn-emerald:hover { background: rgba(16, 185, 129, 0.28); }
+
+.stat-hero {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.stat-hero .k {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.stat-hero .v {
+  font-family: var(--mono);
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-top: 4px;
+}
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.neu { color: var(--text); }
+
+.stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--bg-elev);
+  border-radius: 8px;
+  border: 1px solid rgba(36, 48, 71, 0.7);
+  gap: 12px;
+}
+.stat-row .k { font-size: 0.86rem; color: var(--muted); }
+.stat-row .v { font-family: var(--mono); font-size: 0.94rem; font-weight: 700; text-align: right; }
+
+.note {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.warn-box {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  display: none;
+}
+
+/* Support Footer */
+.support-panel {
+  margin-top: 42px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.support-panel h2 {
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+.support-panel > p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (max-width: 760px) {
+  .wallet-grid { grid-template-columns: 1fr; }
+}
+.wallet-item {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wallet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.wallet-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-hi);
+}
+.copy-btn {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: var(--accent-hi);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.copy-btn:hover { background: rgba(59, 130, 246, 0.28); }
+.wallet-addr {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text);
+  word-break: break-all;
+}
+.disclaimer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dca-row {
+  display: grid;
+  grid-template-columns: 54px 1fr 1fr 38px;
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 10px;
+}
+@media (max-width: 560px) {
+  .dca-row { grid-template-columns: 1fr 1fr 38px; }
+  .dca-num { display: none; }
+}
+.dca-num {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding-bottom: 11px;
+}
+.rm-btn {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 8px;
+  height: 41px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.rm-btn:hover { border-color: var(--red); color: var(--red); }
+</style>
+</head>
+<body>
+  
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-badge">BS</span>
+      <span>BS Free Crypto Tools</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/" class="active">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a>
+    </nav>
+  </div>
+</header>
+  <main class="container">
+    
+<section class="hero">
+  <h1>Crypto DCA &amp; Average Entry Calculator</h1>
+  <p>Track multiple buy entries by USD invested or coin quantity to compute your weighted average entry price, total holdings, breakeven price, and unrealized PnL.</p>
+</section>
+
+<div class="grid-2">
+  <section class="card" aria-label="DCA Buy Entries">
+    <h2>Buy Orders</h2>
+
+    <div class="seg-group" role="group" aria-label="DCA Amount Mode">
+      <button type="button" class="seg-btn active" id="dcaModeUsd">Amount in USD</button>
+      <button type="button" class="seg-btn" id="dcaModeQty">Amount in Qty</button>
+    </div>
+
+    <div id="dcaRows"></div>
+
+    <div class="actions" style="margin-bottom:16px;">
+      <button type="button" class="btn btn-secondary" id="addRowBtn">+ Add Buy Row</button>
+      <button type="button" class="btn btn-secondary" id="dcaResetBtn">Reset</button>
+    </div>
+
+    <div class="field">
+      <label for="dcaCurrentPrice">Current or Target Price (USD, Optional)</label>
+      <input type="number" id="dcaCurrentPrice" step="any" min="0">
+    </div>
+  </section>
+
+  <section class="card" aria-label="DCA Summary">
+    <h2>DCA Summary</h2>
+    <div class="stat-hero">
+      <div class="k">Weighted Average Entry Price</div>
+      <div class="v neu" id="outAvgEntry">--</div>
+    </div>
+    <div class="stat-list">
+      <div class="stat-row"><span class="k">Total Invested ($)</span><span class="v" id="outTotalInv">--</span></div>
+      <div class="stat-row"><span class="k">Total Coins / Units</span><span class="v" id="outTotalQty">--</span></div>
+      <div class="stat-row"><span class="k">Target Breakeven Price</span><span class="v" id="outDcaBe">--</span></div>
+      <div class="stat-row"><span class="k">Current / Target Value ($)</span><span class="v" id="outCurVal">--</span></div>
+      <div class="stat-row"><span class="k">Unrealized PnL ($)</span><span class="v" id="outUnrPnl">--</span></div>
+      <div class="stat-row"><span class="k">Unrealized PnL (%)</span><span class="v" id="outUnrPct">--</span></div>
+    </div>
+  </section>
+</div>
+    
+<div id="bs-native-sponsor" data-slot="dca"></div>
+
+<section class="support-panel" aria-label="Support These Free Tools">
+  <h2>Support These Free Tools</h2>
+  <p>100% free, client-side, zero sign-up, and zero tracking. If these calculators help you trade smarter or save on fees, you can support ongoing development with a tip on any network below:</p>
+  <div class="wallet-grid">
+    
+    <div class="wallet-item">
+      <div class="wallet-top">
+        <span class="wallet-label">EVM (ETH / Polygon / Base / Arbitrum / BNB)</span>
+        <button type="button" class="copy-btn" data-copy="0xDAeFa46C6b3097B322c21ff275bca3838A36A29b" id="copyBtn0">Copy</button>
+      </div>
+      <div class="wallet-addr">0xDAeFa46C6b3097B322c21ff275bca3838A36A29b</div>
+    </div>
+    <div class="wallet-item">
+      <div class="wallet-top">
+        <span class="wallet-label">BTC (Native SegWit)</span>
+        <button type="button" class="copy-btn" data-copy="bc1qtnfy5p0hppl8udewk0wqcj4jsgpqcgmwv562f6" id="copyBtn1">Copy</button>
+      </div>
+      <div class="wallet-addr">bc1qtnfy5p0hppl8udewk0wqcj4jsgpqcgmwv562f6</div>
+    </div>
+    <div class="wallet-item">
+      <div class="wallet-top">
+        <span class="wallet-label">SOL (Solana)</span>
+        <button type="button" class="copy-btn" data-copy="5Ci6bW6dz9PYyHaocEzdJepS5PFE9bGDZViE5iw8yyXs" id="copyBtn2">Copy</button>
+      </div>
+      <div class="wallet-addr">5Ci6bW6dz9PYyHaocEzdJepS5PFE9bGDZViE5iw8yyXs</div>
+    </div>
+    <div class="wallet-item">
+      <div class="wallet-top">
+        <span class="wallet-label">Tron (TRC-20)</span>
+        <button type="button" class="copy-btn" data-copy="TJByrW8GohK34x2psex9FFekM8KUdgVhdx" id="copyBtn3">Copy</button>
+      </div>
+      <div class="wallet-addr">TJByrW8GohK34x2psex9FFekM8KUdgVhdx</div>
+    </div>
+  </div>
+  <div id="bs-footer-strip"></div>
+  <div class="disclaimer">
+    <span>Estimates for educational use only, not financial advice.</span>
+    <span>BS Free Crypto Tools &middot; Runs 100% locally in your browser</span>
+  </div>
+</section>
+  </main>
+  <script>
+(function initCopyButtons() {
+  document.querySelectorAll('.copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var addr = btn.getAttribute('data-copy');
+      if (!addr) return;
+      function markCopied() {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function() { btn.textContent = orig; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(markCopied).catch(function() {
+          fallbackCopy(addr);
+          markCopied();
+        });
+      } else {
+        fallbackCopy(addr);
+        markCopied();
+      }
+    });
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+})();
+
+
+(function() {
+  var dcaMode = 'usd';
+  var rowsContainer = document.getElementById('dcaRows');
+  var el = {
+    modeUsd: document.getElementById('dcaModeUsd'),
+    modeQty: document.getElementById('dcaModeQty'),
+    curPrice: document.getElementById('dcaCurrentPrice'),
+    outAvgEntry: document.getElementById('outAvgEntry'),
+    outTotalInv: document.getElementById('outTotalInv'),
+    outTotalQty: document.getElementById('outTotalQty'),
+    outDcaBe: document.getElementById('outDcaBe'),
+    outCurVal: document.getElementById('outCurVal'),
+    outUnrPnl: document.getElementById('outUnrPnl'),
+    outUnrPct: document.getElementById('outUnrPct')
+  };
+
+  function fmtUsd(n) {
+    var sign = n < 0 ? '-' : '';
+    return sign + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function fmtPrice(n) {
+    var abs = Math.abs(n);
+    var dec = abs >= 1000 ? 2 : abs >= 1 ? 4 : 6;
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: dec });
+  }
+  function fmtQty(n) {
+    var dec = Math.abs(n) >= 100 ? 2 : Math.abs(n) >= 1 ? 4 : 6;
+    return n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: dec });
+  }
+
+  function updateRowLabels() {
+    var rows = rowsContainer.querySelectorAll('.dca-row');
+    rows.forEach(function(row, idx) {
+      row.querySelector('.dca-num').textContent = 'Buy #' + (idx + 1);
+      var amtLabel = row.querySelector('.amt-label');
+      amtLabel.textContent = dcaMode === 'usd' ? 'Invested (USD)' : 'Quantity (Coins)';
+      var rmBtn = row.querySelector('.rm-btn');
+      rmBtn.style.visibility = rows.length > 1 ? 'visible' : 'hidden';
+    });
+  }
+
+  function addRow() {
+    var row = document.createElement('div');
+    row.className = 'dca-row';
+    row.innerHTML =
+      '<div class="dca-num">Buy</div>' +
+      '<div class="field" style="margin-bottom:0;"><label>Buy Price (USD)</label><input type="number" class="dca-price" step="any" min="0"></div>' +
+      '<div class="field" style="margin-bottom:0;"><label class="amt-label">' + (dcaMode === 'usd' ? 'Invested (USD)' : 'Quantity (Coins)') + '</label><input type="number" class="dca-amt" step="any" min="0"></div>' +
+      '<button type="button" class="rm-btn" aria-label="Remove row">&times;</button>';
+    row.querySelector('.dca-price').addEventListener('input', calculate);
+    row.querySelector('.dca-amt').addEventListener('input', calculate);
+    row.querySelector('.rm-btn').addEventListener('click', function() {
+      if (rowsContainer.querySelectorAll('.dca-row').length > 1) {
+        row.remove();
+        updateRowLabels();
+        calculate();
+      }
+    });
+    rowsContainer.appendChild(row);
+    updateRowLabels();
+  }
+
+  function clearOut() {
+    ['outAvgEntry','outTotalInv','outTotalQty','outDcaBe','outCurVal','outUnrPnl','outUnrPct'].forEach(function(k) {
+      el[k].textContent = '--';
+      if (k === 'outUnrPnl' || k === 'outUnrPct') el[k].className = 'v';
+    });
+  }
+
+  function calculate() {
+    var rows = rowsContainer.querySelectorAll('.dca-row');
+    var totalInv = 0, totalQty = 0;
+    rows.forEach(function(row) {
+      var p = parseFloat(row.querySelector('.dca-price').value);
+      var a = parseFloat(row.querySelector('.dca-amt').value);
+      if (p > 0 && a > 0) {
+        if (dcaMode === 'usd') {
+          totalInv += a;
+          totalQty += a / p;
+        } else {
+          totalQty += a;
+          totalInv += a * p;
+        }
+      }
+    });
+    if (!(totalInv > 0) || !(totalQty > 0)) {
+      clearOut();
+      return;
+    }
+    var avg = totalInv / totalQty;
+    el.outAvgEntry.textContent = fmtPrice(avg);
+    el.outTotalInv.textContent = fmtUsd(totalInv);
+    el.outTotalQty.textContent = fmtQty(totalQty);
+    el.outDcaBe.textContent = fmtPrice(avg);
+
+    var cur = parseFloat(el.curPrice.value);
+    if (cur > 0) {
+      var curVal = totalQty * cur;
+      var pnl = curVal - totalInv;
+      var pnlPct = (pnl / totalInv) * 100;
+      var cls = pnl > 0 ? 'pos' : pnl < 0 ? 'neg' : 'neu';
+      el.outCurVal.textContent = fmtUsd(curVal);
+      el.outUnrPnl.textContent = (pnl > 0 ? '+' : '') + fmtUsd(pnl);
+      el.outUnrPnl.className = 'v ' + cls;
+      el.outUnrPct.textContent = (pnlPct > 0 ? '+' : '') + pnlPct.toFixed(2) + '%';
+      el.outUnrPct.className = 'v ' + cls;
+    } else {
+      el.outCurVal.textContent = '--';
+      el.outUnrPnl.textContent = '--';
+      el.outUnrPnl.className = 'v';
+      el.outUnrPct.textContent = '--';
+      el.outUnrPct.className = 'v';
+    }
+  }
+
+  function setDcaMode(m) {
+    dcaMode = m;
+    el.modeUsd.className = 'seg-btn' + (m === 'usd' ? ' active' : '');
+    el.modeQty.className = 'seg-btn' + (m === 'qty' ? ' active' : '');
+    updateRowLabels();
+    calculate();
+  }
+
+  el.modeUsd.addEventListener('click', function() { setDcaMode('usd'); });
+  el.modeQty.addEventListener('click', function() { setDcaMode('qty'); });
+  el.curPrice.addEventListener('input', calculate);
+  document.getElementById('addRowBtn').addEventListener('click', addRow);
+  document.getElementById('dcaResetBtn').addEventListener('click', function() {
+    rowsContainer.innerHTML = '';
+    el.curPrice.value = '';
+    addRow(); addRow(); addRow();
+    clearOut();
+  });
+
+  // Start with 3 empty Buy rows
+  addRow(); addRow(); addRow();
+})();
+</script>
+<script src="/assets/monetize.js" defer></script>
+</body>
+</html>

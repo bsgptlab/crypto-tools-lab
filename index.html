@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BS Free Crypto Tools Hub — PnL, Position Size, DCA, Live Fees &amp; FDV Calculators</title>
+  <meta name="description" content="Fast, private, 100% client-side crypto calculators: Spot &amp; Futures PnL + Fees, Position Size &amp; Risk/Reward, DCA Average Entry, Live BTC &amp; ETH Fees + Market Pulse, and Token FDV &amp; Unlock Dilution.">
+  <meta property="og:title" content="BS Free Crypto Tools Hub — 5 Free Client-Side Crypto Calculators">
+  <meta property="og:description" content="Zero sign-up, zero tracking, instant browser math: PnL, Position Size, DCA, Live BTC/ETH Fees, and Token FDV Dilution.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Crypto Tools Lab \u2014 Free Client-Side Crypto Calculators",
+  "url": "https://bs-crypto-tools.netlify.app/",
+  "description": "Fast, private, 100% client-side crypto calculators: Spot & Futures PnL + Fees, Position Size & Risk/Reward, DCA Average Entry, Live BTC & ETH Fees + Market Pulse, and Token FDV & Unlock Dilution.",
+  "inLanguage": "en"
+}
+  </script>
+  <style>
+:root {
+  --bg: #0b0f17;
+  --bg-card: #121826;
+  --bg-elev: #182133;
+  --border: #243047;
+  --border-hi: #334566;
+  --text: #eef2f8;
+  --muted: #93a3bc;
+  --accent: #06b6d4;
+  --accent-hi: #22d3ee;
+  --green: #10b981;
+  --green-bg: rgba(16, 185, 129, 0.12);
+  --red: #ef4444;
+  --red-bg: rgba(239, 68, 68, 0.12);
+  --amber: #f59e0b;
+  --radius: 12px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 15, 23, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+.brand:hover { text-decoration: none; }
+.brand-badge {
+  background: linear-gradient(135deg, #06b6d4, #10b981);
+  color: #061018; font-size: 0.78rem; font-weight: 800; padding: 4px 8px; border-radius: 7px; letter-spacing: 0.04em;
+}
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav a { color: var(--muted); font-size: 0.88rem; font-weight: 500; padding: 7px 11px; border-radius: 8px; transition: background 0.15s, color 0.15s; }
+.nav a:hover { background: var(--bg-elev); color: var(--text); text-decoration: none; }
+.nav a.active { background: rgba(6, 182, 212, 0.16); color: var(--accent-hi); border: 1px solid rgba(34, 211, 238, 0.35); }
+.container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }
+.hero { margin-bottom: 26px; }
+.hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+.hero p { color: var(--muted); max-width: 760px; font-size: 0.98rem; }
+.grid-2 { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 20px; align-items: start; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.card h2 { font-size: 1.08rem; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+.card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 8px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.field label { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+input[type="number"], input[type="text"] {
+  width: 100%; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px;
+  color: var(--text); font-family: var(--mono); font-size: 0.96rem; padding: 10px 12px; outline: none; transition: border-color 0.15s;
+}
+input:focus { border-color: var(--accent); }
+.seg-group { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.seg-btn {
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
+  font-family: var(--font); font-size: 0.83rem; font-weight: 600; padding: 8px 13px; border-radius: 8px; cursor: pointer;
+}
+.seg-btn:hover { color: var(--text); border-color: var(--border-hi); }
+.seg-btn.active { background: rgba(6, 182, 212, 0.2); border-color: var(--accent); color: #fff; }
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.preset-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  font-size: 0.78rem; font-weight: 600; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+.preset-btn:hover { border-color: var(--accent); color: var(--accent-hi); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: var(--font); font-size: 0.88rem; font-weight: 700; padding: 10px 16px;
+  border-radius: 9px; border: 1px solid transparent; cursor: pointer; transition: opacity 0.15s, background 0.15s;
+}
+.btn-primary { background: linear-gradient(135deg, #06b6d4, #10b981); color: #061018; }
+.btn-primary:hover { opacity: 0.92; text-decoration: none; }
+.btn-secondary { background: var(--bg-elev); border-color: var(--border); color: var(--text); }
+.btn-secondary:hover { border-color: var(--border-hi); }
+.btn-emerald { background: rgba(16, 185, 129, 0.16); border-color: var(--green); color: #34d399; }
+.btn-emerald:hover { background: rgba(16, 185, 129, 0.26); }
+.stat-hero { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+.stat-hero .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-hero .v { font-family: var(--mono); font-size: 1.68rem; font-weight: 800; margin-top: 4px; }
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.warn { color: var(--amber); }
+.neu { color: var(--text); }
+.stat-list { display: flex; flex-direction: column; gap: 10px; }
+.stat-row {
+  display: flex; justify-content: space-between; align-items: center; padding: 10px 12px;
+  background: var(--bg-elev); border-radius: 8px; border: 1px solid rgba(36, 48, 71, 0.75); gap: 12px;
+}
+.stat-row .k { font-size: 0.85rem; color: var(--muted); }
+.stat-row .v { font-family: var(--mono); font-size: 0.92rem; font-weight: 700; text-align: right; }
+.note { font-size: 0.81rem; color: var(--muted); margin-top: 10px; }
+.status-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 18px; font-size: 0.84rem;
+}
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 7px; }
+.status-dot.loading { background: var(--amber); }
+.status-dot.offline { background: var(--red); }
+.pulse-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 720px) { .pulse-box { grid-template-columns: 1fr; } }
+.pulse-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.pulse-item .k { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.pulse-item .v { font-family: var(--mono); font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
+.pulse-item .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.bar-wrap { margin: 14px 0; }
+.bar-track { height: 12px; border-radius: 999px; background: #0f172a; border: 1px solid var(--border); overflow: hidden; display: flex; }
+.bar-circ { background: #10b981; height: 100%; transition: width 0.2s; }
+.bar-unlock { background: #f59e0b; height: 100%; transition: width 0.2s; }
+.bar-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--muted); margin-top: 7px; }
+.bar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot-c { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+.dot-u { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
+.dot-l { width: 8px; height: 8px; border-radius: 50%; background: #334155; }
+.support-panel { margin-top: 40px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.support-panel h2 { font-size: 1.06rem; margin-bottom: 6px; }
+.support-panel > p { font-size: 0.87rem; color: var(--muted); margin-bottom: 16px; }
+.wallet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 760px) { .wallet-grid { grid-template-columns: 1fr; } }
+.wallet-item { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.wallet-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.wallet-label { font-size: 0.8rem; font-weight: 700; color: var(--accent-hi); }
+.copy-btn {
+  background: rgba(6, 182, 212, 0.14); border: 1px solid rgba(34, 211, 238, 0.35); color: var(--accent-hi);
+  font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(6, 182, 212, 0.25); }
+.wallet-addr { font-family: var(--mono); font-size: 0.78rem; color: var(--text); word-break: break-all; }
+.disclaimer {
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+}
+.tool-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: border-color 0.15s, transform 0.15s; }
+.tool-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tool-tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--accent-hi);
+  background: rgba(6, 182, 212, 0.13); border: 1px solid rgba(34, 211, 238, 0.3);
+  padding: 3px 8px; border-radius: 6px; margin-bottom: 10px; font-family: var(--mono);
+}
+.tool-card p { color: var(--muted); font-size: 0.89rem; }
+.pill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+@media (max-width: 800px) { .pill-grid { grid-template-columns: 1fr; } }
+.pill-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.pill-box h3 { font-size: 0.94rem; margin-bottom: 5px; }
+.pill-box p { font-size: 0.84rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-badge">BS</span>
+      <span>BS Free Crypto Tools</span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="/" class="active">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a></nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Free Crypto Trading &amp; On-Chain Calculators</h1>
+    <p>Zero sign-up, zero tracking, instant browser math. Size trades with exact risk %, check live BTC &amp; ETH transfer fees, model token FDV unlock dilution, and export clean PNG cards.</p>
+  </section>
+
+  <section class="grid-3" aria-label="Available Calculators">
+    <article class="card tool-card">
+      <div>
+        <span class="tool-tag">SPOT &amp; FUTURES + PNG CARD</span>
+        <h2>Crypto PnL &amp; Fee Calculator</h2>
+        <p>Compute Gross &amp; Net PnL, Maker/Taker fees (Binance, Bybit &amp; custom presets), fee-adjusted breakeven, margin ROI, estimated liquidation price, and export a shareable PNG Trade Card.</p>
+      </div>
+      <a class="btn btn-primary" href="/pnl-calculator/">Open PnL Calculator &rarr;</a>
+    </article>
+
+    <article class="card tool-card">
+      <div>
+        <span class="tool-tag">RISK MANAGEMENT</span>
+        <h2>Position Size &amp; Risk/Reward</h2>
+        <p>Size every trade from your exact account balance and risk percentage (0.5%, 1%, 2%, 3%). Get position size in coins and USD, required margin, stop distance, and Risk:Reward ratio.</p>
+      </div>
+      <a class="btn btn-primary" href="/position-size-calculator/">Open Position Size &rarr;</a>
+    </article>
+
+    <article class="card tool-card">
+      <div>
+        <span class="tool-tag">PORTFOLIO AVERAGING</span>
+        <h2>DCA &amp; Average Entry</h2>
+        <p>Add unlimited buy orders in USD or coin quantity to find your weighted average entry price, total invested capital, breakeven target, and live unrealized PnL.</p>
+      </div>
+      <a class="btn btn-primary" href="/dca-calculator/">Open DCA Calculator &rarr;</a>
+    </article>
+
+    <article class="card tool-card">
+      <div>
+        <span class="tool-tag">LIVE ON-CHAIN + PULSE</span>
+        <h2>Live BTC &amp; ETH Fee Calculator</h2>
+        <p>Convert live Bitcoin sat/vB and Ethereum Gwei into exact USD costs for BTC sends, ETH transfers, ERC-20 tokens, and DEX swaps, alongside the live Crypto Fear &amp; Greed Index.</p>
+      </div>
+      <a class="btn btn-primary" href="/gas-fee-calculator/">Open Fee Calculator &rarr;</a>
+    </article>
+
+    <article class="card tool-card">
+      <div>
+        <span class="tool-tag">TOKENOMICS + PNG CARD</span>
+        <h2>Token FDV &amp; Unlock Dilution</h2>
+        <p>Calculate Market Cap, FDV/MCap ratio, locked supply overhang %, and flat-MCap diluted prices for full or custom unlocks — with shareable URL parameters and 1-click PNG cards.</p>
+      </div>
+      <a class="btn btn-primary" href="/fdv-dilution-calculator/">Open FDV Calculator &rarr;</a>
+    </article>
+  </section>
+
+  <div id="bs-native-sponsor" data-slot="hub"></div>
+
+  <section class="pill-grid" aria-label="Why BS Free Crypto Tools">
+    <div class="pill-box">
+      <h3>100% Client-Side &amp; Instant</h3>
+      <p>Pure HTML, CSS, and JavaScript with zero heavy frameworks. Loads in milliseconds and works cleanly on desktop or mobile.</p>
+    </div>
+    <div class="pill-box">
+      <h3>Private by Default</h3>
+      <p>No accounts, no cookies, no trackers, and no wallet connections required. Your trade numbers stay strictly in your browser.</p>
+    </div>
+    <div class="pill-box">
+      <h3>Clean &amp; Non-Intrusive</h3>
+      <p>Zero popups, zero sticky spam bars, and zero financial advice — just fast math, live public fee feeds, and shareable PNG cards.</p>
+    </div>
+  </section>
+
+  <section class="support-panel" aria-label="Support These Free Tools">
+  <h2>Support These Free Tools</h2>
+  <p>100% free, client-side, zero sign-up, and zero tracking. If these calculators help you trade smarter or save on fees, you can support ongoing development with a tip on any network below:</p>
+  <div class="wallet-grid">
+    <div class="wallet-item"><div class="wallet-top"><span class="wallet-label">EVM (ETH / Polygon / Base / Arbitrum / BNB)</span><button type="button" class="copy-btn" data-copy="0xDAeFa46C6b3097B322c21ff275bca3838A36A29b" id="copyBtn0">Copy</button></div><div class="wallet-addr">0xDAeFa46C6b3097B322c21ff275bca3838A36A29b</div></div>
+    <div class="wallet-item"><div class="wallet-top"><span class="wallet-label">BTC (Native SegWit)</span><button type="button" class="copy-btn" data-copy="bc1qtnfy5p0hppl8udewk0wqcj4jsgpqcgmwv562f6" id="copyBtn1">Copy</button></div><div class="wallet-addr">bc1qtnfy5p0hppl8udewk0wqcj4jsgpqcgmwv562f6</div></div>
+    <div class="wallet-item"><div class="wallet-top"><span class="wallet-label">SOL (Solana)</span><button type="button" class="copy-btn" data-copy="5Ci6bW6dz9PYyHaocEzdJepS5PFE9bGDZViE5iw8yyXs" id="copyBtn2">Copy</button></div><div class="wallet-addr">5Ci6bW6dz9PYyHaocEzdJepS5PFE9bGDZViE5iw8yyXs</div></div>
+    <div class="wallet-item"><div class="wallet-top"><span class="wallet-label">TRON (TRC-20)</span><button type="button" class="copy-btn" data-copy="TJByrW8GohK34x2psex9FFekM8KUdgVhdx" id="copyBtn3">Copy</button></div><div class="wallet-addr">TJByrW8GohK34x2psex9FFekM8KUdgVhdx</div></div>
+  </div>
+  <div id="bs-footer-strip"></div>
+  <div class="disclaimer">
+    <span>Informational &amp; mathematical tools only — not financial, investment, or trading advice.</span>
+    <span>Contact &amp; Sponsors: <a href="https://github.com/bsgptlab/crypto-tools-lab/issues">GitHub Issues</a></span>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var val = btn.getAttribute('data-copy');
+      if (!val) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function(){
+          var old = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(function(){ btn.textContent = old; }, 1400);
+        });
+      }
+    });
+  });
+})();
+</script>
+<script src="/assets/monetize.js" defer></script>
+</body>
+</html>
