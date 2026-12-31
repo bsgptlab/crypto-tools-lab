@@ -3,37 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crypto DCA & Average Entry Calculator — BS Free Crypto Tools</title>
-  <meta name="description" content="Calculate weighted average entry price, total invested capital, total coins, breakeven target, and unrealized PnL across multiple crypto DCA buys.">
-  <meta property="og:title" content="Crypto DCA & Average Entry Calculator — BS Free Crypto Tools">
-  <meta property="og:description" content="Calculate weighted average entry price, total invested capital, total coins, breakeven target, and unrealized PnL across multiple crypto DCA buys.">
+  <title>Crypto DCA Calculator: Weighted Average Entry Price</title>
+  <meta name="description" content="Free DCA calculator: weighted average entry price, total invested, total coins, breakeven price and unrealized PnL across multiple crypto buys.">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/dca-calculator/">
+  <meta property="og:site_name" content="Crypto Tools Lab">
+  <meta property="og:title" content="Crypto DCA Calculator: Weighted Average Entry Price">
+  <meta property="og:description" content="Free DCA calculator: weighted average entry price, total invested, total coins, breakeven price and unrealized PnL across multiple crypto buys.">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/dca-calculator/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
-  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/dca-calculator/">
-  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/dca-calculator/">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/pin-share.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="1500">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators (portrait)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Crypto DCA Calculator: Weighted Average Entry Price">
+  <meta name="twitter:description" content="Free DCA calculator: weighted average entry price, total invested, total coins, breakeven price and unrealized PnL across multiple crypto buys.">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta name="twitter:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta name="twitter:site" content="@CryptoToolsLab">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Crypto DCA & Average Entry Calculator",
-  "url": "https://bs-crypto-tools.netlify.app/dca-calculator/",
-  "description": "Calculate weighted average entry price, total invested capital, total coins, breakeven target, and unrealized PnL across multiple crypto DCA buys.",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires JavaScript",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://bs-crypto-tools.netlify.app/dca-calculator/#app",
+      "name": "Crypto DCA & Average Entry Calculator",
+      "url": "https://bs-crypto-tools.netlify.app/dca-calculator/",
+      "description": "Free DCA calculator: weighted average entry price, total invested, total coins, breakeven price and unrealized PnL across multiple crypto buys.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@id": "https://bs-crypto-tools.netlify.app/#website"
+      },
+      "publisher": {
+        "@id": "https://bs-crypto-tools.netlify.app/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Crypto Tools Lab",
+          "item": "https://bs-crypto-tools.netlify.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Crypto DCA & Average Entry Calculator",
+          "item": "https://bs-crypto-tools.netlify.app/dca-calculator/"
+        }
+      ]
+    }
+  ]
 }
   </script>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <style>
 :root {
   --bg: #0b0f17;
@@ -96,7 +136,7 @@ a:hover { text-decoration: underline; }
 .brand:hover { text-decoration: none; }
 .brand-badge {
   background: linear-gradient(135deg, #06b6d4, #10b981);
-  color: #fff;
+  color: #061018;
   font-size: 0.78rem;
   font-weight: 800;
   padding: 4px 8px;
@@ -297,7 +337,7 @@ input:disabled {
 }
 .btn-primary {
   background: var(--accent);
-  color: #fff;
+  color: #061018;
 }
 .btn-primary:hover { opacity: 0.92; text-decoration: none; }
 .btn-secondary {
@@ -471,6 +511,26 @@ input:disabled {
   cursor: pointer;
 }
 .rm-btn:hover { border-color: var(--red); color: var(--red); }
+/* QA mobile fixes: 16px inputs prevent iOS focus zoom; larger tap targets */
+input[type="number"], input[type="text"] { font-size: 16px; }
+.preset-btn, .seg-btn, .copy-btn, .nav a { min-height: 40px; display: inline-flex; align-items: center; }
+.rm-btn { min-width: 40px; }
+.related-tools { margin-top: 32px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.related-tools h2 { font-size: 1.06rem; margin-bottom: 12px; }
+.related-tools ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 800px) { .related-tools ul { grid-template-columns: 1fr; } }
+.related-tools li { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; font-size: 0.85rem; color: var(--muted); }
+.related-tools li a { font-weight: 700; }
+.related-tools .guides-line { margin-top: 12px; font-size: 0.86rem; color: var(--muted); }
+.guides-list { margin-top: 26px; }
+
+/* Site-wide footer cross-links */
+.site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+.site-footer .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 10px; }
+.site-footer .footer-nav a { color: var(--muted); font-size: 0.85rem; padding: 8px 10px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 36px; }
+.site-footer .footer-nav a:hover { color: var(--text); background: var(--bg-elev); text-decoration: none; }
+.site-footer .footer-nav a[aria-current="page"] { color: var(--accent-hi); }
+.site-footer .footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -479,11 +539,9 @@ input:disabled {
   <div class="topbar-inner">
     <a class="brand" href="/">
       <span class="brand-badge">BS</span>
-      <span>BS Free Crypto Tools</span>
+      <span>Crypto Tools Lab</span>
     </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/" class="active">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a>
-    </nav>
+    <nav class="nav" aria-label="Primary"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/" class="active" aria-current="page">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
   </div>
 </header>
   <main class="container">
@@ -511,7 +569,7 @@ input:disabled {
 
     <div class="field">
       <label for="dcaCurrentPrice">Current or Target Price (USD, Optional)</label>
-      <input type="number" id="dcaCurrentPrice" step="any" min="0">
+      <input type="number" inputmode="decimal" id="dcaCurrentPrice" step="any" min="0">
     </div>
   </section>
 
@@ -533,6 +591,28 @@ input:disabled {
 </div>
     
 <div id="bs-native-sponsor" data-slot="dca"></div>
+
+<section class="card" id="howItWorks" aria-label="How it works" style="margin-top:20px;">
+  <h2>How it works</h2>
+  <ul style="padding-left:20px;color:var(--muted);font-size:0.9rem;">
+    <li>Amount in USD: coins bought in a row = Invested USD / Buy Price. Amount in Qty: invested in a row = Quantity x Buy Price.</li>
+    <li>Weighted average entry = Total invested / Total coins. The target breakeven price equals the average entry (fees excluded).</li>
+    <li>Unrealised PnL = Total coins x Current price - Total invested; PnL % = Unrealised PnL / Total invested x 100.</li>
+    <li>Rows with an empty, zero or negative price or amount are ignored.</li>
+  </ul>
+  <p class="note">Educational, not financial advice.</p>
+</section>
+
+<!-- SEO patch: Related tools -->
+<section class="related-tools" aria-label="Related tools">
+  <h2>Related tools</h2>
+  <ul>
+    <li><a href="/pnl-calculator/">Crypto Spot &amp; Futures PnL + Fee Calculator</a>: See net PnL and fees when you close a DCA position.</li>
+    <li><a href="/position-size-calculator/">Crypto Position Size &amp; Risk/Reward Calculator</a>: Plan how much of your account each buy should risk.</li>
+    <li><a href="/gas-fee-calculator/">Live BTC &amp; ETH Fee Calculator</a>: Estimate network fees that apply to each on-chain buy.</li>
+  </ul>
+  <p class="guides-line">Related guide: <a href="/guides/dca-vs-lump-sum/">DCA vs Lump Sum: How Each Works, With the Average-Entry Formula</a></p>
+</section>
 
 <section class="support-panel" aria-label="Support These Free Tools">
   <h2>Support These Free Tools</h2>
@@ -571,10 +651,14 @@ input:disabled {
   <div id="bs-footer-strip"></div>
   <div class="disclaimer">
     <span>Estimates for educational use only, not financial advice.</span>
-    <span>BS Free Crypto Tools &middot; Runs 100% locally in your browser</span>
+    <span>Crypto Tools Lab &middot; Runs 100% locally in your browser</span>
   </div>
 </section>
-  </main>
+  <footer class="site-footer" aria-label="Site footer">
+  <nav class="footer-nav" aria-label="All tools"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/" aria-current="page">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
+  <div class="footer-note"><span>Crypto Tools Lab &middot; Informational &amp; mathematical tools only, not financial, investment, or trading advice.</span><span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span></div>
+</footer>
+</main>
   <script>
 (function initCopyButtons() {
   document.querySelectorAll('.copy-btn').forEach(function(btn) {
@@ -656,8 +740,8 @@ input:disabled {
     row.className = 'dca-row';
     row.innerHTML =
       '<div class="dca-num">Buy</div>' +
-      '<div class="field" style="margin-bottom:0;"><label>Buy Price (USD)</label><input type="number" class="dca-price" step="any" min="0"></div>' +
-      '<div class="field" style="margin-bottom:0;"><label class="amt-label">' + (dcaMode === 'usd' ? 'Invested (USD)' : 'Quantity (Coins)') + '</label><input type="number" class="dca-amt" step="any" min="0"></div>' +
+      '<div class="field" style="margin-bottom:0;"><label class="price-label">Buy Price (USD)</label><input type="number" inputmode="decimal" class="dca-price" step="any" min="0"></div>' +
+      '<div class="field" style="margin-bottom:0;"><label class="amt-label">' + (dcaMode === 'usd' ? 'Invested (USD)' : 'Quantity (Coins)') + '</label><input type="number" inputmode="decimal" class="dca-amt" step="any" min="0"></div>' +
       '<button type="button" class="rm-btn" aria-label="Remove row">&times;</button>';
     row.querySelector('.dca-price').addEventListener('input', calculate);
     row.querySelector('.dca-amt').addEventListener('input', calculate);
@@ -670,6 +754,12 @@ input:disabled {
     });
     rowsContainer.appendChild(row);
     updateRowLabels();
+    rowsContainer.querySelectorAll('.dca-row').forEach(function(r, i) {
+      var p = r.querySelector('.dca-price'), a = r.querySelector('.dca-amt');
+      p.id = 'dcaPrice' + (i + 1); a.id = 'dcaAmt' + (i + 1);
+      r.querySelector('.price-label').htmlFor = p.id;
+      r.querySelector('.amt-label').htmlFor = a.id;
+    });
   }
 
   function clearOut() {
@@ -749,5 +839,23 @@ input:disabled {
 })();
 </script>
 <script src="/assets/monetize.js" defer></script>
+<script src="/assets/tools-lab-share.js" defer></script>
+<script defer>
+window.addEventListener("DOMContentLoaded", function(){
+  if (!window.ToolsLabShare) return;
+  ToolsLabShare.init({
+  fields: [
+    {n:'dmode', t:'enum', v:['usd','qty'], get:function(){var b=document.getElementById('dcaModeQty');return b&&/(^| )active/.test(b.className)?'qty':'usd'}, set:function(v){var b=document.getElementById(v==='qty'?'dcaModeQty':'dcaModeUsd');if(b)b.click()}, skip:'usd'},
+    {n:'rows', t:'rows',
+      get:function(){var out=[];document.querySelectorAll('#dcaRows .dca-row').forEach(function(r){var p=r.querySelector('.dca-price').value.trim(),a=r.querySelector('.dca-amt').value.trim();if(p||a)out.push((p||'0')+':'+(a||'0'))});return out.join(',')},
+      set:function(v){var rows=v.split(','),c=document.getElementById('dcaRows'),add=document.getElementById('addRowBtn');
+        while(c.querySelectorAll('.dca-row').length<rows.length)add.click();
+        c.querySelectorAll('.dca-row').forEach(function(r,i){if(i>=rows.length)return;var ab=rows[i].split(':');
+          [['.dca-price',ab[0]],['.dca-amt',ab[1]]].forEach(function(x){var e=r.querySelector(x[0]);e.value=+x[1]>0?x[1]:'';e.dispatchEvent(new Event('input',{bubbles:true}))})})}},
+    {n:'cur', id:'dcaCurrentPrice', min:0}
+  ]
+  });
+});
+</script>
 </body>
 </html>

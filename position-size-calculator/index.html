@@ -3,37 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crypto Position Size & Risk/Reward Calculator — BS Free Crypto Tools</title>
-  <meta name="description" content="Calculate exact crypto position size in coins and USD from your account balance, risk percentage, entry, stop-loss, and take-profit levels.">
-  <meta property="og:title" content="Crypto Position Size & Risk/Reward Calculator — BS Free Crypto Tools">
-  <meta property="og:description" content="Calculate exact crypto position size in coins and USD from your account balance, risk percentage, entry, stop-loss, and take-profit levels.">
+  <title>Crypto Position Size Calculator: Risk per Trade &amp; R:R</title>
+  <meta name="description" content="Calculate crypto position size in coins and USD from account balance, risk percentage, entry, stop-loss and take-profit, plus the risk/reward ratio.">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/position-size-calculator/">
+  <meta property="og:site_name" content="Crypto Tools Lab">
+  <meta property="og:title" content="Crypto Position Size Calculator: Risk per Trade &amp; R:R">
+  <meta property="og:description" content="Calculate crypto position size in coins and USD from account balance, risk percentage, entry, stop-loss and take-profit, plus the risk/reward ratio.">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/position-size-calculator/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
-  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/position-size-calculator/">
-  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/position-size-calculator/">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/pin-share.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="1500">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators (portrait)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Crypto Position Size Calculator: Risk per Trade &amp; R:R">
+  <meta name="twitter:description" content="Calculate crypto position size in coins and USD from account balance, risk percentage, entry, stop-loss and take-profit, plus the risk/reward ratio.">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta name="twitter:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta name="twitter:site" content="@CryptoToolsLab">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Crypto Position Size & Risk/Reward Calculator",
-  "url": "https://bs-crypto-tools.netlify.app/position-size-calculator/",
-  "description": "Calculate exact crypto position size in coins and USD from your account balance, risk percentage, entry, stop-loss, and take-profit levels.",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires JavaScript",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://bs-crypto-tools.netlify.app/position-size-calculator/#app",
+      "name": "Crypto Position Size & Risk/Reward Calculator",
+      "url": "https://bs-crypto-tools.netlify.app/position-size-calculator/",
+      "description": "Calculate crypto position size in coins and USD from account balance, risk percentage, entry, stop-loss and take-profit, plus the risk/reward ratio.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@id": "https://bs-crypto-tools.netlify.app/#website"
+      },
+      "publisher": {
+        "@id": "https://bs-crypto-tools.netlify.app/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Crypto Tools Lab",
+          "item": "https://bs-crypto-tools.netlify.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Crypto Position Size & Risk/Reward Calculator",
+          "item": "https://bs-crypto-tools.netlify.app/position-size-calculator/"
+        }
+      ]
+    }
+  ]
 }
   </script>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <style>
 :root {
   --bg: #0b0f17;
@@ -96,7 +136,7 @@ a:hover { text-decoration: underline; }
 .brand:hover { text-decoration: none; }
 .brand-badge {
   background: linear-gradient(135deg, #06b6d4, #10b981);
-  color: #fff;
+  color: #061018;
   font-size: 0.78rem;
   font-weight: 800;
   padding: 4px 8px;
@@ -297,7 +337,7 @@ input:disabled {
 }
 .btn-primary {
   background: var(--accent);
-  color: #fff;
+  color: #061018;
 }
 .btn-primary:hover { opacity: 0.92; text-decoration: none; }
 .btn-secondary {
@@ -443,6 +483,26 @@ input:disabled {
   justify-content: space-between;
   gap: 8px;
 }
+/* QA mobile fixes: 16px inputs prevent iOS focus zoom; larger tap targets */
+input[type="number"], input[type="text"] { font-size: 16px; }
+.preset-btn, .seg-btn, .copy-btn, .nav a { min-height: 40px; display: inline-flex; align-items: center; }
+.rm-btn { min-width: 40px; }
+.related-tools { margin-top: 32px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.related-tools h2 { font-size: 1.06rem; margin-bottom: 12px; }
+.related-tools ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 800px) { .related-tools ul { grid-template-columns: 1fr; } }
+.related-tools li { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; font-size: 0.85rem; color: var(--muted); }
+.related-tools li a { font-weight: 700; }
+.related-tools .guides-line { margin-top: 12px; font-size: 0.86rem; color: var(--muted); }
+.guides-list { margin-top: 26px; }
+
+/* Site-wide footer cross-links */
+.site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+.site-footer .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 10px; }
+.site-footer .footer-nav a { color: var(--muted); font-size: 0.85rem; padding: 8px 10px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 36px; }
+.site-footer .footer-nav a:hover { color: var(--text); background: var(--bg-elev); text-decoration: none; }
+.site-footer .footer-nav a[aria-current="page"] { color: var(--accent-hi); }
+.site-footer .footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -451,11 +511,9 @@ input:disabled {
   <div class="topbar-inner">
     <a class="brand" href="/">
       <span class="brand-badge">BS</span>
-      <span>BS Free Crypto Tools</span>
+      <span>Crypto Tools Lab</span>
     </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/" class="active">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a>
-    </nav>
+    <nav class="nav" aria-label="Primary"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/" class="active" aria-current="page">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
   </div>
 </header>
   <main class="container">
@@ -472,11 +530,11 @@ input:disabled {
     <div class="field-grid">
       <div class="field">
         <label for="acctBalance">Account Balance (USD)</label>
-        <input type="number" id="acctBalance" step="any" min="0">
+        <input type="number" inputmode="decimal" id="acctBalance" step="any" min="0">
       </div>
       <div class="field">
         <label for="riskPct">Risk per Trade (%)</label>
-        <input type="number" id="riskPct" step="any" min="0">
+        <input type="number" inputmode="decimal" id="riskPct" step="any" min="0">
       </div>
     </div>
 
@@ -493,22 +551,22 @@ input:disabled {
     <div class="field-grid">
       <div class="field">
         <label for="posEntry">Entry Price (USD)</label>
-        <input type="number" id="posEntry" step="any" min="0">
+        <input type="number" inputmode="decimal" id="posEntry" step="any" min="0">
       </div>
       <div class="field">
         <label for="posStop">Stop-Loss Price (USD)</label>
-        <input type="number" id="posStop" step="any" min="0">
+        <input type="number" inputmode="decimal" id="posStop" step="any" min="0">
       </div>
     </div>
 
     <div class="field-grid">
       <div class="field">
         <label for="posTarget">Take-Profit Price (USD, Optional)</label>
-        <input type="number" id="posTarget" step="any" min="0">
+        <input type="number" inputmode="decimal" id="posTarget" step="any" min="0">
       </div>
       <div class="field">
         <label for="posLeverage">Leverage (Optional, default 1x)</label>
-        <input type="number" id="posLeverage" step="1" min="1" max="125">
+        <input type="number" inputmode="decimal" id="posLeverage" step="1" min="1" max="125">
       </div>
     </div>
 
@@ -538,6 +596,29 @@ input:disabled {
 </div>
     
 <div id="bs-native-sponsor" data-slot="position"></div>
+
+<section class="card" id="howItWorks" aria-label="How it works" style="margin-top:20px;">
+  <h2>How it works</h2>
+  <ul style="padding-left:20px;color:var(--muted);font-size:0.9rem;">
+    <li>Risk amount = Account Balance x Risk % / 100.</li>
+    <li>Units = Risk amount / |Entry - Stop-Loss|. Position notional = Units x Entry. Direction is Long when the stop is below entry, Short when it is above.</li>
+    <li>Required margin = Notional / Leverage. Stop distance % = |Entry - Stop| / Entry x 100.</li>
+    <li>Potential profit = Units x |Take-Profit - Entry|. Risk : Reward = Potential profit / Risk amount.</li>
+    <li>Fees, slippage and funding are not included, so the realised loss at the stop can exceed the risk amount.</li>
+  </ul>
+  <p class="note">Educational, not financial advice.</p>
+</section>
+
+<!-- SEO patch: Related tools -->
+<section class="related-tools" aria-label="Related tools">
+  <h2>Related tools</h2>
+  <ul>
+    <li><a href="/pnl-calculator/">Crypto Spot &amp; Futures PnL + Fee Calculator</a>: Check net PnL, fees and breakeven for the trade you sized.</li>
+    <li><a href="/dca-calculator/">Crypto DCA &amp; Average Entry Calculator</a>: Track average entry if you build the position in parts.</li>
+    <li><a href="/fdv-dilution-calculator/">Token FDV &amp; Unlock Dilution Calculator</a>: Check supply overhang before sizing a new token.</li>
+  </ul>
+  <p class="guides-line">Related guide: <a href="/guides/position-sizing-risk-per-trade/">Position Sizing and Risk per Trade Explained</a></p>
+</section>
 
 <section class="support-panel" aria-label="Support These Free Tools">
   <h2>Support These Free Tools</h2>
@@ -576,10 +657,14 @@ input:disabled {
   <div id="bs-footer-strip"></div>
   <div class="disclaimer">
     <span>Estimates for educational use only, not financial advice.</span>
-    <span>BS Free Crypto Tools &middot; Runs 100% locally in your browser</span>
+    <span>Crypto Tools Lab &middot; Runs 100% locally in your browser</span>
   </div>
 </section>
-  </main>
+  <footer class="site-footer" aria-label="Site footer">
+  <nav class="footer-nav" aria-label="All tools"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/" aria-current="page">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
+  <div class="footer-note"><span>Crypto Tools Lab &middot; Informational &amp; mathematical tools only, not financial, investment, or trading advice.</span><span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span></div>
+</footer>
+</main>
   <script>
 (function initCopyButtons() {
   document.querySelectorAll('.copy-btn').forEach(function(btn) {
@@ -660,10 +745,20 @@ input:disabled {
     var sl = parseFloat(el.posStop.value);
     var tp = parseFloat(el.posTarget.value);
     var levRaw = parseFloat(el.posLeverage.value);
-    var lev = isNaN(levRaw) || levRaw < 1 ? 1 : Math.min(125, levRaw);
+    var lev = isNaN(levRaw) ? 1 : levRaw;
+    if (!isNaN(levRaw) && (levRaw < 1 || levRaw > 125)) {
+      clearOut();
+      showWarn('Leverage must be between 1x and 125x.');
+      return;
+    }
 
     if (!(bal > 0) || !(rPct > 0) || !(entry > 0) || !(sl > 0)) {
       clearOut();
+      return;
+    }
+    if (rPct > 100) {
+      clearOut();
+      showWarn('Risk per trade cannot exceed 100% of the account balance.');
       return;
     }
     if (entry === sl) {
@@ -686,10 +781,11 @@ input:disabled {
     el.outPosUnits.textContent = fmtUnits(units);
     el.outRiskUsd.textContent = '-' + fmtUsd(riskAmount);
     el.outReqMargin.textContent = fmtUsd(reqMargin) + (lev > 1 ? ' (' + lev + 'x)' : '');
-    el.outSlDist.textContent = slDistPct.toFixed(2) + '%';
+    el.outSlDist.textContent = (slDistPct > 0 && slDistPct < 0.01 ? slDistPct.toPrecision(2) : slDistPct.toFixed(2)) + '%';
 
+    var warns = [];
     if (reqMargin > bal) {
-      showWarn('Required margin exceeds your account balance. Lower risk %, widen stop-loss, or adjust leverage.');
+      warns.push('Required margin exceeds your account balance. Lower risk %, widen stop-loss, or adjust leverage.');
     }
 
     if (tp > 0) {
@@ -697,7 +793,7 @@ input:disabled {
       if (!validTp) {
         el.outPotProfit.textContent = '--';
         el.outRR.textContent = '--';
-        showWarn(isLong ? 'For a Long trade, Take-Profit should be above Entry Price.' : 'For a Short trade, Take-Profit should be below Entry Price.');
+        warns.push(isLong ? 'For a Long trade, Take-Profit should be above Entry Price.' : 'For a Short trade, Take-Profit should be below Entry Price.');
       } else {
         var potProfit = units * Math.abs(tp - entry);
         var rr = potProfit / riskAmount;
@@ -708,6 +804,7 @@ input:disabled {
       el.outPotProfit.textContent = '--';
       el.outRR.textContent = '--';
     }
+    showWarn(warns.join(' '));
   }
 
   document.querySelectorAll('.preset-btn').forEach(function(btn) {
@@ -730,5 +827,23 @@ input:disabled {
 })();
 </script>
 <script src="/assets/monetize.js" defer></script>
+<script src="/assets/tools-lab-share.js" defer></script>
+<script defer>
+window.addEventListener("DOMContentLoaded", function(){
+  if (!window.ToolsLabShare) return;
+  ToolsLabShare.init({
+  fields: [
+    {n:'bal', id:'acctBalance', min:0}, {n:'risk', id:'riskPct', min:0},
+    {n:'entry', id:'posEntry', min:0}, {n:'stop', id:'posStop', min:0}, {n:'tp', id:'posTarget', min:0},
+    {n:'lev', id:'posLeverage', min:1, max:125},
+    {n:'side', t:'enum', v:['long','short'], get:function(){var e=parseFloat(document.getElementById('posEntry').value),s=parseFloat(document.getElementById('posStop').value);return e>0&&s>0&&e!==s?(s<e?'long':'short'):''}, set:function(){}}
+  ],
+  chains: [
+    {label:'Liquidation & funding for this position', path:'/liquidation-funding-calculator/', map:{entry:'entry', lev:'leverage', side:'side'}},
+    {label:'PnL for this position', path:'/pnl-calculator/', map:{entry:'entry', lev:'lev', side:'side'}, extra:{mode:'futures'}}
+  ]
+  });
+});
+</script>
 </body>
 </html>

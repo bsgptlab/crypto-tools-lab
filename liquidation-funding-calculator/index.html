@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquidation Price &amp; Funding Cost Calculator | Crypto Tools Lab</title>
+  <meta name="description" content="Estimate the liquidation price, funding cost and break-even price of a linear USDT-margined perpetual position. Free, private and client-side.">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/liquidation-funding-calculator/">
+  <meta property="og:site_name" content="Crypto Tools Lab">
+  <meta property="og:title" content="Liquidation Price &amp; Funding Cost Calculator | Crypto Tools Lab">
+  <meta property="og:description" content="Estimate the liquidation price, funding cost and break-even price of a linear USDT-margined perpetual position. Free, private and client-side.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/liquidation-funding-calculator/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/pin-share.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="1500">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators (portrait)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Liquidation Price &amp; Funding Cost Calculator | Crypto Tools Lab">
+  <meta name="twitter:description" content="Estimate the liquidation price, funding cost and break-even price of a linear USDT-margined perpetual position. Free, private and client-side.">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta name="twitter:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta name="twitter:site" content="@CryptoToolsLab">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://bs-crypto-tools.netlify.app/liquidation-funding-calculator/#app",
+      "name": "Liquidation Price & Funding Cost Calculator",
+      "url": "https://bs-crypto-tools.netlify.app/liquidation-funding-calculator/",
+      "description": "Estimate the liquidation price, funding cost and break-even price of a linear USDT-margined perpetual position. Free, private and client-side.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@id": "https://bs-crypto-tools.netlify.app/#website"
+      },
+      "publisher": {
+        "@id": "https://bs-crypto-tools.netlify.app/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Crypto Tools Lab",
+          "item": "https://bs-crypto-tools.netlify.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Liquidation Price & Funding Cost Calculator",
+          "item": "https://bs-crypto-tools.netlify.app/liquidation-funding-calculator/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<style>
+:root {
+  --bg: #0b0f17; --bg-card: #121826; --bg-elev: #182133;
+  --border: #243047; --border-hi: #334566;
+  --text: #eef2f8; --muted: #93a3bc;
+  --accent: #06b6d4; --accent-hi: #22d3ee;
+  --green: #10b981; --green-bg: rgba(16, 185, 129, 0.12);
+  --red: #ef4444; --red-bg: rgba(239, 68, 68, 0.12);
+  --amber: #f59e0b; --amber-bg: rgba(245, 158, 11, 0.12);
+  --radius: 12px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html, body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.55; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { position: sticky; top: 0; z-index: 50; background: rgba(11, 15, 23, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.brand-badge { background: linear-gradient(135deg, #06b6d4, #10b981); color: #061018; font-size: 0.78rem; font-weight: 800; padding: 4px 8px; border-radius: 7px; letter-spacing: 0.04em; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav a { color: var(--muted); font-size: 0.88rem; font-weight: 500; padding: 7px 11px; border-radius: 8px; }
+.nav a:hover { background: var(--bg-elev); color: var(--text); text-decoration: none; }
+.container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 40px; }
+.hero { margin-bottom: 26px; }
+.hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+.hero p { color: var(--muted); max-width: 760px; font-size: 0.98rem; }
+.tool-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--accent-hi); background: rgba(6, 182, 212, 0.13); border: 1px solid rgba(34, 211, 238, 0.3); padding: 3px 8px; border-radius: 7px; margin-bottom: 12px; font-family: var(--mono); }
+.grid-2 { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 20px; align-items: start; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; min-width: 0; }
+.card h2 { font-size: 1.08rem; font-weight: 700; margin-bottom: 14px; }
+.card h3 { font-size: 0.96rem; font-weight: 700; margin: 20px 0 8px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin-bottom: 2px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+input[type="number"], select { width: 100%; min-width: 0; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; color: var(--text); font-family: var(--mono); font-size: 0.96rem; padding: 10px 12px; outline: none; transition: border-color 0.15s; }
+select { font-family: var(--font); }
+input:focus, select:focus { border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
+[aria-invalid="true"] { border-color: var(--red) !important; }
+.hint, .error, .warning { font-size: 0.78rem; line-height: 1.4; }
+.hint { color: var(--muted); }
+.error { color: #f87171; background: var(--red-bg); padding: 5px 8px; border-radius: 6px; }
+.warning { color: var(--amber); background: var(--amber-bg); padding: 5px 8px; border-radius: 6px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font); font-size: 0.88rem; font-weight: 700; padding: 10px 16px; border-radius: 9px; border: 1px solid transparent; cursor: pointer; }
+.btn-primary { background: linear-gradient(135deg, #06b6d4, #10b981); color: #061018; }
+.btn-primary:hover { opacity: 0.92; }
+.btn-secondary { background: var(--bg-elev); border-color: var(--border); color: var(--text); }
+.btn-secondary:hover { border-color: var(--border-hi); }
+.stat-hero { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+.stat-hero .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-hero .v { font-family: var(--mono); font-size: 1.68rem; font-weight: 800; margin-top: 4px; overflow-wrap: anywhere; }
+.stat-list { display: flex; flex-direction: column; gap: 10px; }
+.stat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg-elev); border-radius: 8px; border: 1px solid rgba(36, 48, 71, 0.75); gap: 12px; }
+.stat-row .k { font-size: 0.85rem; color: var(--muted); }
+.stat-row .v { font-family: var(--mono); font-size: 0.92rem; font-weight: 700; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.divider { margin-top: 6px; }
+.pos { color: var(--green); }
+.neg { color: #f87171; }
+.neu { color: var(--text); }
+.note { font-size: 0.81rem; color: var(--muted); margin-top: 12px; }
+#form-status { margin-bottom: 12px; }
+.section { margin-top: 20px; }
+.section p, .section li { color: #c5cfde; font-size: 0.9rem; }
+.section ul { padding-left: 20px; margin-top: 6px; }
+.section li + li { margin-top: 6px; }
+.formula { display: block; font-family: var(--mono); font-size: 0.82rem; color: var(--text); background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0; line-height: 1.7; }
+.disclaimer-box { margin-top: 20px; border: 1px solid rgba(245, 158, 11, 0.4); background: var(--amber-bg); border-radius: var(--radius); padding: 16px 20px; font-size: 0.9rem; }
+.disclaimer-box p + p { margin-top: 6px; }
+.footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .field-grid { grid-template-columns: 1fr; }
+  .container { padding: 20px 14px 32px; }
+  .card { padding: 16px; }
+  .topbar-inner { padding: 10px 14px; gap: 4px; }
+  .nav a { padding: 5px 8px; }
+  input[type="number"], select { font-size: 16px; }
+  .stat-hero .v { font-size: 1.4rem; }
+}
+
+/* Site-wide footer cross-links */
+.site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+.site-footer .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 10px; }
+.site-footer .footer-nav a { color: var(--muted); font-size: 0.85rem; padding: 8px 10px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 36px; }
+.site-footer .footer-nav a:hover { color: var(--text); background: var(--bg-elev); text-decoration: none; }
+.site-footer .footer-nav a[aria-current="page"] { color: var(--accent-hi); }
+.site-footer .footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--muted); }
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-badge">BS</span>
+      <span>Crypto Tools Lab</span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/" class="active" aria-current="page">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <span class="tool-tag">FREE · CLIENT-SIDE · LINEAR USDT-MARGINED PERPETUAL</span>
+    <h1>Liquidation Price &amp; Funding Cost Calculator</h1>
+    <p>Estimate the liquidation price, funding and break-even price of a single perpetual position. All calculations run in your browser. The prefilled values are illustrative examples, not market data.</p>
+  </section>
+
+  <div class="grid-2" id="calculator">
+    <section class="card" aria-labelledby="input-heading">
+      <h2 id="input-heading">Position inputs</h2>
+      <form id="calc-form" novalidate autocomplete="off">
+        <div id="form-status" class="error" role="alert" hidden></div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="entry">Entry price (USD)</label>
+            <input id="entry" name="entry" type="number" inputmode="decimal" min="0" step="any" value="50000" required aria-describedby="entry-error">
+            <span class="error" id="entry-error" hidden></span>
+          </div>
+          <div class="field">
+            <label for="margin">Position margin (USD)</label>
+            <input id="margin" name="margin" type="number" inputmode="decimal" min="0" step="any" value="1000" required aria-describedby="margin-hint margin-error">
+            <span class="hint" id="margin-hint">Notional = margin × leverage.</span>
+            <span class="error" id="margin-error" hidden></span>
+          </div>
+          <div class="field">
+            <label for="leverage">Leverage (×)</label>
+            <input id="leverage" name="leverage" type="number" inputmode="decimal" min="1" step="any" value="10" required aria-describedby="leverage-error">
+            <span class="error" id="leverage-error" hidden></span>
+          </div>
+          <div class="field">
+            <label for="mmr">Maintenance margin rate (%)</label>
+            <input id="mmr" name="mmr" type="number" inputmode="decimal" min="0" max="99.99" step="any" value="0.5" required aria-describedby="mmr-error mmr-warning">
+            <span class="error" id="mmr-error" hidden></span>
+            <span class="warning" id="mmr-warning" hidden></span>
+          </div>
+          <div class="field">
+            <label for="side">Side</label>
+            <select id="side" name="side">
+              <option value="long" selected>Long</option>
+              <option value="short">Short</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mode">Margin mode</label>
+            <select id="mode" name="mode">
+              <option value="isolated" selected>Isolated</option>
+              <option value="cross">Cross</option>
+            </select>
+          </div>
+          <div class="field full" id="extra-field" hidden>
+            <label for="extra">Extra free account balance (USD) — cross only</label>
+            <input id="extra" name="extra" type="number" inputmode="decimal" min="0" step="any" value="1000" aria-describedby="extra-hint extra-error" disabled>
+            <span class="hint" id="extra-hint">Additional collateral beyond the position margin. Enter 0 if there is none.</span>
+            <span class="error" id="extra-error" hidden></span>
+          </div>
+          <div class="field">
+            <label for="funding">Funding rate (% per 8h)</label>
+            <input id="funding" name="funding" type="number" inputmode="decimal" step="any" value="0.01" required aria-describedby="funding-hint funding-error">
+            <span class="hint" id="funding-hint">Enter a negative value for negative funding.</span>
+            <span class="error" id="funding-error" hidden></span>
+          </div>
+          <div class="field">
+            <label for="hours">Hours held</label>
+            <input id="hours" name="hours" type="number" inputmode="decimal" min="0" step="any" value="24" required aria-describedby="hours-hint hours-error">
+            <span class="hint" id="hours-hint">Fractional hours are allowed.</span>
+            <span class="error" id="hours-error" hidden></span>
+          </div>
+          <div class="field full">
+            <label for="fee">Taker fee per side (%) — optional</label>
+            <input id="fee" name="fee" type="number" inputmode="decimal" min="0" max="99.99" step="any" value="0.05" aria-describedby="fee-hint fee-error">
+            <span class="hint" id="fee-hint">Applied to both entry and exit. Leave blank to use 0.05%, or enter 0 for no fees.</span>
+            <span class="error" id="fee-error" hidden></span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Calculate</button>
+          <button class="btn btn-secondary" type="reset">Reset to defaults</button>
+        </div>
+        <noscript><p class="warning">Enable JavaScript to use this calculator.</p></noscript>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="result-heading">
+      <h2 id="result-heading">Estimated results</h2>
+      <div id="results-live" aria-live="polite" aria-atomic="false">
+        <p id="invalid-results" class="note" hidden>Results are hidden until all inputs are valid.</p>
+        <div id="results">
+          <div class="stat-hero">
+            <div class="k" id="liq-label">Liquidation price</div>
+            <div class="v neu" id="out-liq">—</div>
+            <div class="note" id="out-distance">—</div>
+          </div>
+          <div class="warning" id="result-warning" hidden></div>
+          <div class="stat-list">
+            <div class="stat-row"><span class="k">Notional value at entry</span><span class="v" id="out-notional">—</span></div>
+            <div class="stat-row"><span class="k">Quantity (units of base asset)</span><span class="v" id="out-quantity">—</span></div>
+            <div class="stat-row"><span class="k">Collateral</span><span class="v" id="out-collateral">—</span></div>
+            <div class="stat-row divider"><span class="k">Funding periods (hours ÷ 8)</span><span class="v" id="out-periods">—</span></div>
+            <div class="stat-row"><span class="k">Funding cost</span><span class="v" id="out-funding">—</span></div>
+            <div class="stat-row"><span class="k">Funding as % of position margin</span><span class="v" id="out-funding-pct">—</span></div>
+            <div class="stat-row"><span class="k">Annualised funding rate (simple)</span><span class="v" id="out-annual">—</span></div>
+            <div class="stat-row divider"><span class="k">Trading fees at break-even (entry + exit)</span><span class="v" id="out-fees">—</span></div>
+            <div class="stat-row"><span class="k">Break-even price</span><span class="v" id="out-breakeven">—</span></div>
+          </div>
+          <p class="note" id="cross-note" hidden></p>
+        </div>
+      </div>
+      <p class="note">Positive funding cost means you pay; negative means you receive. Annualised funding is the entered market rate, not adjusted for long or short.</p>
+    </section>
+  </div>
+
+  <section class="card section" id="how-it-works" aria-labelledby="how-heading">
+    <h2 id="how-heading">How it works</h2>
+    <p>This is a simplified model of one linear USDT-margined perpetual position, treating USD and USDT as equivalent. It uses a single maintenance margin rate, with no tiers, no liquidation fee and no unrealised profit or loss from other positions. Percentages entered above are converted to decimals: 0.5% = 0.005.</p>
+    <h3>Position size</h3>
+    <code class="formula">Notional = position margin × L
+Q (quantity) = notional ÷ entry
+Collateral = position margin (isolated)
+Collateral = position margin + extra free account balance (cross)</code>
+    <p>L is leverage and MMR is the maintenance margin rate.</p>
+    <h3>Liquidation price</h3>
+    <code class="formula">Isolated long:  liq = entry × (1 − 1/L + MMR)
+Isolated short: liq = entry × (1 + 1/L − MMR)
+
+Cross long:     liq = (entry × Q − collateral) ÷ (Q × (1 − MMR))
+Cross short:    liq = (entry × Q + collateral) ÷ (Q × (1 + MMR))
+
+Distance to liquidation (%) = (liq − entry) ÷ entry × 100</code>
+    <ul>
+      <li>The cross formulas find the price at which collateral plus unrealised profit or loss equals MMR × the position value at that price.</li>
+      <li>The isolated formulas are an approximation that applies MMR to the entry value instead. With an extra balance of 0, cross results are close to isolated results but not identical when MMR is above 0; they are identical when MMR is 0.</li>
+      <li>Liquidation prices are clamped at 0. If a long has no liquidation price at or above 0, the calculator shows 0 and says there is no liquidation within price ≥ 0.</li>
+      <li>Liquidation is calculated from initial collateral only. Funding and trading fees affect break-even, but not the liquidation price in this model.</li>
+    </ul>
+    <h3>Funding</h3>
+    <code class="formula">Funding periods = hours ÷ 8
+Long funding cost  =  notional × funding rate × funding periods
+Short funding cost = −notional × funding rate × funding periods
+Funding as % of margin = funding cost ÷ position margin × 100
+Annualised funding rate (%) = funding rate (%) × 3 × 365</code>
+    <p>Longs pay and shorts receive when the funding rate is positive; the reverse applies when it is negative. Funding is assumed constant and is based on the entry notional. Fractional periods are prorated. In reality, venues charge funding at discrete timestamps, and the rate can change. Annualised funding is simple and uncompounded.</p>
+    <h3>Break-even price</h3>
+    <code class="formula">Entry fee = entry × Q × fee rate
+Long break-even  = (entry × Q × (1 + fee rate) + funding cost) ÷ (Q × (1 − fee rate))
+Short break-even = (entry × Q × (1 − fee rate) − funding cost) ÷ (Q × (1 + fee rate))</code>
+    <p>Break-even is solved exactly: the price at which trading profit or loss, minus entry and exit fees, minus net funding paid, equals zero. The exit fee is charged on the notional at the break-even price itself. Received funding is a negative funding cost and therefore reduces the net cost.</p>
+  </section>
+
+  <section class="disclaimer-box" id="disclaimer" aria-label="Disclaimer">
+    <p><strong>Educational, not financial advice.</strong></p>
+    <p>Real exchange results differ because of tiered maintenance margin, liquidation fees, mark price versus last price, and insurance fund mechanisms, among other factors. Check the rules of the venue you use. This tool does not provide trading signals.</p>
+  </section>
+
+  <footer class="footer">
+    <span>Informational &amp; mathematical tools only — not financial, investment, or trading advice.</span>
+    <span>Crypto Tools Lab · All calculations stay in your browser.</span>
+  </footer>
+
+<div id="bs-native-sponsor" data-slot="liquidation"></div>
+<footer class="site-footer" aria-label="Site footer">
+  <nav class="footer-nav" aria-label="All tools"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/" aria-current="page">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
+  <div class="footer-note"><span>Crypto Tools Lab &middot; Informational &amp; mathematical tools only, not financial, investment, or trading advice.</span><span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span></div>
+</footer>
+</main>
+<script>
+/* CALC_START */
+function parseNumber(raw) {
+  if (typeof raw === "number") return raw;
+  if (raw === null || raw === undefined) return NaN;
+  var s = String(raw).trim();
+  if (s === "") return NaN;
+  return Number(s);
+}
+
+function calculate(input) {
+  var errors = {};
+  var warnings = [];
+  var mode = input.mode;
+  var side = input.side;
+  if (side !== "long" && side !== "short") errors.side = "Choose long or short.";
+  if (mode !== "isolated" && mode !== "cross") errors.mode = "Choose isolated or cross.";
+
+  var entry = parseNumber(input.entry);
+  var margin = parseNumber(input.margin);
+  var L = parseNumber(input.leverage);
+  var mmrPct = parseNumber(input.mmr);
+  var fundingPct = parseNumber(input.funding);
+  var hours = parseNumber(input.hours);
+  var extra = 0;
+  var feeRaw = input.fee;
+  var feePct = (feeRaw === "" || feeRaw === null || feeRaw === undefined ||
+    (typeof feeRaw === "string" && feeRaw.trim() === "")) ? 0.05 : parseNumber(feeRaw);
+
+  if (!Number.isFinite(entry) || entry <= 0) errors.entry = "Enter an entry price greater than 0.";
+  if (!Number.isFinite(margin) || margin <= 0) errors.margin = "Enter a position margin greater than 0.";
+  if (!Number.isFinite(L) || L < 1) errors.leverage = "Enter leverage of 1 or more.";
+  if (!Number.isFinite(mmrPct) || mmrPct < 0 || mmrPct >= 100) errors.mmr = "Enter a maintenance margin rate from 0% to less than 100%.";
+  if (!Number.isFinite(fundingPct)) errors.funding = "Enter a funding rate. Use 0 if no funding applies.";
+  if (!Number.isFinite(hours) || hours < 0) errors.hours = "Enter hours held of 0 or more.";
+  if (!Number.isFinite(feePct) || feePct < 0 || feePct >= 100) errors.fee = "Enter a taker fee from 0% to less than 100%.";
+  if (mode === "cross") {
+    extra = parseNumber(input.extra);
+    if (!Number.isFinite(extra) || extra < 0) errors.extra = "Enter an extra balance of 0 or more.";
+  }
+
+  var mmr = mmrPct / 100;
+  var mmrWarning = "";
+  if (!errors.mmr && !errors.leverage && mmr >= 1 / L) {
+    mmrWarning = "Maintenance margin should be below 1 ÷ leverage (" +
+      Number((100 / L).toPrecision(6)) + "%). At or above this rate, the initial margin does not cover maintenance margin at entry.";
+  }
+  if (Object.keys(errors).length) return { ok: false, errors: errors, mmrWarning: mmrWarning };
+
+  var rate = fundingPct / 100;
+  var fee = feePct / 100;
+  var dir = side === "long" ? 1 : -1;
+  var notional = margin * L;
+  var Q = notional / entry;
+  var collateral = mode === "cross" ? margin + extra : margin;
+
+  var rawLiq;
+  if (mode === "isolated") {
+    rawLiq = side === "long"
+      ? entry * (1 - 1 / L + mmr)
+      : entry * (1 + 1 / L - mmr);
+  } else {
+    rawLiq = side === "long"
+      ? (entry * Q - collateral) / (Q * (1 - mmr))
+      : (entry * Q + collateral) / (Q * (1 + mmr));
+  }
+  var liq = Math.max(0, rawLiq);
+  var noLiquidation = side === "long" && rawLiq <= 0;
+
+  var periods = hours / 8;
+  var fundingCost = dir * notional * rate * periods;
+  if (fundingCost === 0) fundingCost = 0;
+  var fundingPctMargin = fundingCost / margin * 100;
+  var annualisedFunding = fundingPct * 3 * 365;
+
+  var breakEven = side === "long"
+    ? (entry * Q * (1 + fee) + fundingCost) / (Q * (1 - fee))
+    : (entry * Q * (1 - fee) - fundingCost) / (Q * (1 + fee));
+  var entryFee = notional * fee;
+  var exitFee = breakEven > 0 ? breakEven * Q * fee : 0;
+
+  var values = [notional, Q, collateral, rawLiq, periods, fundingCost, fundingPctMargin, annualisedFunding, breakEven, entryFee, exitFee];
+  if (Q <= 0 || !values.every(Number.isFinite)) {
+    return { ok: false, errors: {}, generalError: "These inputs produce values outside the calculable range. Use less extreme values.", mmrWarning: mmrWarning };
+  }
+
+  if (!noLiquidation) {
+    if (side === "long" && liq >= entry) warnings.push("The estimated liquidation price is at or above the entry price.");
+    if (side === "short" && liq <= entry) warnings.push("The estimated liquidation price is at or below the entry price.");
+  }
+
+  var isolatedLiq = Math.max(0, side === "long"
+    ? entry * (1 - 1 / L + mmr)
+    : entry * (1 + 1 / L - mmr));
+
+  return {
+    ok: true,
+    errors: errors,
+    mmrWarning: mmrWarning,
+    warnings: warnings,
+    side: side,
+    mode: mode,
+    entry: entry,
+    extra: extra,
+    notional: notional,
+    Q: Q,
+    collateral: collateral,
+    rawLiq: rawLiq,
+    liq: liq,
+    noLiquidation: noLiquidation,
+    isolatedLiq: isolatedLiq,
+    distancePct: (liq - entry) / entry * 100,
+    periods: periods,
+    fundingCost: fundingCost,
+    fundingPctMargin: fundingPctMargin,
+    annualisedFunding: annualisedFunding,
+    entryFee: entryFee,
+    exitFee: exitFee,
+    fees: entryFee + exitFee,
+    breakEven: breakEven
+  };
+}
+/* CALC_END */
+
+(function () {
+  "use strict";
+  var form = document.getElementById("calc-form");
+  var fields = ["entry", "margin", "leverage", "mmr", "extra", "funding", "hours", "fee"];
+
+  function $(id) { return document.getElementById(id); }
+
+  function money(n) {
+    var a = Math.abs(n);
+    var small = a > 0 && a < 0.01;
+    var opts = small
+      ? { style: "currency", currency: "USD", maximumSignificantDigits: 4 }
+      : (a >= 1e15
+        ? { notation: "scientific", maximumSignificantDigits: 6 }
+        : { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var s = new Intl.NumberFormat("en-US", opts).format(a >= 1e15 ? a : a);
+    if (a >= 1e15) s = "$" + s;
+    return (n < 0 ? "−" : "") + s;
+  }
+
+  function price(n) {
+    var a = Math.abs(n);
+    var s;
+    if (a > 0 && a < 1) {
+      s = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 6 }).format(a);
+    } else if (a >= 1e15) {
+      s = a.toExponential(4);
+    } else {
+      s = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(a);
+    }
+    return (n < 0 ? "−" : "") + "$" + s;
+  }
+
+  function num(n, digits) {
+    var a = Math.abs(n);
+    if (a !== 0 && (a < 0.000001 || a >= 1e15)) return n.toExponential(4).replace("-", "−");
+    var s = new Intl.NumberFormat("en-US", { maximumFractionDigits: digits === undefined ? 4 : digits }).format(a);
+    return (n < 0 && s !== "0" ? "−" : "") + s;
+  }
+
+  function signedMoney(n) {
+    if (n === 0) return "$0.00 — no funding";
+    return n > 0 ? "Pay " + money(n) + " (+)" : "Receive " + money(-n) + " (−)";
+  }
+
+  function setColour(id, n) {
+    $(id).className = "v " + (n > 0 ? "neg" : n < 0 ? "pos" : "neu");
+  }
+
+  function showMessage(id, message) {
+    var el = $(id);
+    el.textContent = message || "";
+    el.hidden = !message;
+  }
+
+  function update() {
+    var mode = $("mode").value;
+    var cross = mode === "cross";
+    $("extra-field").hidden = !cross;
+    $("extra").disabled = !cross;
+
+    var input = { mode: mode, side: $("side").value };
+    fields.forEach(function (name) {
+      var el = $(name);
+      input[name] = el.validity.badInput ? NaN : el.value;
+    });
+
+    var r = calculate(input);
+    fields.forEach(function (name) {
+      var message = r.errors[name] || "";
+      showMessage(name + "-error", message);
+      $(name).setAttribute("aria-invalid", message ? "true" : "false");
+    });
+    showMessage("mmr-warning", r.mmrWarning);
+
+    var hasErrors = !r.ok;
+    var general = r.generalError || r.errors.side || r.errors.mode || "";
+    if (hasErrors && !general) general = "Please correct the highlighted inputs.";
+    showMessage("form-status", general);
+    $("results").hidden = hasErrors;
+    $("invalid-results").hidden = !hasErrors;
+    if (hasErrors) return;
+
+    $("liq-label").textContent = "Liquidation price — " +
+      (r.mode === "cross" ? "cross " : "isolated ") + r.side;
+    if (r.noLiquidation) {
+      $("out-liq").textContent = "$0.00";
+      $("out-distance").textContent = "No liquidation within price ≥ 0.";
+    } else {
+      $("out-liq").textContent = price(r.liq);
+      var d = r.distancePct;
+      $("out-distance").textContent = (d > 0 ? "+" : "") + num(d, 2) + "% from entry";
+    }
+    showMessage("result-warning", r.warnings.join(" "));
+    $("result-warning").style.marginBottom = "12px";
+
+    $("out-notional").textContent = money(r.notional);
+    $("out-quantity").textContent = num(r.Q, 8);
+    $("out-collateral").textContent = money(r.collateral);
+    $("out-periods").textContent = num(r.periods, 4);
+    $("out-funding").textContent = signedMoney(r.fundingCost);
+    setColour("out-funding", r.fundingCost);
+    var fp = r.fundingPctMargin;
+    $("out-funding-pct").textContent = fp === 0 ? "0%" :
+      (fp > 0 ? "+" : "−") + num(Math.abs(fp), 4) + "% (" + (fp > 0 ? "pay" : "receive") + ")";
+    setColour("out-funding-pct", fp);
+    $("out-annual").textContent = num(r.annualisedFunding, 4) + "%";
+
+    if (r.breakEven <= 0) {
+      $("out-fees").textContent = "—";
+      $("out-breakeven").textContent = "No positive break-even price";
+      var beMessage = "The mathematical break-even price is " + price(r.breakEven) +
+        ". Any positive exit price gives a net profit under these inputs.";
+      showMessage("result-warning", r.warnings.concat([beMessage]).join(" "));
+    } else {
+      $("out-fees").textContent = money(r.fees);
+      $("out-breakeven").textContent = price(r.breakEven);
+    }
+
+    var crossNote = $("cross-note");
+    crossNote.hidden = !cross;
+    if (cross) {
+      var diff = r.liq - r.isolatedLiq;
+      if (r.extra === 0) {
+        crossNote.textContent = "With no extra balance, the isolated estimate for the same inputs is " +
+          price(r.isolatedLiq) + ". Cross differs by " + (diff > 0 ? "+" : "") + money(diff) +
+          " because cross applies maintenance margin at the liquidation price, while the isolated formula approximates it at entry.";
+      } else {
+        crossNote.textContent = "Cross margin here assumes this is the only position in the account.";
+      }
+    }
+  }
+
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    update();
+  });
+  form.addEventListener("reset", function () {
+    setTimeout(update, 0);
+  });
+  update();
+})();
+</script>
+<script src="/assets/tools-lab-share.js" defer></script>
+<script defer>
+window.addEventListener("DOMContentLoaded", function(){
+  if (!window.ToolsLabShare) return;
+  ToolsLabShare.init({
+  fields: [
+    {n:'entry', id:'entry', min:0}, {n:'margin', id:'margin', min:0}, {n:'leverage', id:'leverage', min:1},
+    {n:'mmr', id:'mmr', min:0}, {n:'side', id:'side', t:'enum', v:['long','short']}, {n:'mode', id:'mode', t:'enum', v:['isolated','cross']},
+    {n:'extra', id:'extra', min:0}, {n:'funding', id:'funding'}, {n:'hours', id:'hours', min:0}, {n:'fee', id:'fee', min:0}
+  ],
+  mount: '#calc-form .actions, #calc-form',
+  chains: [{label:'PnL for this position', path:'/pnl-calculator/', map:{entry:'entry', leverage:'lev', side:'side'}, extra:{mode:'futures'}}]
+  });
+});
+</script>
+<script src="/assets/monetize.js" defer></script>
+</body>
+</html>

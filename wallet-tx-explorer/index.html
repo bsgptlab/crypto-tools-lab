@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wallet &amp; Tx Quick Explorer: Address and Hash Lookup | Crypto Tools Lab</title>
+  <meta name="description" content="Paste a wallet address or transaction hash to detect its format (EVM, Bitcoin, Solana, Tron) and open it in a free public block explorer.">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/wallet-tx-explorer/">
+  <meta property="og:site_name" content="Crypto Tools Lab">
+  <meta property="og:title" content="Wallet &amp; Tx Quick Explorer: Address and Hash Lookup | Crypto Tools Lab">
+  <meta property="og:description" content="Paste a wallet address or transaction hash to detect its format (EVM, Bitcoin, Solana, Tron) and open it in a free public block explorer.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/wallet-tx-explorer/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/pin-share.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="1500">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators (portrait)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wallet &amp; Tx Quick Explorer: Address and Hash Lookup | Crypto Tools Lab">
+  <meta name="twitter:description" content="Paste a wallet address or transaction hash to detect its format (EVM, Bitcoin, Solana, Tron) and open it in a free public block explorer.">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta name="twitter:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta name="twitter:site" content="@CryptoToolsLab">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://bs-crypto-tools.netlify.app/wallet-tx-explorer/#app",
+      "name": "Wallet & Tx Quick Explorer",
+      "url": "https://bs-crypto-tools.netlify.app/wallet-tx-explorer/",
+      "description": "Paste a wallet address or transaction hash to detect its format (EVM, Bitcoin, Solana, Tron) and open it in a free public block explorer.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@id": "https://bs-crypto-tools.netlify.app/#website"
+      },
+      "publisher": {
+        "@id": "https://bs-crypto-tools.netlify.app/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Crypto Tools Lab",
+          "item": "https://bs-crypto-tools.netlify.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Wallet & Tx Quick Explorer",
+          "item": "https://bs-crypto-tools.netlify.app/wallet-tx-explorer/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://acceptable.a-ads.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+:root {
+  --bg: #0b0f17;
+  --bg-card: #121826;
+  --bg-elev: #182133;
+  --border: #243047;
+  --border-hi: #334566;
+  --text: #eef2f8;
+  --muted: #93a3bc;
+  --accent: #06b6d4;
+  --accent-hi: #22d3ee;
+  --green: #10b981;
+  --green-bg: rgba(16, 185, 129, 0.12);
+  --red: #ef4444;
+  --red-bg: rgba(239, 68, 68, 0.12);
+  --amber: #f59e0b;
+  --radius: 12px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 15, 23, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+.brand:hover { text-decoration: none; }
+.brand-badge {
+  background: linear-gradient(135deg, #06b6d4, #10b981);
+  color: #061018; font-size: 0.78rem; font-weight: 800; padding: 4px 8px; border-radius: 7px; letter-spacing: 0.04em;
+}
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav a { color: var(--muted); font-size: 0.88rem; font-weight: 500; padding: 7px 11px; border-radius: 8px; transition: background 0.15s, color 0.15s; }
+.nav a:hover { background: var(--bg-elev); color: var(--text); text-decoration: none; }
+.nav a.active { background: rgba(6, 182, 212, 0.16); color: var(--accent-hi); border: 1px solid rgba(34, 211, 238, 0.35); }
+.container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }
+.hero { margin-bottom: 26px; }
+.hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+.hero p { color: var(--muted); max-width: 760px; font-size: 0.98rem; }
+.grid-2 { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 20px; align-items: start; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.card h2 { font-size: 1.08rem; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+.card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 8px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.field label { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+input[type="number"], input[type="text"] {
+  width: 100%; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px;
+  color: var(--text); font-family: var(--mono); font-size: 0.96rem; padding: 10px 12px; outline: none; transition: border-color 0.15s;
+}
+input:focus { border-color: var(--accent); }
+.seg-group { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.seg-btn {
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
+  font-family: var(--font); font-size: 0.83rem; font-weight: 600; padding: 8px 13px; border-radius: 8px; cursor: pointer;
+}
+.seg-btn:hover { color: var(--text); border-color: var(--border-hi); }
+.seg-btn.active { background: rgba(6, 182, 212, 0.2); border-color: var(--accent); color: #fff; }
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.preset-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  font-size: 0.78rem; font-weight: 600; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+.preset-btn:hover { border-color: var(--accent); color: var(--accent-hi); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: var(--font); font-size: 0.88rem; font-weight: 700; padding: 10px 16px;
+  border-radius: 9px; border: 1px solid transparent; cursor: pointer; transition: opacity 0.15s, background 0.15s;
+}
+.btn-primary { background: linear-gradient(135deg, #06b6d4, #10b981); color: #061018; }
+.btn-primary:hover { opacity: 0.92; text-decoration: none; }
+.btn-secondary { background: var(--bg-elev); border-color: var(--border); color: var(--text); }
+.btn-secondary:hover { border-color: var(--border-hi); }
+.btn-emerald { background: rgba(16, 185, 129, 0.16); border-color: var(--green); color: #34d399; }
+.btn-emerald:hover { background: rgba(16, 185, 129, 0.26); }
+.stat-hero { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+.stat-hero .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-hero .v { font-family: var(--mono); font-size: 1.68rem; font-weight: 800; margin-top: 4px; }
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.warn { color: var(--amber); }
+.neu { color: var(--text); }
+.stat-list { display: flex; flex-direction: column; gap: 10px; }
+.stat-row {
+  display: flex; justify-content: space-between; align-items: center; padding: 10px 12px;
+  background: var(--bg-elev); border-radius: 8px; border: 1px solid rgba(36, 48, 71, 0.75); gap: 12px;
+}
+.stat-row .k { font-size: 0.85rem; color: var(--muted); }
+.stat-row .v { font-family: var(--mono); font-size: 0.92rem; font-weight: 700; text-align: right; }
+.note { font-size: 0.81rem; color: var(--muted); margin-top: 10px; }
+.status-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 18px; font-size: 0.84rem;
+}
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 7px; }
+.status-dot.loading { background: var(--amber); }
+.status-dot.offline { background: var(--red); }
+.pulse-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 720px) { .pulse-box { grid-template-columns: 1fr; } }
+.pulse-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.pulse-item .k { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.pulse-item .v { font-family: var(--mono); font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
+.pulse-item .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.bar-wrap { margin: 14px 0; }
+.bar-track { height: 12px; border-radius: 999px; background: #0f172a; border: 1px solid var(--border); overflow: hidden; display: flex; }
+.bar-circ { background: #10b981; height: 100%; transition: width 0.2s; }
+.bar-unlock { background: #f59e0b; height: 100%; transition: width 0.2s; }
+.bar-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--muted); margin-top: 7px; }
+.bar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot-c { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+.dot-u { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
+.dot-l { width: 8px; height: 8px; border-radius: 50%; background: #334155; }
+.support-panel { margin-top: 40px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.support-panel h2 { font-size: 1.06rem; margin-bottom: 6px; }
+.support-panel > p { font-size: 0.87rem; color: var(--muted); margin-bottom: 16px; }
+.wallet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 760px) { .wallet-grid { grid-template-columns: 1fr; } }
+.wallet-item { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.wallet-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.wallet-label { font-size: 0.8rem; font-weight: 700; color: var(--accent-hi); }
+.copy-btn {
+  background: rgba(6, 182, 212, 0.14); border: 1px solid rgba(34, 211, 238, 0.35); color: var(--accent-hi);
+  font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(6, 182, 212, 0.25); }
+.wallet-addr { font-family: var(--mono); font-size: 0.78rem; color: var(--text); word-break: break-all; }
+.disclaimer {
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+}
+.tool-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: border-color 0.15s, transform 0.15s; }
+.tool-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tool-tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--accent-hi);
+  background: rgba(6, 182, 212, 0.13); border: 1px solid rgba(34, 211, 238, 0.3);
+  padding: 3px 8px; border-radius: 6px; margin-bottom: 10px; font-family: var(--mono);
+}
+.tool-card p { color: var(--muted); font-size: 0.89rem; }
+.pill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+@media (max-width: 800px) { .pill-grid { grid-template-columns: 1fr; } }
+.pill-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.pill-box h3 { font-size: 0.94rem; margin-bottom: 5px; }
+.pill-box p { font-size: 0.84rem; color: var(--muted); }
+
+:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 3px; }
+.card, .guide-list li { min-width: 0; }
+#explorer-input { font-size: 1rem; min-height: 48px; }
+.result-card { min-width: 0; }
+.badge { display: inline-block; font-family: var(--mono); font-size: .72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-bottom: 10px; color: var(--green); background: var(--green-bg); }
+.badge.uncertain { color: var(--amber); background: rgba(245,158,11,.12); }
+.badge.error { color: #f87171; background: var(--red-bg); }
+.value-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 14px 0; }
+.value-row code { font-family: var(--mono); font-size: .88rem; overflow-wrap: anywhere; word-break: break-all; flex: 1 1 200px; min-width: 0; }
+.copy-btn { font-family: var(--font); padding: 7px 12px; }
+.muted { color: var(--muted); font-size: .9rem; }
+.notes { margin-top: 10px; display: grid; gap: 8px; }
+.explorer-links { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 16px; padding: 0; list-style: none; }
+.explorer-links a { display: flex; justify-content: space-between; gap: 8px; height: 100%; padding: 12px; border: 1px solid var(--border); background: var(--bg-elev); border-radius: 9px; font-weight: 600; }
+.explorer-links a:hover { border-color: var(--accent); text-decoration: none; }
+.explorer-links small { display: block; color: var(--muted); font-weight: 400; font-size: .78rem; }
+.note.warn { font-size: .87rem; }
+#copy-status:empty { display: none; }
+.guide { margin-top: 20px; }
+.guide-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; list-style: none; counter-reset: guide; }
+.guide-list li { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; counter-increment: guide; }
+.guide-list h3::before { content: "0" counter(guide) "  "; font-family: var(--mono); color: var(--accent-hi); white-space: pre; }
+.guide-list p, .tips li { color: var(--muted); font-size: .87rem; }
+.tips { padding-left: 20px; margin-top: 10px; }
+.tips li + li { margin-top: 5px; }
+code { font-family: var(--mono); overflow-wrap: anywhere; }
+footer { margin-top: 24px; }
+@media (max-width: 800px) { .guide-list { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+ .topbar { position: static; }
+ .topbar-inner { padding: 12px 16px; }
+ .container { padding: 22px 16px 40px; }
+ .card { padding: 16px; }
+ .explorer-links { grid-template-columns: 1fr; }
+ .actions .btn { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Site-wide footer cross-links */
+.site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+.site-footer .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 10px; }
+.site-footer .footer-nav a { color: var(--muted); font-size: 0.85rem; padding: 8px 10px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 36px; }
+.site-footer .footer-nav a:hover { color: var(--text); background: var(--bg-elev); text-decoration: none; }
+.site-footer .footer-nav a[aria-current="page"] { color: var(--accent-hi); }
+.site-footer .footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-badge">BS</span>
+      <span>Crypto Tools Lab</span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/" class="active" aria-current="page">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1>Wallet &amp; Tx Quick Explorer</h1>
+    <p>Paste a wallet address or transaction hash to identify its format and open a free public explorer. Covers EVM chains, Bitcoin, Tron and Solana.</p>
+  </section>
+  <div class="status-bar"><span><span class="status-dot" aria-hidden="true"></span>Runs entirely in your browser</span><span>No sign-up, no tracking, no API keys</span></div>
+
+  <div class="grid-2" id="explorer">
+    <section class="card" aria-labelledby="input-heading">
+      <span class="tool-tag">MAINNET FORMAT CHECK</span>
+      <h2 id="input-heading">Find the right explorer</h2>
+      <form id="explorer-form" novalidate>
+        <div class="field">
+          <label for="explorer-input">Wallet address or transaction hash / signature</label>
+          <input id="explorer-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="input-help">
+        </div>
+        <p class="note" id="input-help">Surrounding whitespace is removed automatically. Simple prefixes such as <code>ethereum:</code>, <code>bitcoin:</code>, <code>solana:</code> and <code>tron:</code> are ignored.</p>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Detect format</button>
+          <button class="btn btn-secondary" type="button" id="clear-btn">Clear</button>
+        </div>
+      </form>
+      <p class="note">Your input is not sent to a server or saved by this tool. An explorer receives the address or hash only when you choose to open it, and that explorer's own privacy policy then applies.</p>
+    </section>
+
+    <section class="card result-card" aria-labelledby="result-heading">
+      <h2 id="result-heading">Detection result</h2>
+      <div id="result" aria-live="polite" aria-atomic="true"><p class="muted">Enter an address or transaction hash to see matching explorers.</p></div>
+      <p id="copy-status" class="note" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section class="card guide" aria-labelledby="guide-heading">
+    <h2 id="guide-heading">How to read a whale transfer</h2>
+    <ol class="guide-list">
+      <li><h3>Verify the transaction</h3><p>Open the transaction hash yourself on the correct chain. Check its status, block time, confirmations, amount and sender and recipient addresses.</p></li>
+      <li><h3>Treat name tags as labels</h3><p>An explorer name tag is a label, not proven ownership. Check whether the entity itself has confirmed the address, and say which source supplied the label.</p></li>
+      <li><h3>Do not infer intent</h3><p>A transfer to an exchange-tagged address is not proof of selling. A withdrawal from an exchange is not proof of accumulation.</p></li>
+      <li><h3>Look for other explanations</h3><p>Watch for internal exchange reshuffles, cold-to-hot wallet moves, bridges and wrapping. These can move funds without representing a market trade.</p></li>
+      <li><h3>Beware of address poisoning</h3><p>Look-alike addresses may share the first and last characters of a familiar address and can appear through zero-value transfers. Never copy an address from transaction history. Use a trusted source and compare the entire address.</p></li>
+      <li><h3>Attribute USD values</h3><p>Name the price source and give a timestamp with a time zone for every USD value. Do not treat an undated value as a current price.</p></li>
+    </ol>
+  </section>
+  <noscript><p class="note">Enable JavaScript to use format detection.</p></noscript>
+  <footer>
+    <div class="disclaimer">
+      <span>Informational tools only — not financial, investment, or trading advice.</span>
+      <span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span>
+    </div>
+  </footer>
+
+<div id="bs-native-sponsor" data-slot="explorer"></div>
+<footer class="site-footer" aria-label="Site footer">
+  <nav class="footer-nav" aria-label="All tools"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/" aria-current="page">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
+  <div class="footer-note"><span>Crypto Tools Lab &middot; Informational &amp; mathematical tools only, not financial, investment, or trading advice.</span><span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span></div>
+</footer>
+</main>
+<script>
+// DETECTION START
+
+function base58Length(value) {
+  var alphabet = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  var n = 0n;
+  for (var i = 0; i < value.length; i++) {
+    var index = alphabet.indexOf(value[i]);
+    if (index < 0) return -1;
+    n = n * 58n + BigInt(index);
+  }
+  var length = 0;
+  while (n > 0n) { length++; n >>= 8n; }
+  for (var z = 0; z < value.length && value[z] === '1'; z++) length++;
+  return length;
+}
+
+function detectFormat(raw) {
+  var value = String(raw == null ? '' : raw).trim();
+  var notes = [];
+  var prefix = '';
+  var prefixMatch = value.match(/^(ethereum|eth|bitcoin|btc|solana|sol|tron|trx):/i);
+  if (prefixMatch) {
+    prefix = prefixMatch[1].toLowerCase();
+    value = value.slice(prefixMatch[0].length).trim();
+    if (value.indexOf('//') === 0) value = value.slice(2).trim();
+    notes.push('The ' + prefixMatch[1] + ': prefix was ignored.');
+    var query = value.search(/[?#]/);
+    if (query !== -1) {
+      value = value.slice(0, query).trim();
+      notes.push('The URI parameters or fragment were ignored.');
+    }
+    if (prefix === 'ethereum' || prefix === 'eth') {
+      var evmUri = value.match(/^(?:pay-)?(0x[0-9a-fA-F]{40})(@[0-9]+)?$/i);
+      if (evmUri) {
+        value = evmUri[1];
+        if (evmUri[2]) notes.push('The URI chain identifier (' + evmUri[2] + ') was ignored; check the chain yourself.');
+      }
+    }
+  }
+
+  var base58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  var solAddress = new RegExp('^[' + base58 + ']{32,44}$').test(value);
+  var solTx = new RegExp('^[' + base58 + ']{86,88}$').test(value);
+  var result = { type: 'unknown', title: 'Format not recognised', chain: '', value: value, ambiguous: false, notes: notes, links: [] };
+
+  function add(name, network, base, encodedValue) {
+    result.links.push({ name: name, network: network, url: 'https://' + base + encodeURIComponent(encodedValue == null ? value : encodedValue) });
+  }
+  function set(type, title, chain) {
+    result.type = type; result.title = title; result.chain = chain;
+  }
+  function evm(kind) {
+    add('Etherscan', 'Ethereum', 'etherscan.io/' + kind + '/');
+    add('Arbiscan', 'Arbitrum One', 'arbiscan.io/' + kind + '/');
+    add('BaseScan', 'Base', 'basescan.org/' + kind + '/');
+    add('BscScan', 'BNB Smart Chain', 'bscscan.com/' + kind + '/');
+    notes.push('This format could belong to any EVM-compatible chain. The same address format is used across multiple chains; choose the chain relevant to your search.');
+  }
+  function bitcoin(type, title, normalised) {
+    set(type, title, 'bitcoin');
+    add('mempool.space', 'Bitcoin', 'mempool.space/address/', normalised);
+    add('Blockstream', 'Bitcoin', 'blockstream.info/address/', normalised);
+  }
+
+  if (!value) return result;
+
+  var lower = value.toLowerCase();
+  var consistentCase = value === lower || value === value.toUpperCase();
+
+  if (/^0x[0-9a-fA-F]{40}$/.test(value)) {
+    set('evm-address', 'EVM address', 'evm');
+    evm('address');
+  } else if (/^0x[0-9a-fA-F]{64}$/.test(value)) {
+    set('evm-tx', 'EVM transaction hash', 'evm');
+    evm('tx');
+  } else if (/^[0-9a-fA-F]{64}$/.test(value)) {
+    set('btc-tron-tx', 'Ambiguous: Bitcoin or Tron transaction ID', 'btc-tron');
+    result.ambiguous = true;
+    add('mempool.space', 'Bitcoin', 'mempool.space/tx/');
+    add('Blockstream', 'Bitcoin', 'blockstream.info/tx/');
+    add('Tronscan', 'Tron', 'tronscan.org/#/transaction/');
+    notes.push('Bitcoin and Tron transaction IDs share this 64-character hexadecimal format. Check both networks. Other chains or data may use the same format.');
+  } else if (/^[13][1-9A-HJ-NP-Za-km-z]{25,34}$/.test(value) && !(solAddress && base58Length(value) === 32)) {
+    bitcoin('btc-address', value[0] === '1' ? 'Bitcoin address (legacy)' : 'Bitcoin address (P2SH)', value);
+  } else if (consistentCase && /^bc1q[ac-hj-np-z02-9]{38,58}$/.test(lower)) {
+    bitcoin('btc-address', 'Bitcoin address (SegWit bech32)', lower);
+  } else if (consistentCase && (/^bc1p[ac-hj-np-z02-9]{58}$/.test(lower) || /^bc1p[ac-hj-np-z02-9]{54}$/.test(lower))) {
+    bitcoin('btc-address', 'Bitcoin address (Taproot)', lower);
+  } else if (/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(value)) {
+    set('tron-address', 'Tron address', 'tron');
+    add('Tronscan', 'Tron', 'tronscan.org/#/address/');
+  } else if (solAddress) {
+    set('sol-address', 'Solana address (possible)', 'solana');
+    add('Solscan', 'Solana', 'solscan.io/account/');
+    result.ambiguous = true;
+    notes.push('Uncertain: other chains and ordinary text can share this base58 pattern.');
+  } else if (solTx) {
+    set('sol-tx', 'Solana transaction signature (possible)', 'solana');
+    add('Solscan', 'Solana', 'solscan.io/tx/');
+    result.ambiguous = true;
+    notes.push('Uncertain: a base58 string of this length matches a Solana transaction signature format, but could be other data.');
+  }
+
+  if ((result.chain === 'bitcoin' || result.chain === 'tron') && solAddress) {
+    var decodedLength = base58Length(value);
+    if (decodedLength === 32) {
+      result.ambiguous = true;
+      notes.push('Uncertain: this string also matches the Solana address pattern and decodes to 32 bytes.');
+      add('Solscan (alternative)', 'Solana — alternative possibility', 'solscan.io/account/');
+    } else if (decodedLength !== 25) {
+      result.ambiguous = true;
+      notes.push('Uncertain: this string matches more than one text pattern and has an unexpected decoded length.');
+      add('Solscan (alternative)', 'Solana — alternative possibility', 'solscan.io/account/');
+    }
+  }
+  if (result.type === 'sol-address' && /^[13][1-9A-HJ-NP-Za-km-z]{25,34}$/.test(value)) {
+    result.ambiguous = false;
+    result.title = 'Solana address';
+    notes.splice(0, notes.length, ...notes.filter(function(n) { return n.indexOf('Uncertain:') !== 0; }));
+    notes.push('This string resembles a Bitcoin base58 address, but decodes to 32 bytes, the length of a Solana address. Bitcoin base58 addresses decode to 25 bytes.');
+  }
+
+  var prefixChains = { ethereum: 'evm', eth: 'evm', bitcoin: 'bitcoin', btc: 'bitcoin', solana: 'solana', sol: 'solana', tron: 'tron', trx: 'tron' };
+  if (prefix && result.type !== 'unknown') {
+    var wanted = prefixChains[prefix];
+    var compatible = wanted === result.chain ||
+      (result.chain === 'btc-tron' && (wanted === 'bitcoin' || wanted === 'tron')) ||
+      (wanted === 'solana' && solAddress);
+    if (!compatible) {
+      result.ambiguous = true;
+      notes.push('The ' + prefix + ': prefix does not match the detected format. The links below follow the detected format; verify the chain.');
+    }
+  }
+  return result;
+}
+// DETECTION END
+
+(function () {
+  var form = document.getElementById('explorer-form');
+  var input = document.getElementById('explorer-input');
+  var output = document.getElementById('result');
+  var copyStatus = document.getElementById('copy-status');
+  var timer = null;
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function render(force) {
+    clearTimeout(timer);
+    var r = detectFormat(input.value);
+    output.textContent = '';
+    copyStatus.textContent = '';
+
+    if (!input.value.trim() && !force) {
+      output.appendChild(el('p', 'muted', 'Enter an address or transaction hash to see matching explorers.'));
+      return;
+    }
+
+    var unknown = r.type === 'unknown';
+    output.appendChild(el('span', 'badge ' + (unknown ? 'error' : r.ambiguous ? 'uncertain' : ''), unknown ? 'UNRECOGNISED' : r.ambiguous ? 'AMBIGUOUS OR UNCERTAIN' : 'FORMAT MATCH'));
+    output.appendChild(el('h3', '', r.title));
+
+    if (unknown) {
+      var tips = el('ul', 'tips');
+      [
+        !input.value.trim() ? 'Enter an address or transaction hash first.' : 'Check that you copied the complete value and remove any extra text or internal spaces.',
+        'EVM addresses start with 0x followed by 40 hexadecimal characters; EVM transaction hashes use 64 after 0x.',
+        'Bitcoin mainnet addresses start with 1, 3, bc1q or bc1p. Bech32 addresses must be entirely lowercase or entirely uppercase.',
+        'Tron addresses start with T and are 34 characters long. Solana addresses and signatures use base58 characters, excluding 0, O, I and l.',
+        'Bitcoin and Tron transaction IDs are 64 hexadecimal characters without a 0x prefix. Testnet addresses and domain names are not supported.'
+      ].forEach(function (t) { tips.appendChild(el('li', '', t)); });
+      output.appendChild(tips);
+      output.appendChild(el('p', 'note', 'Format check only; failure to recognise a value does not prove that it is invalid on every blockchain.'));
+      return;
+    }
+
+    var row = el('div', 'value-row');
+    var code = el('code', '', r.value);
+    var copy = el('button', 'copy-btn', 'Copy');
+    copy.type = 'button';
+    copy.setAttribute('aria-label', 'Copy detected address or transaction identifier');
+    row.appendChild(code);
+    row.appendChild(copy);
+    output.appendChild(row);
+
+    output.appendChild(el('p', 'muted', 'Confidence: format match only. Checksums are not checked; this does not prove the address or transaction exists, or who owns an address.'));
+    if (r.notes.length) {
+      var notes = el('div', 'notes');
+      r.notes.forEach(function (n) { notes.appendChild(el('p', 'note warn', n)); });
+      output.appendChild(notes);
+    }
+
+    var list = el('ul', 'explorer-links');
+    r.links.forEach(function (link) {
+      var li = el('li');
+      var a = el('a');
+      a.href = link.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      var text = el('span');
+      text.appendChild(document.createTextNode(link.name));
+      text.appendChild(el('small', '', link.network));
+      a.appendChild(text);
+      var arrow = el('span', '', '↗');
+      arrow.setAttribute('aria-hidden', 'true');
+      a.appendChild(arrow);
+      var hidden = el('span', 'sr-only', ' (opens in a new tab)');
+      hidden.style.position = 'absolute';
+      hidden.style.width = '1px';
+      hidden.style.height = '1px';
+      hidden.style.overflow = 'hidden';
+      hidden.style.clipPath = 'inset(50%)';
+      hidden.style.whiteSpace = 'nowrap';
+      a.appendChild(hidden);
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    output.appendChild(list);
+    output.appendChild(el('p', 'note', 'Explorer links open in a new tab. If you copy this value, verify every character against a trusted source before using it for a transfer.'));
+
+    copy.addEventListener('click', function () {
+      function fallback() {
+        var ok = false;
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(code);
+          var selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          ok = document.execCommand('copy');
+          if (ok) selection.removeAllRanges();
+        } catch (e) { ok = false; }
+        copy.focus();
+        copyStatus.textContent = ok ? 'Copied.' : 'Copying failed. The value is selected if your browser allows it; copy it manually.';
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(r.value).then(function () {
+          if (output.contains(copy)) copyStatus.textContent = 'Copied.';
+        }, function () {
+          if (output.contains(copy)) fallback();
+        });
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  input.addEventListener('input', function () {
+    clearTimeout(timer);
+    // Remove stale explorer results immediately while the user edits.
+    output.textContent = '';
+    copyStatus.textContent = '';
+    timer = setTimeout(function () { render(false); }, 250);
+  });
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    render(true);
+  });
+  document.getElementById('clear-btn').addEventListener('click', function () {
+    input.value = '';
+    render(false);
+    input.focus();
+  });
+})();
+</script>
+<script src="/assets/monetize.js" defer></script>
+</body>
+</html>

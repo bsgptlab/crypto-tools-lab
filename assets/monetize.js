@@ -6,7 +6,7 @@
   "use strict";
 
   var PARTNER_CONFIG = {
-    sponsorContact: "https://github.com/bsgptlab/crypto-tools-lab/issues",
+    sponsorEmail: "bs.gpt.maus@gmail.com",
     sponsorSubject: "Sponsor Crypto Tools Lab (Direct Crypto)",
 
     // 1) A-Ads responsive BTC ad unit ID (zero-KYC, direct BTC / Lightning payout).
@@ -30,7 +30,7 @@
     swap_secondary_cta_label: "Or swap on SimpleSwap",
 
     // Live Market Pulse & Hub -> Direct Crypto Sponsor CTA
-    sponsor_cta: "https://github.com/bsgptlab/crypto-tools-lab/issues",
+    sponsor_cta: "mailto:bs.gpt.maus@gmail.com?subject=Sponsor%20Crypto%20Tools%20Lab%20(Direct%20Crypto)",
 
     // 3) Verified public receive-only payout addresses (strictly isolated project wallets)
     wallets: [
@@ -60,7 +60,7 @@
       activeTitle: "Trade This Setup On-Chain — Lower Fee Impact",
       activeDesc: "Verified non-custodial perpetual execution partner. Always verify funding rates, slippage, and liquidation price before entering.",
       fallbackCtaLabel: "Sponsor PnL Slot (Crypto)",
-      fallbackCtaUrl: PARTNER_CONFIG.sponsorContact
+      fallbackCtaUrl: "mailto:" + PARTNER_CONFIG.sponsorEmail + "?subject=" + encodeURIComponent("Sponsor PnL Calculator Slot (Direct Crypto)")
     },
     "position": {
       kind: "perps",
@@ -70,7 +70,7 @@
       activeTitle: "Execute With Exact Position Sizing On-Chain",
       activeDesc: "Verified non-custodial perpetual DEX partner. Keep leverage conservative and verify stop-loss execution on-chain.",
       fallbackCtaLabel: "Sponsor Position Slot (Crypto)",
-      fallbackCtaUrl: PARTNER_CONFIG.sponsorContact
+      fallbackCtaUrl: "mailto:" + PARTNER_CONFIG.sponsorEmail + "?subject=" + encodeURIComponent("Sponsor Position Size Slot (Direct Crypto)")
     },
     "dca": {
       kind: "swap",
@@ -80,7 +80,7 @@
       activeTitle: "Run Non-Custodial Swaps for Your DCA Plan",
       activeDesc: "Direct wallet-to-wallet swap partner with no account custody. Always verify network fees and receiving address before confirming.",
       fallbackCtaLabel: "Sponsor DCA Slot (Crypto)",
-      fallbackCtaUrl: PARTNER_CONFIG.sponsorContact
+      fallbackCtaUrl: "mailto:" + PARTNER_CONFIG.sponsorEmail + "?subject=" + encodeURIComponent("Sponsor DCA Calculator Slot (Direct Crypto)")
     },
     "gas": {
       kind: "sponsor",
@@ -88,7 +88,7 @@
       title: "Moving BTC or ETH? Feature Your Wallet or Bridge Here",
       description: "Traders check live sat/vB, Gwei, and Fear & Greed right before broadcasting transactions. Weekly direct crypto sponsor slot available.",
       fallbackCtaLabel: "Sponsor Live Pulse (Crypto)",
-      fallbackCtaUrl: PARTNER_CONFIG.sponsorContact
+      fallbackCtaUrl: "mailto:" + PARTNER_CONFIG.sponsorEmail + "?subject=" + encodeURIComponent("Sponsor Live Market Pulse Slot (Direct Crypto)")
     },
     "fdv": {
       kind: "swap",
@@ -98,7 +98,7 @@
       activeTitle: "Swap Tokens Non-Custodially After Checking FDV",
       activeDesc: "Non-custodial swap partner for cross-chain and on-chain execution. Always check liquidity depth and unlock schedules first.",
       fallbackCtaLabel: "Sponsor FDV Slot (Crypto)",
-      fallbackCtaUrl: PARTNER_CONFIG.sponsorContact
+      fallbackCtaUrl: "mailto:" + PARTNER_CONFIG.sponsorEmail + "?subject=" + encodeURIComponent("Sponsor FDV Calculator Slot (Direct Crypto)")
     }
   };
 
@@ -318,11 +318,11 @@
     titleWrap.appendChild(title);
 
     head.appendChild(titleWrap);
-    head.appendChild(makeLink(PARTNER_CONFIG.sponsor_cta, "GitHub Issues", "bs-dc-mail"));
+    head.appendChild(makeLink(PARTNER_CONFIG.sponsor_cta, PARTNER_CONFIG.sponsorEmail, "bs-dc-mail"));
 
     var sub = document.createElement("div");
     sub.className = "bs-dc-sub";
-    sub.textContent = "Book a clean static sponsor slot or support ongoing free tools directly on-chain (receive-only public wallets). Open a GitHub Issue with your tx hash and link.";
+    sub.textContent = "Book a clean static sponsor slot or support ongoing free tools directly on-chain (receive-only public wallets). Email your tx hash and link to " + PARTNER_CONFIG.sponsorEmail + ".";
 
     var grid = document.createElement("div");
     grid.className = "bs-wallet-grid";

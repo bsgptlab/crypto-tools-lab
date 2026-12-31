@@ -3,31 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Live BTC &amp; ETH Fee Calculator + Market Pulse — BS Free Crypto Tools</title>
-  <meta name="description" content="Convert live Bitcoin sat/vB and Ethereum Gwei into exact USD costs for standard sends, ERC-20 transfers, and DEX swaps, plus live Crypto Fear &amp; Greed Market Pulse.">
-  <meta property="og:title" content="Live BTC &amp; ETH Fee Calculator + Market Pulse">
-  <meta property="og:description" content="Exact USD transfer &amp; swap fees from live mempool.space, Ethereum RPC, and DefiLlama public endpoints.">
-  <meta property="og:type" content="website">
+  <title>Live BTC &amp; ETH Gas Fee Calculator in USD | Crypto Tools Lab</title>
+  <meta name="description" content="Convert live Bitcoin sat/vB and Ethereum Gwei into USD costs for BTC sends, ETH transfers, ERC-20 transfers and DEX swaps. Manual overrides available.">
   <link rel="canonical" href="https://bs-crypto-tools.netlify.app/gas-fee-calculator/">
+  <meta property="og:site_name" content="Crypto Tools Lab">
+  <meta property="og:title" content="Live BTC &amp; ETH Gas Fee Calculator in USD | Crypto Tools Lab">
+  <meta property="og:description" content="Convert live Bitcoin sat/vB and Ethereum Gwei into USD costs for BTC sends, ETH transfers, ERC-20 transfers and DEX swaps. Manual overrides available.">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://bs-crypto-tools.netlify.app/gas-fee-calculator/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/pin-share.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="1500">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators (portrait)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Live BTC &amp; ETH Gas Fee Calculator in USD | Crypto Tools Lab">
+  <meta name="twitter:description" content="Convert live Bitcoin sat/vB and Ethereum Gwei into USD costs for BTC sends, ETH transfers, ERC-20 transfers and DEX swaps. Manual overrides available.">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta name="twitter:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta name="twitter:site" content="@CryptoToolsLab">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Live BTC & ETH Fee Calculator + Market Pulse",
-  "url": "https://bs-crypto-tools.netlify.app/gas-fee-calculator/",
-  "description": "Convert live Bitcoin sat/vB and Ethereum Gwei into exact USD costs for standard sends, ERC-20 transfers, and DEX swaps, plus live Crypto Fear & Greed Market Pulse.",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires JavaScript",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://bs-crypto-tools.netlify.app/gas-fee-calculator/#app",
+      "name": "Live BTC & ETH Fee Calculator",
+      "url": "https://bs-crypto-tools.netlify.app/gas-fee-calculator/",
+      "description": "Convert live Bitcoin sat/vB and Ethereum Gwei into USD costs for BTC sends, ETH transfers, ERC-20 transfers and DEX swaps. Manual overrides available.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@id": "https://bs-crypto-tools.netlify.app/#website"
+      },
+      "publisher": {
+        "@id": "https://bs-crypto-tools.netlify.app/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Crypto Tools Lab",
+          "item": "https://bs-crypto-tools.netlify.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Live BTC & ETH Fee Calculator",
+          "item": "https://bs-crypto-tools.netlify.app/gas-fee-calculator/"
+        }
+      ]
+    }
+  ]
 }
   </script>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <style>
 :root {
   --bg: #0b0f17;
@@ -191,22 +237,36 @@ input:focus { border-color: var(--accent); }
 .pill-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
 .pill-box h3 { font-size: 0.94rem; margin-bottom: 5px; }
 .pill-box p { font-size: 0.84rem; color: var(--muted); }
+/* QA mobile fixes: 16px inputs prevent iOS focus zoom; larger tap targets */
+input[type="number"], input[type="text"] { font-size: 16px; }
+.preset-btn, .seg-btn, .copy-btn, .nav a { min-height: 40px; display: inline-flex; align-items: center; }
+.rm-btn { min-width: 40px; }
+.related-tools { margin-top: 32px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.related-tools h2 { font-size: 1.06rem; margin-bottom: 12px; }
+.related-tools ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 800px) { .related-tools ul { grid-template-columns: 1fr; } }
+.related-tools li { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; font-size: 0.85rem; color: var(--muted); }
+.related-tools li a { font-weight: 700; }
+.related-tools .guides-line { margin-top: 12px; font-size: 0.86rem; color: var(--muted); }
+.guides-list { margin-top: 26px; }
+
+/* Site-wide footer cross-links */
+.site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+.site-footer .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 10px; }
+.site-footer .footer-nav a { color: var(--muted); font-size: 0.85rem; padding: 8px 10px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 36px; }
+.site-footer .footer-nav a:hover { color: var(--text); background: var(--bg-elev); text-decoration: none; }
+.site-footer .footer-nav a[aria-current="page"] { color: var(--accent-hi); }
+.site-footer .footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--muted); }
 </style>
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="/">
       <span class="brand-badge">BS</span>
-      <span>BS Free Crypto Tools</span>
+      <span>Crypto Tools Lab</span>
     </a>
-    <nav class="nav" aria-label="Primary"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/" class="active">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a></nav>
+    <nav class="nav" aria-label="Primary"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/" class="active" aria-current="page">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
   </div>
 </header>
 
@@ -245,11 +305,11 @@ input:focus { border-color: var(--accent); }
       <div class="field-grid">
         <div class="field">
           <label for="inBtcPrice">BTC Price (USD)</label>
-          <input type="number" id="inBtcPrice" step="any" min="0">
+          <input type="number" inputmode="decimal" id="inBtcPrice" step="any" min="0">
         </div>
         <div class="field">
           <label for="inEthPrice">ETH Price (USD)</label>
-          <input type="number" id="inEthPrice" step="any" min="0">
+          <input type="number" inputmode="decimal" id="inEthPrice" step="any" min="0">
         </div>
       </div>
 
@@ -257,21 +317,21 @@ input:focus { border-color: var(--accent); }
       <div class="field-grid">
         <div class="field">
           <label for="inBtcFast">Fastest / Next Block (sat/vB)</label>
-          <input type="number" id="inBtcFast" step="any" min="0">
+          <input type="number" inputmode="decimal" id="inBtcFast" step="any" min="0">
         </div>
         <div class="field">
           <label for="inBtcHalf">30-Minute Target (sat/vB)</label>
-          <input type="number" id="inBtcHalf" step="any" min="0">
+          <input type="number" inputmode="decimal" id="inBtcHalf" step="any" min="0">
         </div>
       </div>
       <div class="field-grid">
         <div class="field">
           <label for="inBtcHour">1-Hour Economy (sat/vB)</label>
-          <input type="number" id="inBtcHour" step="any" min="0">
+          <input type="number" inputmode="decimal" id="inBtcHour" step="any" min="0">
         </div>
         <div class="field">
           <label for="inCustomVb">Custom BTC Size (vBytes)</label>
-          <input type="number" id="inCustomVb" step="1" min="1" value="140">
+          <input type="number" inputmode="decimal" id="inCustomVb" step="1" min="1" value="140">
         </div>
       </div>
 
@@ -279,16 +339,16 @@ input:focus { border-color: var(--accent); }
       <div class="field-grid">
         <div class="field">
           <label for="inEthGwei">ETH Gas Price (Gwei)</label>
-          <input type="number" id="inEthGwei" step="any" min="0">
+          <input type="number" inputmode="decimal" id="inEthGwei" step="any" min="0">
         </div>
         <div class="field">
           <label for="inCustomGas">Custom EVM Gas Limit (units)</label>
-          <input type="number" id="inCustomGas" step="1000" min="21000" value="120000">
+          <input type="number" inputmode="decimal" id="inCustomGas" step="1000" min="21000" value="120000">
         </div>
       </div>
 
       <div class="actions">
-        <button type="button" class="btn btn-primary" id="applyFallbackBtn">Load Typical Baseline</button>
+        <button type="button" class="btn btn-primary" id="applyFallbackBtn">Load Example Baseline</button>
         <button type="button" class="btn btn-secondary" id="resetBtn">Clear Inputs</button>
       </div>
       <p class="note">Public data sources: <code>mempool.space</code>, <code>coins.llama.fi</code>, public Ethereum RPC, and <code>api.alternative.me</code>. All math runs locally in your browser.</p>
@@ -348,7 +408,28 @@ input:focus { border-color: var(--accent); }
     </div>
   </div>
 
-  <section class="support-panel" aria-label="Support These Free Tools">
+<section class="card" id="howItWorks" aria-label="How it works" style="margin-top:20px;">
+  <h2>How it works</h2>
+  <ul style="padding-left:20px;color:var(--muted);font-size:0.9rem;">
+    <li>Bitcoin fee = Transaction size (vB) x Fee rate (sat/vB) / 100,000,000 BTC; USD = BTC fee x BTC price. Standard send assumes 140 vB, multi-input 225 vB.</li>
+    <li>Ethereum fee = Gas units x Gas price (Gwei) / 1,000,000,000 ETH; USD = ETH fee x ETH price. Native transfer 21,000 gas, ERC-20 transfer 65,000, DEX swap 180,000 (typical values; actual gas varies).</li>
+    <li>Live rates come from public endpoints and can be overridden manually. "Load Example Baseline" fills fixed example values, not live data.</li>
+  </ul>
+  <p class="note">Educational, not financial advice.</p>
+</section>
+
+  <!-- SEO patch: Related tools -->
+<section class="related-tools" aria-label="Related tools">
+  <h2>Related tools</h2>
+  <ul>
+    <li><a href="/pnl-calculator/">Crypto Spot &amp; Futures PnL + Fee Calculator</a>: Include trading fees when you calculate net PnL.</li>
+    <li><a href="/dca-calculator/">Crypto DCA &amp; Average Entry Calculator</a>: See how repeated buys add up in your average entry.</li>
+    <li><a href="/fdv-dilution-calculator/">Token FDV &amp; Unlock Dilution Calculator</a>: Check token supply and unlock dilution.</li>
+  </ul>
+  <p class="guides-line">Related guide: <a href="/guides/crypto-gas-network-fees/">How Crypto Gas and Network Fees Work, and How to Pay Less</a></p>
+</section>
+
+<section class="support-panel" aria-label="Support These Free Tools">
   <h2>Support These Free Tools</h2>
   <p>100% free, client-side, zero sign-up, and zero tracking. If these calculators help you trade smarter or save on fees, you can support ongoing development with a tip on any network below:</p>
   <div class="wallet-grid">
@@ -360,9 +441,13 @@ input:focus { border-color: var(--accent); }
   <div id="bs-footer-strip"></div>
   <div class="disclaimer">
     <span>Informational &amp; mathematical tools only — not financial, investment, or trading advice.</span>
-    <span>Contact &amp; Sponsors: <a href="https://github.com/bsgptlab/crypto-tools-lab/issues">GitHub Issues</a></span>
+    <span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span>
   </div>
 </section>
+<footer class="site-footer" aria-label="Site footer">
+  <nav class="footer-nav" aria-label="All tools"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/" aria-current="page">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
+  <div class="footer-note"><span>Crypto Tools Lab &middot; Informational &amp; mathematical tools only, not financial, investment, or trading advice.</span><span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span></div>
+</footer>
 </main>
 
 <script>
@@ -405,8 +490,8 @@ input:focus { border-color: var(--accent); }
     var gwei = num(el.inEthGwei);
     var cGas = num(el.inCustomGas);
 
-    document.getElementById("lblCustomVb").textContent = isFinite(cVb) ? Math.round(cVb).toLocaleString("en-US") : "--";
-    document.getElementById("lblCustomGas").textContent = isFinite(cGas) ? Math.round(cGas).toLocaleString("en-US") : "--";
+    document.getElementById("lblCustomVb").textContent = isFinite(cVb) ? cVb.toLocaleString("en-US", { maximumFractionDigits: 2 }) : "--";
+    document.getElementById("lblCustomGas").textContent = isFinite(cGas) ? cGas.toLocaleString("en-US", { maximumFractionDigits: 2 }) : "--";
 
     var b1 = calcBtcCost(140, fast, btcP);
     var b2 = calcBtcCost(140, half, btcP);
@@ -512,7 +597,7 @@ input:focus { border-color: var(--accent); }
         st.textContent = okCount + "/4 live feeds synced (" + nowStr + ") — enter missing values manually.";
       } else {
         dot.className = "status-dot offline";
-        st.textContent = "Live feeds unreachable — use manual inputs or Load Typical Baseline.";
+        st.textContent = "Live feeds unreachable — use manual inputs or Load Example Baseline.";
       }
       document.getElementById("lastUpdated").textContent = "Last checked: " + nowStr + " (local browser time).";
       render();
@@ -558,5 +643,18 @@ input:focus { border-color: var(--accent); }
 
 </script>
 <script src="/assets/monetize.js" defer></script>
+<script src="/assets/tools-lab-share.js" defer></script>
+<script defer>
+window.addEventListener("DOMContentLoaded", function(){
+  if (!window.ToolsLabShare) return;
+  ToolsLabShare.init({
+  fields: [
+    {n:'btc', id:'inBtcPrice', min:0}, {n:'eth', id:'inEthPrice', min:0},
+    {n:'fast', id:'inBtcFast', min:0}, {n:'half', id:'inBtcHalf', min:0}, {n:'hour', id:'inBtcHour', min:0},
+    {n:'vb', id:'inCustomVb', min:0}, {n:'gwei', id:'inEthGwei', min:0}, {n:'gas', id:'inCustomGas', min:0}
+  ]
+  });
+});
+</script>
 </body>
 </html>

@@ -3,31 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Token FDV &amp; Unlock Dilution Calculator — BS Free Crypto Tools</title>
-  <meta name="description" content="Calculate crypto Market Cap, Fully Diluted Valuation (FDV), FDV/MCap ratio, supply overhang %, and flat-MCap diluted prices with shareable URLs and PNG Dilution Cards.">
-  <meta property="og:title" content="Token FDV &amp; Unlock Dilution Calculator">
-  <meta property="og:description" content="100% client-side FDV overhang &amp; unlock dilution math with shareable links and 1-click PNG Dilution Card export.">
-  <meta property="og:type" content="website">
+  <title>Token FDV &amp; Unlock Dilution Calculator | Crypto Tools Lab</title>
+  <meta name="description" content="Calculate market cap, FDV, FDV/market cap ratio, locked supply overhang and flat-market-cap diluted price after token unlocks. Free and client-side.">
   <link rel="canonical" href="https://bs-crypto-tools.netlify.app/fdv-dilution-calculator/">
+  <meta property="og:site_name" content="Crypto Tools Lab">
+  <meta property="og:title" content="Token FDV &amp; Unlock Dilution Calculator | Crypto Tools Lab">
+  <meta property="og:description" content="Calculate market cap, FDV, FDV/market cap ratio, locked supply overhang and flat-market-cap diluted price after token unlocks. Free and client-side.">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://bs-crypto-tools.netlify.app/fdv-dilution-calculator/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/pin-share.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="1500">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators (portrait)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Token FDV &amp; Unlock Dilution Calculator | Crypto Tools Lab">
+  <meta name="twitter:description" content="Calculate market cap, FDV, FDV/market cap ratio, locked supply overhang and flat-market-cap diluted price after token unlocks. Free and client-side.">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta name="twitter:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta name="twitter:site" content="@CryptoToolsLab">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Token FDV & Unlock Dilution Calculator",
-  "url": "https://bs-crypto-tools.netlify.app/fdv-dilution-calculator/",
-  "description": "Calculate crypto Market Cap, Fully Diluted Valuation (FDV), FDV/MCap ratio, supply overhang %, and flat-MCap diluted prices with shareable URLs and PNG Dilution Cards.",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires JavaScript",
-  "isAccessibleForFree": true,
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://bs-crypto-tools.netlify.app/fdv-dilution-calculator/#app",
+      "name": "Token FDV & Unlock Dilution Calculator",
+      "url": "https://bs-crypto-tools.netlify.app/fdv-dilution-calculator/",
+      "description": "Calculate market cap, FDV, FDV/market cap ratio, locked supply overhang and flat-market-cap diluted price after token unlocks. Free and client-side.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@id": "https://bs-crypto-tools.netlify.app/#website"
+      },
+      "publisher": {
+        "@id": "https://bs-crypto-tools.netlify.app/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Crypto Tools Lab",
+          "item": "https://bs-crypto-tools.netlify.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Token FDV & Unlock Dilution Calculator",
+          "item": "https://bs-crypto-tools.netlify.app/fdv-dilution-calculator/"
+        }
+      ]
+    }
+  ]
 }
   </script>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <style>
 :root {
   --bg: #0b0f17;
@@ -191,22 +237,36 @@ input:focus { border-color: var(--accent); }
 .pill-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
 .pill-box h3 { font-size: 0.94rem; margin-bottom: 5px; }
 .pill-box p { font-size: 0.84rem; color: var(--muted); }
+/* QA mobile fixes: 16px inputs prevent iOS focus zoom; larger tap targets */
+input[type="number"], input[type="text"] { font-size: 16px; }
+.preset-btn, .seg-btn, .copy-btn, .nav a { min-height: 40px; display: inline-flex; align-items: center; }
+.rm-btn { min-width: 40px; }
+.related-tools { margin-top: 32px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.related-tools h2 { font-size: 1.06rem; margin-bottom: 12px; }
+.related-tools ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 800px) { .related-tools ul { grid-template-columns: 1fr; } }
+.related-tools li { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; font-size: 0.85rem; color: var(--muted); }
+.related-tools li a { font-weight: 700; }
+.related-tools .guides-line { margin-top: 12px; font-size: 0.86rem; color: var(--muted); }
+.guides-list { margin-top: 26px; }
+
+/* Site-wide footer cross-links */
+.site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+.site-footer .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 10px; }
+.site-footer .footer-nav a { color: var(--muted); font-size: 0.85rem; padding: 8px 10px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 36px; }
+.site-footer .footer-nav a:hover { color: var(--text); background: var(--bg-elev); text-decoration: none; }
+.site-footer .footer-nav a[aria-current="page"] { color: var(--accent-hi); }
+.site-footer .footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--muted); }
 </style>
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="/">
       <span class="brand-badge">BS</span>
-      <span>BS Free Crypto Tools</span>
+      <span>Crypto Tools Lab</span>
     </a>
-    <nav class="nav" aria-label="Primary"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/" class="active">FDV Dilution</a></nav>
+    <nav class="nav" aria-label="Primary"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/" class="active" aria-current="page">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
   </div>
 </header>
 
@@ -233,18 +293,18 @@ input:focus { border-color: var(--accent); }
         </div>
         <div class="field">
           <label for="inPrice">Current Token Price (USD)</label>
-          <input type="number" id="inPrice" step="any" min="0">
+          <input type="number" inputmode="decimal" id="inPrice" step="any" min="0">
         </div>
       </div>
 
       <div class="field-grid">
         <div class="field">
           <label for="inCirc">Circulating Supply (Tokens)</label>
-          <input type="number" id="inCirc" step="any" min="0">
+          <input type="number" inputmode="decimal" id="inCirc" step="any" min="0">
         </div>
         <div class="field">
           <label for="inTotal">Max / Total Supply (Tokens)</label>
-          <input type="number" id="inTotal" step="any" min="0">
+          <input type="number" inputmode="decimal" id="inTotal" step="any" min="0">
         </div>
       </div>
 
@@ -258,7 +318,7 @@ input:focus { border-color: var(--accent); }
 
       <div class="field">
         <label for="inUnlock" id="lblUnlock">Custom Unlock (% of Locked Supply)</label>
-        <input type="number" id="inUnlock" step="any" min="0">
+        <input type="number" inputmode="decimal" id="inUnlock" step="any" min="0">
       </div>
 
       <div class="actions">
@@ -323,7 +383,30 @@ input:focus { border-color: var(--accent); }
     </div>
   </div>
 
-  <section class="support-panel" aria-label="Support These Free Tools">
+<section class="card" id="howItWorks" aria-label="How it works" style="margin-top:20px;">
+  <h2>How it works</h2>
+  <ul style="padding-left:20px;color:var(--muted);font-size:0.9rem;">
+    <li>Market cap = Price x Circulating supply. FDV = Price x Max/Total supply. FDV / Market cap = Max supply / Circulating supply.</li>
+    <li>Locked supply = Max - Circulating. Locked overhang % = Locked / Max x 100.</li>
+    <li>Flat-market-cap price at full unlock = Market cap / Max supply (assumes market cap is unchanged while supply expands).</li>
+    <li>Custom unlock: additional tokens = Locked x % / 100, or the token amount entered (capped at the locked supply). Price after unlock = Market cap / (Circulating + additional tokens).</li>
+    <li>Market cap needed to hold the price at full unlock = FDV; the extra capital is FDV - current market cap.</li>
+  </ul>
+  <p class="note">Educational, not financial advice.</p>
+</section>
+
+  <!-- SEO patch: Related tools -->
+<section class="related-tools" aria-label="Related tools">
+  <h2>Related tools</h2>
+  <ul>
+    <li><a href="/token-red-flag-checklist/">Token Red-Flag Checklist</a>: Run a structured due-diligence checklist on the token.</li>
+    <li><a href="/dca-calculator/">Crypto DCA &amp; Average Entry Calculator</a>: Track your average entry if you accumulate over time.</li>
+    <li><a href="/position-size-calculator/">Crypto Position Size &amp; Risk/Reward Calculator</a>: Size a position from your account risk limit.</li>
+  </ul>
+  <p class="guides-line">Related guide: <a href="/guides/fdv-vs-market-cap-token-unlocks/">FDV vs Market Cap: How Token Unlocks Dilute Holders</a> · <a href="/guides/how-to-spot-a-crypto-scam-token/">How to Spot a Crypto Scam Token: A Practical Due-Diligence Checklist</a></p>
+</section>
+
+<section class="support-panel" aria-label="Support These Free Tools">
   <h2>Support These Free Tools</h2>
   <p>100% free, client-side, zero sign-up, and zero tracking. If these calculators help you trade smarter or save on fees, you can support ongoing development with a tip on any network below:</p>
   <div class="wallet-grid">
@@ -335,9 +418,13 @@ input:focus { border-color: var(--accent); }
   <div id="bs-footer-strip"></div>
   <div class="disclaimer">
     <span>Informational &amp; mathematical tools only — not financial, investment, or trading advice.</span>
-    <span>Contact &amp; Sponsors: <a href="https://github.com/bsgptlab/crypto-tools-lab/issues">GitHub Issues</a></span>
+    <span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span>
   </div>
 </section>
+<footer class="site-footer" aria-label="Site footer">
+  <nav class="footer-nav" aria-label="All tools"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/" aria-current="page">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
+  <div class="footer-note"><span>Crypto Tools Lab &middot; Informational &amp; mathematical tools only, not financial, investment, or trading advice.</span><span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span></div>
+</footer>
 </main>
 
 <script>
@@ -389,10 +476,10 @@ input:focus { border-color: var(--accent); }
     var uVal = num(inUnlock);
     var sym = (inSym.value || "").trim().toUpperCase();
 
-    if (!isFinite(p) || !isFinite(c) || !isFinite(t) || c <= 0 || t <= 0 || c > t) {
+    if (!isFinite(p) || !isFinite(c) || !isFinite(t) || p <= 0 || c <= 0 || t <= 0 || c > t) {
       lastCalc = null;
       document.getElementById("outFullPrice").textContent = "--";
-      document.getElementById("outFullDelta").textContent = c > t ? "Circulating supply cannot exceed Max/Total supply." : "Enter price, circulating supply, and total supply.";
+      document.getElementById("outFullDelta").textContent = c > t ? "Circulating supply cannot exceed Max/Total supply." : (p === 0 ? "Token price must be greater than 0." : "Enter price, circulating supply, and total supply.");
       ["outMcap","outFdv","outRatio","outOverhang","outCustomPrice","outHoldMcap","legCirc","legUnlock","legLocked"].forEach(function(id){
         document.getElementById(id).textContent = "--";
       });
@@ -624,5 +711,19 @@ input:focus { border-color: var(--accent); }
 
 </script>
 <script src="/assets/monetize.js" defer></script>
+<script src="/assets/tools-lab-share.js" defer></script>
+<script defer>
+window.addEventListener("DOMContentLoaded", function(){
+  if (!window.ToolsLabShare) return;
+  ToolsLabShare.init({
+  fields: [
+    {n:'s', id:'inSym', t:'text'}, {n:'p', id:'inPrice', min:0}, {n:'c', id:'inCirc', min:0}, {n:'t', id:'inTotal', min:0},
+    {n:'u', id:'inUnlock', min:0},
+    {n:'m', t:'enum', v:['pct','tokens'], get:function(){var b=document.getElementById('modeTokens');return b&&/(^| )active/.test(b.className)?'tokens':'pct'}, set:function(v){var b=document.getElementById(v==='tokens'?'modeTokens':'modePct');if(b)b.click()}, skip:'pct'}
+  ],
+  copyButton: '#copyLinkBtn'
+  });
+});
+</script>
 </body>
 </html>

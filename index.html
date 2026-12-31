@@ -3,29 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BS Free Crypto Tools Hub — PnL, Position Size, DCA, Live Fees &amp; FDV Calculators</title>
-  <meta name="description" content="Fast, private, 100% client-side crypto calculators: Spot &amp; Futures PnL + Fees, Position Size &amp; Risk/Reward, DCA Average Entry, Live BTC &amp; ETH Fees + Market Pulse, and Token FDV &amp; Unlock Dilution.">
-  <meta property="og:title" content="BS Free Crypto Tools Hub — 5 Free Client-Side Crypto Calculators">
-  <meta property="og:description" content="Zero sign-up, zero tracking, instant browser math: PnL, Position Size, DCA, Live BTC/ETH Fees, and Token FDV Dilution.">
+  <title>Crypto Tools Lab: Free PnL, Position Size, DCA &amp; FDV Tools</title>
+  <meta name="description" content="Free, private, client-side crypto calculators: PnL and fees, position size and risk/reward, DCA average entry, live BTC and ETH fees, and FDV dilution.">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/">
+  <meta property="og:site_name" content="Crypto Tools Lab">
+  <meta property="og:title" content="Crypto Tools Lab: Free PnL, Position Size, DCA &amp; FDV Tools">
+  <meta property="og:description" content="Free, private, client-side crypto calculators: PnL and fees, position size and risk/reward, DCA average entry, live BTC and ETH fees, and FDV dilution.">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-card.png">
-  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/">
-  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/pin-share.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="1500">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators (portrait)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Crypto Tools Lab: Free PnL, Position Size, DCA &amp; FDV Tools">
+  <meta name="twitter:description" content="Free, private, client-side crypto calculators: PnL and fees, position size and risk/reward, DCA average entry, live BTC and ETH fees, and FDV dilution.">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta name="twitter:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta name="twitter:site" content="@CryptoToolsLab">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Crypto Tools Lab \u2014 Free Client-Side Crypto Calculators",
-  "url": "https://bs-crypto-tools.netlify.app/",
-  "description": "Fast, private, 100% client-side crypto calculators: Spot & Futures PnL + Fees, Position Size & Risk/Reward, DCA Average Entry, Live BTC & ETH Fees + Market Pulse, and Token FDV & Unlock Dilution.",
-  "inLanguage": "en"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://bs-crypto-tools.netlify.app/#website",
+      "name": "Crypto Tools Lab",
+      "alternateName": "BS Free Crypto Tools",
+      "url": "https://bs-crypto-tools.netlify.app/",
+      "description": "Free, private, client-side crypto calculators: PnL and fees, position size and risk/reward, DCA average entry, live BTC and ETH fees, and FDV dilution.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://bs-crypto-tools.netlify.app/#org"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://bs-crypto-tools.netlify.app/#org",
+      "name": "Crypto Tools Lab",
+      "url": "https://bs-crypto-tools.netlify.app/",
+      "logo": "https://bs-crypto-tools.netlify.app/assets/favicon.svg",
+      "sameAs": [
+        "https://x.com/CryptoToolsLab"
+      ]
+    }
+  ]
 }
   </script>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta name="google-site-verification" content="JxP04KOLOAVo5t2sG3dMwBz5E_OY-wfh4R1OQYDbPf4" />
   <style>
 :root {
   --bg: #0b0f17;
@@ -189,6 +220,99 @@ input:focus { border-color: var(--accent); }
 .pill-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
 .pill-box h3 { font-size: 0.94rem; margin-bottom: 5px; }
 .pill-box p { font-size: 0.84rem; color: var(--muted); }
+
+/* New Year 2027 — Crypto Tools Lab dashboard-style greeting card */
+.ny-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 22px; align-items: center;
+  margin-bottom: 26px; padding: 26px 28px 24px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(6, 182, 212, 0.16), transparent 55%),
+    radial-gradient(120% 140% at 100% 100%, rgba(16, 185, 129, 0.14), transparent 55%),
+    var(--bg-card);
+  border: 1px solid var(--border-hi); border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.06), 0 18px 48px rgba(0, 0, 0, 0.35);
+}
+.ny-card::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; z-index: 2;
+  background: linear-gradient(90deg, #06b6d4, #22d3ee, #10b981, #06b6d4);
+  background-size: 300% 100%;
+  animation: ny-flow 7s linear infinite;
+}
+.ny-grid {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(34, 211, 238, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(34, 211, 238, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at 30% 50%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 30% 50%, #000 20%, transparent 75%);
+}
+.ny-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.ny-main { position: relative; min-width: 0; }
+.ny-status {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--accent-hi); background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.32); border-radius: 6px; padding: 4px 10px; margin-bottom: 12px;
+}
+.ny-status .ny-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); animation: ny-pulse 2.2s ease-out infinite; }
+.ny-title {
+  font-family: var(--font); font-weight: 800; line-height: 1.02; letter-spacing: -0.01em;
+  font-size: clamp(34px, 5vw, 58px); color: var(--text); margin: 0;
+}
+.ny-year {
+  display: block; font-family: var(--mono); font-weight: 800; line-height: 0.98;
+  font-size: clamp(64px, 10vw, 112px); letter-spacing: -0.03em; margin-top: 2px;
+  background: linear-gradient(100deg, #22d3ee 0%, #67e8f9 30%, #34d399 60%, #22d3ee 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: ny-flow 9s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.28));
+}
+.ny-sub { color: var(--muted); font-size: 0.95rem; margin-top: 12px; max-width: 560px; }
+.ny-side { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ny-tile { background: rgba(24, 33, 51, 0.82); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.ny-tile .k { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+.ny-tile .v { font-family: var(--mono); font-size: 1.2rem; font-weight: 800; margin-top: 3px; color: var(--text); }
+.ny-tile .v.cy { color: var(--accent-hi); }
+.ny-tile .v.gr { color: #34d399; }
+.ny-tile .s { font-size: 0.74rem; color: var(--muted); margin-top: 1px; }
+.ny-close {
+  position: absolute; top: 12px; right: 12px; z-index: 3;
+  width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
+  font-size: 1.05rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
+}
+.ny-close:hover { color: var(--text); border-color: var(--accent); }
+.ny-close:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
+.ny-card[hidden] { display: none; }
+@keyframes ny-flow { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
+@keyframes ny-pulse { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); } 70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+@media (max-width: 820px) {
+  .ny-status { font-size: 0.68rem; letter-spacing: 0.05em; margin-right: 36px; }
+  .ny-card { grid-template-columns: 1fr; padding: 22px 18px 20px; gap: 18px; }
+  .ny-side { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 420px) { .ny-side { grid-template-columns: 1fr 1fr; gap: 8px; } .ny-tile { padding: 10px; } .ny-tile .v { font-size: 1.05rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .ny-card::before, .ny-year, .ny-status .ny-dot { animation: none; }
+  .ny-canvas { display: none; }
+}
+.related-tools { margin-top: 32px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.related-tools h2 { font-size: 1.06rem; margin-bottom: 12px; }
+.related-tools ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 800px) { .related-tools ul { grid-template-columns: 1fr; } }
+.related-tools li { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; font-size: 0.85rem; color: var(--muted); }
+.related-tools li a { font-weight: 700; }
+.related-tools .guides-line { margin-top: 12px; font-size: 0.86rem; color: var(--muted); }
+.guides-list { margin-top: 26px; }
+
+/* Site-wide footer cross-links */
+.site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+.site-footer .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 10px; }
+.site-footer .footer-nav a { color: var(--muted); font-size: 0.85rem; padding: 8px 10px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 36px; }
+.site-footer .footer-nav a:hover { color: var(--text); background: var(--bg-elev); text-decoration: none; }
+.site-footer .footer-nav a[aria-current="page"] { color: var(--accent-hi); }
+.site-footer .footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -196,13 +320,31 @@ input:focus { border-color: var(--accent); }
   <div class="topbar-inner">
     <a class="brand" href="/">
       <span class="brand-badge">BS</span>
-      <span>BS Free Crypto Tools</span>
+      <span>Crypto Tools Lab</span>
     </a>
-    <nav class="nav" aria-label="Primary"><a href="/" class="active">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a></nav>
+    <nav class="nav" aria-label="Primary"><a href="/" class="active" aria-current="page">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
   </div>
 </header>
 
 <main class="container">
+  <section class="ny-card" id="nyCard" aria-label="Happy New Year 2027">
+    <div class="ny-grid" aria-hidden="true"></div>
+    <canvas class="ny-canvas" id="nyCanvas" aria-hidden="true"></canvas>
+    <button type="button" class="ny-close" id="nyClose" aria-label="Dismiss New Year greeting" title="Dismiss">&times;</button>
+    <div class="ny-main">
+      <span class="ny-status"><span class="ny-dot" aria-hidden="true"></span>CRYPTO TOOLS LAB &middot; NEW YEAR EDITION</span>
+      <p class="ny-title">Happy New Year</p>
+      <span class="ny-year">2027</span>
+      <p class="ny-sub">Thank you for using our free calculators in 2026. Here is to a clear and disciplined 2027 &mdash; all our tools stay free, private and instant.</p>
+    </div>
+    <div class="ny-side" aria-hidden="true">
+      <div class="ny-tile"><div class="k">Year</div><div class="v cy">2027</div><div class="s">Now live</div></div>
+      <div class="ny-tile"><div class="k">Free tools</div><div class="v gr">9 / 9</div><div class="s">Online</div></div>
+      <div class="ny-tile"><div class="k">Sign-up</div><div class="v">None</div><div class="s">Open and use</div></div>
+      <div class="ny-tile"><div class="k">Tracking</div><div class="v">Zero</div><div class="s">Client-side math</div></div>
+    </div>
+  </section>
+
   <section class="hero">
     <h1>Free Crypto Trading &amp; On-Chain Calculators</h1>
     <p>Zero sign-up, zero tracking, instant browser math. Size trades with exact risk %, check live BTC &amp; ETH transfer fees, model token FDV unlock dilution, and export clean PNG cards.</p>
@@ -253,11 +395,47 @@ input:focus { border-color: var(--accent); }
       </div>
       <a class="btn btn-primary" href="/fdv-dilution-calculator/">Open FDV Calculator &rarr;</a>
     </article>
+
+    <article class="card tool-card">
+      <div>
+        <span class="tool-tag">PERPETUALS RISK</span>
+        <h2>Liquidation Price &amp; Funding Cost</h2>
+        <p>Estimate the liquidation price, funding cost and break-even price of a linear USDT-margined perpetual position in isolated or cross margin, using a simplified model.</p>
+      </div>
+      <a class="btn btn-primary" href="/liquidation-funding-calculator/">Open Liquidation Calculator &rarr;</a>
+    </article>
+
+    <article class="card tool-card">
+      <div>
+        <span class="tool-tag">ADDRESS &amp; HASH FORMAT</span>
+        <h2>Wallet &amp; Tx Quick Explorer</h2>
+        <p>Paste a wallet address or transaction hash to identify its format across EVM chains, Bitcoin, Solana and Tron, then open it in a free public block explorer.</p>
+      </div>
+      <a class="btn btn-primary" href="/wallet-tx-explorer/">Open Wallet &amp; Tx Explorer &rarr;</a>
+    </article>
+
+    <article class="card tool-card">
+      <div>
+        <span class="tool-tag">OFFICIAL 2027 DATES</span>
+        <h2>2027 Crypto Macro Calendar</h2>
+        <p>Verified 2027 FOMC meeting, US CPI, employment and PCE release dates from official sources, converted to your local time zone, with a countdown and calendar export.</p>
+      </div>
+      <a class="btn btn-primary" href="/macro-calendar-2027/">Open Macro Calendar &rarr;</a>
+    </article>
+
+    <article class="card tool-card">
+      <div>
+        <span class="tool-tag">TOKEN DUE DILIGENCE</span>
+        <h2>Token Red-Flag Checklist</h2>
+        <p>Work through 18 due-diligence questions about a token&#x27;s team, contracts, liquidity, holders, unlocks and promotion, and score the warning signs into a Low, Medium or High risk result.</p>
+      </div>
+      <a class="btn btn-primary" href="/token-red-flag-checklist/">Open Red-Flag Checklist &rarr;</a>
+    </article>
   </section>
 
   <div id="bs-native-sponsor" data-slot="hub"></div>
 
-  <section class="pill-grid" aria-label="Why BS Free Crypto Tools">
+  <section class="pill-grid" aria-label="Why Crypto Tools Lab">
     <div class="pill-box">
       <h3>100% Client-Side &amp; Instant</h3>
       <p>Pure HTML, CSS, and JavaScript with zero heavy frameworks. Loads in milliseconds and works cleanly on desktop or mobile.</p>
@@ -272,6 +450,17 @@ input:focus { border-color: var(--accent); }
     </div>
   </section>
 
+<section class="related-tools guides-list" aria-label="Guides">
+    <h2>Guides</h2>
+    <ul>
+        <li><a href="/guides/how-to-spot-a-crypto-scam-token/">How to Spot a Crypto Scam Token: A Practical Due-Diligence Checklist</a></li>
+        <li><a href="/guides/fdv-vs-market-cap-token-unlocks/">FDV vs Market Cap: How Token Unlocks Dilute Holders</a></li>
+        <li><a href="/guides/position-sizing-risk-per-trade/">Position Sizing and Risk per Trade Explained</a></li>
+        <li><a href="/guides/dca-vs-lump-sum/">DCA vs Lump Sum: How Each Works, With the Average-Entry Formula</a></li>
+        <li><a href="/guides/crypto-gas-network-fees/">How Crypto Gas and Network Fees Work, and How to Pay Less</a></li>
+    </ul>
+  </section>
+
   <section class="support-panel" aria-label="Support These Free Tools">
   <h2>Support These Free Tools</h2>
   <p>100% free, client-side, zero sign-up, and zero tracking. If these calculators help you trade smarter or save on fees, you can support ongoing development with a tip on any network below:</p>
@@ -284,9 +473,13 @@ input:focus { border-color: var(--accent); }
   <div id="bs-footer-strip"></div>
   <div class="disclaimer">
     <span>Informational &amp; mathematical tools only — not financial, investment, or trading advice.</span>
-    <span>Contact &amp; Sponsors: <a href="https://github.com/bsgptlab/crypto-tools-lab/issues">GitHub Issues</a></span>
+    <span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span>
   </div>
 </section>
+<footer class="site-footer" aria-label="Site footer">
+  <nav class="footer-nav" aria-label="All tools"><a href="/" aria-current="page">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
+  <div class="footer-note"><span>Crypto Tools Lab &middot; Informational &amp; mathematical tools only, not financial, investment, or trading advice.</span><span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span></div>
+</footer>
 </main>
 <script>
 (function(){
@@ -303,6 +496,61 @@ input:focus { border-color: var(--accent); }
       }
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var card = document.getElementById('nyCard');
+  if (!card) return;
+  var KEY = 'ctl-ny2027-dismissed';
+  try { if (localStorage.getItem(KEY) === '1') { card.hidden = true; return; } } catch (e) {}
+  var btn = document.getElementById('nyClose');
+  var stop = false;
+  btn.addEventListener('click', function(){
+    card.hidden = true; stop = true;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+  });
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv = document.getElementById('nyCanvas');
+  if (reduce || !cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d'), W = 0, H = 0, parts = [], raf = null, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var colors = ['#22d3ee', '#06b6d4', '#34d399', '#10b981'];
+  function resize(){
+    W = card.clientWidth; H = card.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function spawn(n){
+    for (var i = 0; i < n; i++) parts.push({
+      x: Math.random() * W, y: H + 10 + Math.random() * 40,
+      vy: 0.25 + Math.random() * 0.55, vx: (Math.random() - 0.5) * 0.25,
+      len: 6 + Math.random() * 14, a: 0.25 + Math.random() * 0.45,
+      c: colors[(Math.random() * colors.length) | 0], ph: Math.random() * 6.28
+    });
+  }
+  function frame(t){
+    if (stop || card.hidden) return;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      p.y -= p.vy; p.x += p.vx + Math.sin(t / 1400 + p.ph) * 0.15;
+      if (p.y + p.len < 0) { p.y = H + 10; p.x = Math.random() * W; }
+      var g = ctx.createLinearGradient(p.x, p.y, p.x, p.y + p.len);
+      g.addColorStop(0, p.c); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = p.a * Math.min(1, p.y / (H * 0.6) + 0.2);
+      ctx.strokeStyle = g; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x, p.y + p.len); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
+  }
+  resize(); spawn(W < 600 ? 14 : 26);
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
+    else if (!raf && !stop) raf = requestAnimationFrame(frame);
+  });
+  raf = requestAnimationFrame(frame);
 })();
 </script>
 <script src="/assets/monetize.js" defer></script>

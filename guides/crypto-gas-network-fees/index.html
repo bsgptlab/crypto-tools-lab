@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Crypto Gas and Network Fees Work | Crypto Tools Lab</title>
+  <meta name="description" content="How Bitcoin fees (sat/vB) and Ethereum gas fees (Gwei) are calculated, worked examples with hypothetical rates, and practical ways to reduce network fees.">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/guides/crypto-gas-network-fees/">
+  <meta property="og:site_name" content="Crypto Tools Lab">
+  <meta property="og:title" content="How Crypto Gas and Network Fees Work | Crypto Tools Lab">
+  <meta property="og:description" content="How Bitcoin fees (sat/vB) and Ethereum gas fees (Gwei) are calculated, worked examples with hypothetical rates, and practical ways to reduce network fees.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/guides/crypto-gas-network-fees/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/pin-share.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="1500">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators (portrait)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Crypto Gas and Network Fees Work | Crypto Tools Lab">
+  <meta name="twitter:description" content="How Bitcoin fees (sat/vB) and Ethereum gas fees (Gwei) are calculated, worked examples with hypothetical rates, and practical ways to reduce network fees.">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta name="twitter:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta name="twitter:site" content="@CryptoToolsLab">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://bs-crypto-tools.netlify.app/guides/crypto-gas-network-fees/#article",
+      "headline": "How Crypto Gas and Network Fees Work, and How to Pay Less",
+      "description": "How Bitcoin fees (sat/vB) and Ethereum gas fees (Gwei) are calculated, worked examples with hypothetical rates, and practical ways to reduce network fees.",
+      "url": "https://bs-crypto-tools.netlify.app/guides/crypto-gas-network-fees/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@type": "Organization",
+        "name": "Crypto Tools Lab",
+        "url": "https://bs-crypto-tools.netlify.app/"
+      },
+      "publisher": {
+        "@id": "https://bs-crypto-tools.netlify.app/#org"
+      },
+      "image": "https://bs-crypto-tools.netlify.app/assets/og-card.png",
+      "isPartOf": {
+        "@id": "https://bs-crypto-tools.netlify.app/#website"
+      },
+      "mainEntityOfPage": "https://bs-crypto-tools.netlify.app/guides/crypto-gas-network-fees/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Crypto Tools Lab",
+          "item": "https://bs-crypto-tools.netlify.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://bs-crypto-tools.netlify.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Crypto Gas and Network Fees Work, and How to Pay Less",
+          "item": "https://bs-crypto-tools.netlify.app/guides/crypto-gas-network-fees/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+:root {
+  --bg: #0b0f17;
+  --bg-card: #121826;
+  --bg-elev: #182133;
+  --border: #243047;
+  --border-hi: #334566;
+  --text: #eef2f8;
+  --muted: #93a3bc;
+  --accent: #06b6d4;
+  --accent-hi: #22d3ee;
+  --green: #10b981;
+  --green-bg: rgba(16, 185, 129, 0.12);
+  --red: #ef4444;
+  --red-bg: rgba(239, 68, 68, 0.12);
+  --amber: #f59e0b;
+  --radius: 12px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 15, 23, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+.brand:hover { text-decoration: none; }
+.brand-badge {
+  background: linear-gradient(135deg, #06b6d4, #10b981);
+  color: #061018; font-size: 0.78rem; font-weight: 800; padding: 4px 8px; border-radius: 7px; letter-spacing: 0.04em;
+}
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav a { color: var(--muted); font-size: 0.88rem; font-weight: 500; padding: 7px 11px; border-radius: 8px; transition: background 0.15s, color 0.15s; }
+.nav a:hover { background: var(--bg-elev); color: var(--text); text-decoration: none; }
+.nav a.active { background: rgba(6, 182, 212, 0.16); color: var(--accent-hi); border: 1px solid rgba(34, 211, 238, 0.35); }
+.container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }
+.hero { margin-bottom: 26px; }
+.hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+.hero p { color: var(--muted); max-width: 760px; font-size: 0.98rem; }
+.grid-2 { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 20px; align-items: start; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+.card h2 { font-size: 1.08rem; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+.card h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 8px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.field label { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+input[type="number"], input[type="text"] {
+  width: 100%; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px;
+  color: var(--text); font-family: var(--mono); font-size: 0.96rem; padding: 10px 12px; outline: none; transition: border-color 0.15s;
+}
+input:focus { border-color: var(--accent); }
+.seg-group { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.seg-btn {
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
+  font-family: var(--font); font-size: 0.83rem; font-weight: 600; padding: 8px 13px; border-radius: 8px; cursor: pointer;
+}
+.seg-btn:hover { color: var(--text); border-color: var(--border-hi); }
+.seg-btn.active { background: rgba(6, 182, 212, 0.2); border-color: var(--accent); color: #fff; }
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.preset-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  font-size: 0.78rem; font-weight: 600; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+.preset-btn:hover { border-color: var(--accent); color: var(--accent-hi); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: var(--font); font-size: 0.88rem; font-weight: 700; padding: 10px 16px;
+  border-radius: 9px; border: 1px solid transparent; cursor: pointer; transition: opacity 0.15s, background 0.15s;
+}
+.btn-primary { background: linear-gradient(135deg, #06b6d4, #10b981); color: #061018; }
+.btn-primary:hover { opacity: 0.92; text-decoration: none; }
+.btn-secondary { background: var(--bg-elev); border-color: var(--border); color: var(--text); }
+.btn-secondary:hover { border-color: var(--border-hi); }
+.btn-emerald { background: rgba(16, 185, 129, 0.16); border-color: var(--green); color: #34d399; }
+.btn-emerald:hover { background: rgba(16, 185, 129, 0.26); }
+.stat-hero { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+.stat-hero .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-hero .v { font-family: var(--mono); font-size: 1.68rem; font-weight: 800; margin-top: 4px; }
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.warn { color: var(--amber); }
+.neu { color: var(--text); }
+.stat-list { display: flex; flex-direction: column; gap: 10px; }
+.stat-row {
+  display: flex; justify-content: space-between; align-items: center; padding: 10px 12px;
+  background: var(--bg-elev); border-radius: 8px; border: 1px solid rgba(36, 48, 71, 0.75); gap: 12px;
+}
+.stat-row .k { font-size: 0.85rem; color: var(--muted); }
+.stat-row .v { font-family: var(--mono); font-size: 0.92rem; font-weight: 700; text-align: right; }
+.note { font-size: 0.81rem; color: var(--muted); margin-top: 10px; }
+.status-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 18px; font-size: 0.84rem;
+}
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 7px; }
+.status-dot.loading { background: var(--amber); }
+.status-dot.offline { background: var(--red); }
+.pulse-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+@media (max-width: 720px) { .pulse-box { grid-template-columns: 1fr; } }
+.pulse-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.pulse-item .k { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.pulse-item .v { font-family: var(--mono); font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
+.pulse-item .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.bar-wrap { margin: 14px 0; }
+.bar-track { height: 12px; border-radius: 999px; background: #0f172a; border: 1px solid var(--border); overflow: hidden; display: flex; }
+.bar-circ { background: #10b981; height: 100%; transition: width 0.2s; }
+.bar-unlock { background: #f59e0b; height: 100%; transition: width 0.2s; }
+.bar-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--muted); margin-top: 7px; }
+.bar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot-c { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+.dot-u { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
+.dot-l { width: 8px; height: 8px; border-radius: 50%; background: #334155; }
+.support-panel { margin-top: 40px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.support-panel h2 { font-size: 1.06rem; margin-bottom: 6px; }
+.support-panel > p { font-size: 0.87rem; color: var(--muted); margin-bottom: 16px; }
+.wallet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 760px) { .wallet-grid { grid-template-columns: 1fr; } }
+.wallet-item { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.wallet-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.wallet-label { font-size: 0.8rem; font-weight: 700; color: var(--accent-hi); }
+.copy-btn {
+  background: rgba(6, 182, 212, 0.14); border: 1px solid rgba(34, 211, 238, 0.35); color: var(--accent-hi);
+  font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(6, 182, 212, 0.25); }
+.wallet-addr { font-family: var(--mono); font-size: 0.78rem; color: var(--text); word-break: break-all; }
+.disclaimer {
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+}
+.tool-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: border-color 0.15s, transform 0.15s; }
+.tool-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.tool-tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--accent-hi);
+  background: rgba(6, 182, 212, 0.13); border: 1px solid rgba(34, 211, 238, 0.3);
+  padding: 3px 8px; border-radius: 6px; margin-bottom: 10px; font-family: var(--mono);
+}
+.tool-card p { color: var(--muted); font-size: 0.89rem; }
+.pill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+@media (max-width: 800px) { .pill-grid { grid-template-columns: 1fr; } }
+.pill-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.pill-box h3 { font-size: 0.94rem; margin-bottom: 5px; }
+.pill-box p { font-size: 0.84rem; color: var(--muted); }
+
+.guide { max-width: 820px; }
+.guide h2 { font-size: 1.25rem; margin: 28px 0 10px; }
+.guide h3 { font-size: 1.02rem; margin: 18px 0 8px; }
+.guide p, .guide li { color: #c9d3e3; font-size: 0.97rem; }
+.guide p { margin-bottom: 12px; }
+.guide ul, .guide ol { margin: 0 0 14px 22px; }
+.guide li { margin-bottom: 6px; }
+.guide .formula { font-family: var(--mono); background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; margin: 0 0 14px; overflow-x: auto; font-size: 0.9rem; color: var(--text); }
+.guide .example { background: var(--bg-card); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin: 0 0 14px; }
+.guide .example strong.lbl { color: var(--accent-hi); }
+.guide .meta { color: var(--muted); font-size: 0.84rem; margin-bottom: 6px; }
+.guide table { width: 100%; border-collapse: collapse; margin: 0 0 14px; font-size: 0.9rem; }
+.guide th, .guide td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+.guide th { background: var(--bg-elev); }
+.crumbs { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+.table-wrap { overflow-x: auto; }
+  
+/* Site-wide footer cross-links */
+.site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+.site-footer .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 10px; }
+.site-footer .footer-nav a { color: var(--muted); font-size: 0.85rem; padding: 8px 10px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 36px; }
+.site-footer .footer-nav a:hover { color: var(--text); background: var(--bg-elev); text-decoration: none; }
+.site-footer .footer-nav a[aria-current="page"] { color: var(--accent-hi); }
+.site-footer .footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-badge">BS</span>
+      <span>Crypto Tools Lab</span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/" class="active" aria-current="page">Guides</a></nav>
+  </div>
+</header>
+<main class="container guide">
+  <p class="crumbs"><a href="/">Hub</a> › <a href="/guides/">Guides</a> › How Crypto Gas and Network Fees Work, and How to Pay Less</p>
+  <article>
+  <section class="hero">
+    <h1>How Crypto Gas and Network Fees Work, and How to Pay Less</h1>
+    <p class="meta">Crypto Tools Lab guide · Updated 31 Dec 2026</p>
+  </section>
+<p>Every on-chain transaction pays a fee to the network that processes it. The fee is not a fixed price: it depends on how much block space the transaction uses and how much users are bidding for that space at the time. Understanding the two most common fee systems, Bitcoin and Ethereum, makes it easier to estimate costs before sending.</p>
+
+<h2>Bitcoin fees: satoshis per virtual byte</h2>
+<p>Bitcoin fees are quoted in satoshis per virtual byte (sat/vB). A satoshi is one hundred-millionth of a bitcoin. The fee depends on the transaction's size in virtual bytes, which grows with the number of inputs and outputs, not with the amount sent.</p>
+<div class="formula">BTC Fee (sats) = Fee Rate (sat/vB) × Transaction Size (vB)</div>
+<div class="formula">BTC Fee (USD) = BTC Fee (sats) ÷ 100,000,000 × BTC Price (USD)</div>
+<div class="example">
+<p><strong class="lbl">Hypothetical example.</strong> A standard send of about 140 vB at 20 sat/vB costs 140 × 20 = 2,800 sats. If BTC were $50,000, that is 2,800 ÷ 100,000,000 × $50,000 = $1.40. A larger multi-input transaction of about 225 vB at the same rate costs 4,500 sats, or $2.25. These rates and prices are invented for illustration.</p>
+</div>
+<p>Wallets usually offer fee tiers such as fastest, 30-minute and 1-hour targets. Lower tiers cost less but may confirm more slowly, which matters less for non-urgent transfers.</p>
+
+<h2>Ethereum fees: gas units and Gwei</h2>
+<p>On Ethereum, each operation consumes a certain amount of gas, measured in gas units. The price per gas unit is quoted in Gwei, where 1 Gwei = 0.000000001 ETH. Since the EIP-1559 fee change, the per-unit cost consists of a base fee set by the protocol plus an optional priority fee (tip) paid to the block proposer.</p>
+<div class="formula">ETH Fee (ETH) = Gas Used × Gas Price (Gwei) × 0.000000001</div>
+<div class="formula">ETH Fee (USD) = ETH Fee (ETH) × ETH Price (USD)</div>
+<p>Typical gas usage often cited for common actions is about 21,000 gas for a plain ETH transfer, more for an ERC-20 token transfer, and more again for a DEX swap, because each involves more computation and storage. Actual usage varies by token contract and route.</p>
+<div class="example">
+<p><strong class="lbl">Hypothetical example.</strong> An ETH transfer using 21,000 gas at 15 Gwei costs 21,000 × 15 × 0.000000001 = 0.000315 ETH. If ETH were $3,000, that is about $0.95. An ERC-20 transfer using 65,000 gas at the same price costs 0.000975 ETH, about $2.93. These figures are illustrative only.</p>
+</div>
+
+<h2>Why fees change</h2>
+<p>Fees rise when demand for block space rises, for example during busy market periods, popular token launches or NFT mints. On Ethereum, the base fee adjusts automatically with how full recent blocks are. On Bitcoin, users compete by fee rate, so higher bids are confirmed sooner.</p>
+
+<h2>Practical ways to pay less</h2>
+<ul>
+<li><strong>Check before you send.</strong> Look at current rates rather than accepting a default set during a busy period.</li>
+<li><strong>Choose a slower tier</strong> for non-urgent Bitcoin transfers.</li>
+<li><strong>Time non-urgent transactions</strong> for quieter periods if your wallet shows historical patterns; there is no guarantee any hour is always cheaper.</li>
+<li><strong>Consolidate or batch</strong> where your wallet supports it, since fewer separate transactions can mean less total overhead.</li>
+<li><strong>Consider Layer 2 networks</strong> for Ethereum activity, which are designed to reduce costs, while checking bridge fees and withdrawal times.</li>
+<li><strong>Avoid very small transfers</strong> when the fee would be a large share of the amount.</li>
+<li><strong>Compare withdrawal fees</strong> charged by exchanges, which are set by the exchange and may differ from the network fee.</li>
+</ul>
+
+<h2>Tools</h2>
+<p>The <a href="/gas-fee-calculator/">Live BTC and ETH Fee Calculator</a> converts live Bitcoin sat/vB and Ethereum Gwei into USD costs for standard BTC sends, ETH transfers, ERC-20 transfers and DEX swaps, and lets you override any rate or price manually. If you buy in several steps, the <a href="/dca-calculator/">DCA and Average Entry Calculator</a> shows your average entry, and the <a href="/pnl-calculator/">PnL and Fee Calculator</a> accounts for trading fees when you close a position.</p>
+  </article>
+  <section class="related-tools" aria-label="More guides" style="margin-top:32px;">
+    <h2>More guides</h2>
+    <ul style="list-style:none;display:grid;gap:8px;"><li><a href="/guides/how-to-spot-a-crypto-scam-token/">How to Spot a Crypto Scam Token: A Practical Due-Diligence Checklist</a></li><li><a href="/guides/fdv-vs-market-cap-token-unlocks/">FDV vs Market Cap: How Token Unlocks Dilute Holders</a></li><li><a href="/guides/position-sizing-risk-per-trade/">Position Sizing and Risk per Trade Explained</a></li><li><a href="/guides/dca-vs-lump-sum/">DCA vs Lump Sum: How Each Works, With the Average-Entry Formula</a></li></ul>
+  </section>
+  <div class="disclaimer">
+    <span>Educational, not financial advice. Informational and mathematical content only; not financial, investment, or trading advice.</span>
+    <span><a href="/">All free crypto tools</a></span>
+  </div>
+<footer class="site-footer" aria-label="Site footer">
+  <nav class="footer-nav" aria-label="All tools"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/" aria-current="page">Guides</a></nav>
+  <div class="footer-note"><span>Crypto Tools Lab &middot; Informational &amp; mathematical tools only, not financial, investment, or trading advice.</span><span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span></div>
+</footer>
+</main>
+<script src="/assets/monetize.js" defer></script>
+</body>
+</html>
