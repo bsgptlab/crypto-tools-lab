@@ -29,6 +29,10 @@
     swap_secondary_partner_name: "SimpleSwap",
     swap_secondary_cta_label: "Or swap on SimpleSwap",
 
+    // 2b) Extra contextual affiliate links (quiet text links inside the sponsored card)
+    tradingview_ref_url: "https://www.tradingview.com/?aff_id=1178972",
+    coinstats_ref_url: "https://coinstats.app/r/partner/?utm_source=CoinStatsAffiliate&utm_medium=aff&utm_campaign=inf&utm_id=CoinStatsAffiliate&fpr=crypto-tools-lab-34c879",
+
     // Live Market Pulse & Hub -> Direct Crypto Sponsor CTA
     sponsor_cta: "mailto:bs.gpt.maus@gmail.com?subject=Sponsor%20Crypto%20Tools%20Lab%20(Direct%20Crypto)",
 
@@ -260,6 +264,18 @@
     if (slot.kind === "swap" && isExternal(PARTNER_CONFIG.swap_secondary_ref_url)) {
       actions.appendChild(makeLink(PARTNER_CONFIG.swap_secondary_ref_url, PARTNER_CONFIG.swap_secondary_cta_label, "bs-sp-self"));
     }
+    var EXTRA = {
+      pnl: [[PARTNER_CONFIG.tradingview_ref_url, "Chart it on TradingView"]],
+      position: [[PARTNER_CONFIG.tradingview_ref_url, "Plan entries on TradingView"]],
+      liquidation: [[PARTNER_CONFIG.tradingview_ref_url, "Check levels on TradingView"]],
+      calendar: [[PARTNER_CONFIG.tradingview_ref_url, "Track the market on TradingView"]],
+      dca: [[PARTNER_CONFIG.coinstats_ref_url, "Track your DCA portfolio on CoinStats"]],
+      explorer: [[PARTNER_CONFIG.coinstats_ref_url, "Track wallets on CoinStats"]],
+      fdv: [[PARTNER_CONFIG.coinstats_ref_url, "Track tokens on CoinStats"]]
+    };
+    (EXTRA[pageKey] || []).forEach(function (x) {
+      if (isExternal(x[0])) actions.appendChild(makeLink(x[0], x[1], "bs-sp-self"));
+    });
     actions.appendChild(makeLink(PARTNER_CONFIG.sponsor_cta, "Direct crypto sponsorship", "bs-sp-self"));
 
     body.appendChild(copy);
