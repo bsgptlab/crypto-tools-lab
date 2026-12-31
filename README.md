@@ -1,3 +1,10 @@
+## 🎆 Happy New Year 2027
+Thank you to everyone who used Crypto Tools Lab in 2026. Every calculator stays free, private and instant — no sign-up, no tracking of your inputs. Here's to a clear and disciplined 2027.
+
+→ [Open the tools](https://bs-crypto-tools.netlify.app/)
+
+---
+
 # Crypto Tools Lab
 
 Open-source, client-side crypto calculators for trade math, risk sizing, DCA averaging, live network fees, and token dilution.
