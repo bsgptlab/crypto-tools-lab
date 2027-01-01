@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impermanent Loss Explained | Crypto Tools Lab</title>
+  <meta name="description" content="Why a liquidity pool position can trail simply holding the same tokens, how the 50/50 formula works, and how much in fees you need to break even.">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/guides/impermanent-loss-explained/">
+  <meta property="og:site_name" content="Crypto Tools Lab">
+  <meta property="og:title" content="Impermanent Loss Explained | Crypto Tools Lab">
+  <meta property="og:description" content="Why a liquidity pool position can trail simply holding the same tokens, how the 50/50 formula works, and how much in fees you need to break even.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/guides/impermanent-loss-explained/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/pin-share.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="1500">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators (portrait)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Impermanent Loss Explained | Crypto Tools Lab">
+  <meta name="twitter:description" content="Why a liquidity pool position can trail simply holding the same tokens, how the 50/50 formula works, and how much in fees you need to break even.">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta name="twitter:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta name="twitter:site" content="@CryptoToolsLab">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://bs-crypto-tools.netlify.app/guides/impermanent-loss-explained/#article",
+      "headline": "Impermanent Loss Explained",
+      "description": "Why a liquidity pool position can trail simply holding the same tokens, how the 50/50 formula works, and how much in fees you need to break even.",
+      "url": "https://bs-crypto-tools.netlify.app/guides/impermanent-loss-explained/",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "isPartOf": { "@id": "https://bs-crypto-tools.netlify.app/#website" },
+      "publisher": { "@id": "https://bs-crypto-tools.netlify.app/#org" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Crypto Tools Lab", "item": "https://bs-crypto-tools.netlify.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://bs-crypto-tools.netlify.app/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "Impermanent Loss Explained", "item": "https://bs-crypto-tools.netlify.app/guides/impermanent-loss-explained/" }
+      ]
+    }
+  ]
+}
+  </script>
+<style>
+:root {
+  --bg: #0b0f17; --bg-card: #121826; --bg-elev: #182133;
+  --border: #243047; --border-hi: #334566;
+  --text: #eef2f8; --muted: #93a3bc;
+  --accent: #06b6d4; --accent-hi: #22d3ee;
+  --green: #10b981; --green-bg: rgba(16, 185, 129, 0.12);
+  --red: #ef4444; --red-bg: rgba(239, 68, 68, 0.12);
+  --amber: #f59e0b; --amber-bg: rgba(245, 158, 11, 0.12);
+  --radius: 12px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html, body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.55; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { position: sticky; top: 0; z-index: 50; background: rgba(11, 15, 23, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.brand-badge { background: linear-gradient(135deg, #06b6d4, #10b981); color: #061018; font-size: 0.78rem; font-weight: 800; padding: 4px 8px; border-radius: 7px; letter-spacing: 0.04em; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav a { color: var(--muted); font-size: 0.88rem; font-weight: 500; padding: 7px 11px; border-radius: 8px; }
+.nav a:hover { background: var(--bg-elev); color: var(--text); text-decoration: none; }
+.nav a.active, .nav a[aria-current="page"] { background: var(--bg-elev); color: var(--accent-hi); }
+.container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 40px; }
+.hero { margin-bottom: 26px; }
+.hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+.hero p { color: var(--muted); max-width: 760px; font-size: 0.98rem; }
+.tool-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--accent-hi); background: rgba(6, 182, 212, 0.13); border: 1px solid rgba(34, 211, 238, 0.3); padding: 3px 8px; border-radius: 7px; margin-bottom: 12px; font-family: var(--mono); }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; min-width: 0; }
+.card h2 { font-size: 1.08rem; font-weight: 700; margin-bottom: 14px; }
+.card h3 { font-size: 0.96rem; font-weight: 700; margin: 20px 0 8px; }
+.article { max-width: 820px; }
+.article h2 { margin-top: 26px; }
+.article h2:first-child { margin-top: 0; }
+.article p, .article li { color: #c5cfde; font-size: 0.95rem; line-height: 1.7; }
+.article p + p { margin-top: 10px; }
+.article ul, .article ol { padding-left: 22px; margin-top: 8px; }
+.article li + li { margin-top: 6px; }
+.formula { display: block; font-family: var(--mono); font-size: 0.82rem; color: var(--text); background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0; line-height: 1.7; }
+.callout { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 14px 0; }
+.callout p { font-size: 0.92rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font); font-size: 0.88rem; font-weight: 700; padding: 10px 16px; border-radius: 9px; border: 1px solid transparent; cursor: pointer; }
+.btn-primary { background: linear-gradient(135deg, #06b6d4, #10b981); color: #061018; }
+.btn-primary:hover { opacity: 0.92; text-decoration: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.note { font-size: 0.81rem; color: var(--muted); margin-top: 12px; }
+.disclaimer-box { margin-top: 20px; border: 1px solid rgba(245, 158, 11, 0.4); background: var(--amber-bg); border-radius: var(--radius); padding: 16px 20px; font-size: 0.9rem; max-width: 820px; }
+.disclaimer-box p + p { margin-top: 6px; }
+.footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+@media (max-width: 560px) {
+  .container { padding: 20px 14px 32px; }
+  .card { padding: 16px; }
+  .topbar-inner { padding: 10px 14px; gap: 4px; }
+  .nav a { padding: 5px 8px; }
+}
+.site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+.site-footer .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 10px; }
+.site-footer .footer-nav a { color: var(--muted); font-size: 0.85rem; padding: 8px 10px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 36px; }
+.site-footer .footer-nav a:hover { color: var(--text); background: var(--bg-elev); text-decoration: none; }
+.site-footer .footer-nav a[aria-current="page"] { color: var(--accent-hi); }
+.site-footer .footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--muted); }
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-badge">BS</span>
+      <span>Crypto Tools Lab</span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/impermanent-loss-calculator/">Impermanent Loss</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/" class="active" aria-current="page">Guides</a></nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <span class="tool-tag">GUIDE · LIQUIDITY POOLS · 50/50</span>
+    <h1>Impermanent Loss Explained</h1>
+    <p>Why a pool position can be worth more than you deposited and still leave you worse off than doing nothing — and the fee amount that makes up the difference.</p>
+  </section>
+
+  <article class="card article">
+    <h2>The problem: up on your deposit, behind holding</h2>
+    <p>Suppose you deposit $1,000 into a 50/50 pool: $500 of a token and $500 of a stablecoin. The token then doubles in price. If you had simply kept both halves in your wallet, you would have $1,000 of the token plus $500 of stablecoin — $1,500 in total. In the pool, your position is worth about $1,414 before fees. You are up $414 on your deposit, yet $86 behind doing nothing. That $86 gap is impermanent loss.</p>
+    <p>The position shows a profit and the fees look like extra income, so the comparison that matters — pool versus holding — often never gets made. Impermanent loss is not a fee or a bug; it is built into how an automated market maker rebalances your deposit, and it can quietly exceed the fees you earn.</p>
+
+    <h2>Why the pool rebalances against you</h2>
+    <p>A classic 50/50 pool always keeps the two sides equal in value. When the token price rises outside the pool, the pool is briefly selling it too cheaply, so arbitrageurs buy the token from the pool and add stablecoin until the pool price matches the market. Each of those trades moves your position in the same direction: less of the token that rose, more of the one that did not. When the token falls, the reverse happens and you accumulate more of the falling token.</p>
+    <p>In effect, the pool continuously sells the winner and buys the loser to restore a 50/50 value split. Trading fees are your payment for providing that rebalancing. Whether the payment is enough depends on how far the ratio moves compared with the fee income that arrives while it moves.</p>
+
+    <h2>A worked example</h2>
+    <div class="callout">
+      <p><strong>Deposit:</strong> $1,000 ($500 token + $500 stablecoin). <strong>Move:</strong> token doubles against the stablecoin, so the price ratio change is +100%.</p>
+      <p><strong>Holding:</strong> $1,500. <strong>LP value before fees:</strong> $1,414.21. <strong>Impermanent loss:</strong> −$85.79, which is −5.72% of the hold value.</p>
+      <p><strong>With $40 of fees:</strong> $1,454.21, still $45.79 behind holding. <strong>With $100 of fees:</strong> $1,514.21, now $14.21 ahead. The break-even fee is exactly the $85.79 gap.</p>
+    </div>
+    <p>The same percentage appears on the way down. If the token halves instead, holding gives $750 and the pool gives about $707.11. The gap is $42.89 — smaller in dollars, but again −5.72% of the hold value. Direction does not matter; distance from the entry ratio does. A fourfold rise, or a fall to a quarter, produces −20% versus holding, which needs a large amount of fees to repair.</p>
+
+    <h2>The formula, in plain terms</h2>
+    <p>Only one number drives the result: <em>r</em>, the final price ratio divided by the initial price ratio. If one token doubles against the other, r = 2. If it halves, r = 0.5. If the ratio returns to where it started, r = 1 and impermanent loss is zero.</p>
+    <code class="formula">IL = 2 × sqrt(r) ÷ (1 + r) − 1
+
+HODL value     = deposit × (1 + r) ÷ 2
+LP value       = deposit × sqrt(r)
+Break-even fee = HODL value − LP value</code>
+    <p>Two properties are worth remembering. First, IL is always zero or negative for this pool type; the pool never beats holding before fees, it only matches it when the ratio is unchanged. Second, small moves cost very little — a 25% ratio change is only about −0.62% — while large moves get expensive quickly. That curve is why pairs of similar, stable assets behave so differently from a volatile token paired with a stablecoin.</p>
+
+    <h2>Why "impermanent", and when it becomes permanent</h2>
+    <p>The loss is called impermanent because it is measured against a moving target. If the price ratio drifts back toward your entry ratio, the gap shrinks, and if it fully returns, the gap disappears and you keep the fees. Nothing needs to be repaid or claimed for that to happen; the pool mix simply rebalances back.</p>
+    <p>It becomes permanent when you withdraw at a ratio away from entry: you take out the rebalanced mix and give up the chance of it rebalancing back. Waiting is not free either — the ratio may move further away, and your capital stays exposed to both tokens and the pool contract.</p>
+
+    <h2>Fees, APR figures and the break-even test</h2>
+    <p>The honest test is simple: fees and rewards earned, valued when you actually receive them, must exceed the dollar gap at withdrawal, after gas and any deposit or withdrawal costs. Everything else is presentation. A headline APR usually annualises recent fees over current deposits; it says nothing about the ratio move you will experience, and both trading volume and total deposits can change quickly.</p>
+    <p>Time cuts both ways. Fees accumulate with time and volume, while impermanent loss depends on where the ratio ends up, not on the path it took. A pair that ranges sideways for months can pay well. The same pair trending hard in one direction can leave a gap that months of ordinary fees do not close. Rewards paid in a third token add another price risk on top, so value them at what they are worth to you, not at the rate shown on deposit day.</p>
+
+    <h2>Where the risk is larger or smaller</h2>
+    <ul>
+      <li><strong>Volatile, uncorrelated pairs</strong> move far from the entry ratio and generate the largest gaps; they need genuinely high, sustained volume to compensate.</li>
+      <li><strong>Correlated pairs</strong>, such as two versions of the same asset, keep the ratio near 1, so IL stays small — but a depeg or bridge failure is exactly the event that moves the ratio violently.</li>
+      <li><strong>Stablecoin pairs</strong> have minimal IL while both pegs hold, and correspondingly thin fees.</li>
+      <li><strong>Concentrated liquidity</strong> is a different design: it earns more fees per dollar inside a chosen range but rebalances faster and can end up holding only one token. The 50/50 formula in this guide does not describe it.</li>
+      <li><strong>Small deposits</strong> suffer most from fixed gas costs, which come straight off the fee side of the comparison.</li>
+    </ul>
+
+    <h2>Before you deposit: a short checklist</h2>
+    <ol>
+      <li>What ratio move would hurt — a doubling, a halving, more? Run that number, not just the expected case.</li>
+      <li>How much fee income is realistic from actual volume and your share of the pool, rather than a headline APR?</li>
+      <li>Does that income clear the break-even fee for the move in step 1, with room to spare?</li>
+      <li>Are you content to end up holding more of the weaker token if the ratio moves against you?</li>
+      <li>What do gas, rewards-token price risk and contract risk add to the cost side?</li>
+    </ol>
+    <p>If the numbers only work when the price barely moves, the pool is not paying you for the risk you are taking. Run your own deposit, price move and fees through the calculator and compare the break-even fee with what the pool plausibly pays.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/impermanent-loss-calculator/">Open the Impermanent Loss Calculator</a>
+    </div>
+  </article>
+
+  <section class="disclaimer-box" aria-label="Disclaimer">
+    <p><strong>Educational, not financial advice.</strong></p>
+    <p>Examples use a simplified 50/50 constant-product model with the reference token's price held fixed. Real pools differ in design, fees, volume and risk. This guide does not recommend any pool or token.</p>
+  </section>
+
+  <footer class="footer">
+    <span>Informational &amp; mathematical tools only — not financial, investment, or trading advice.</span>
+    <span>Crypto Tools Lab · All calculations stay in your browser.</span>
+  </footer>
+
+<div id="bs-native-sponsor" data-slot="impermanent-loss-explained"></div>
+<footer class="site-footer" aria-label="Site footer">
+  <nav class="footer-nav" aria-label="All tools"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/impermanent-loss-calculator/">Impermanent Loss</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/" aria-current="page">Guides</a></nav>
+  <div class="footer-note"><span>Crypto Tools Lab &middot; Informational &amp; mathematical tools only, not financial, investment, or trading advice.</span><span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span></div>
+</footer>
+</main>
+<script src="/assets/monetize.js" defer></script>
+</body>
+</html>
