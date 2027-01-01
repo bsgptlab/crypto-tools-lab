@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staking APR vs APY: Why the Headline Rate Misleads | Crypto Tools Lab</title>
+  <meta name="description" content="Two staking offers can show the same percentage and pay different amounts. Learn how APR, APY and compounding frequency differ, and what to check before you stake.">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/guides/staking-apr-vs-apy/">
+  <meta property="og:site_name" content="Crypto Tools Lab">
+  <meta property="og:title" content="Staking APR vs APY: Why the Headline Rate Misleads | Crypto Tools Lab">
+  <meta property="og:description" content="Two staking offers can show the same percentage and pay different amounts. Learn how APR, APY and compounding frequency differ, and what to check before you stake.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/guides/staking-apr-vs-apy/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/pin-share.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="1500">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators (portrait)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Staking APR vs APY: Why the Headline Rate Misleads | Crypto Tools Lab">
+  <meta name="twitter:description" content="Two staking offers can show the same percentage and pay different amounts. Learn how APR, APY and compounding frequency differ, and what to check before you stake.">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta name="twitter:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta name="twitter:site" content="@CryptoToolsLab">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://bs-crypto-tools.netlify.app/guides/staking-apr-vs-apy/#article",
+      "headline": "Staking APR vs APY: Why the Headline Rate Misleads",
+      "description": "Two staking offers can show the same percentage and pay different amounts. Learn how APR, APY and compounding frequency differ, and what to check before you stake.",
+      "url": "https://bs-crypto-tools.netlify.app/guides/staking-apr-vs-apy/",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "isPartOf": { "@id": "https://bs-crypto-tools.netlify.app/#website" },
+      "publisher": { "@id": "https://bs-crypto-tools.netlify.app/#org" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Crypto Tools Lab", "item": "https://bs-crypto-tools.netlify.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://bs-crypto-tools.netlify.app/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "Staking APR vs APY", "item": "https://bs-crypto-tools.netlify.app/guides/staking-apr-vs-apy/" }
+      ]
+    }
+  ]
+}
+  </script>
+<style>
+:root {
+  --bg: #0b0f17; --bg-card: #121826; --bg-elev: #182133;
+  --border: #243047; --border-hi: #334566;
+  --text: #eef2f8; --muted: #93a3bc;
+  --accent: #06b6d4; --accent-hi: #22d3ee;
+  --green: #10b981; --green-bg: rgba(16, 185, 129, 0.12);
+  --red: #ef4444; --red-bg: rgba(239, 68, 68, 0.12);
+  --amber: #f59e0b; --amber-bg: rgba(245, 158, 11, 0.12);
+  --radius: 12px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html, body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.55; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { position: sticky; top: 0; z-index: 50; background: rgba(11, 15, 23, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.brand-badge { background: linear-gradient(135deg, #06b6d4, #10b981); color: #061018; font-size: 0.78rem; font-weight: 800; padding: 4px 8px; border-radius: 7px; letter-spacing: 0.04em; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav a { color: var(--muted); font-size: 0.88rem; font-weight: 500; padding: 7px 11px; border-radius: 8px; }
+.nav a:hover { background: var(--bg-elev); color: var(--text); text-decoration: none; }
+.nav a.active, .nav a[aria-current="page"] { background: var(--bg-elev); color: var(--accent-hi); }
+.container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 40px; }
+.hero { margin-bottom: 26px; }
+.hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+.hero p { color: var(--muted); max-width: 760px; font-size: 0.98rem; }
+.tool-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--accent-hi); background: rgba(6, 182, 212, 0.13); border: 1px solid rgba(34, 211, 238, 0.3); padding: 3px 8px; border-radius: 7px; margin-bottom: 12px; font-family: var(--mono); }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; min-width: 0; }
+.article { max-width: 820px; }
+.article h2 { font-size: 1.25rem; font-weight: 750; margin: 28px 0 10px; }
+.article h2:first-child { margin-top: 0; }
+.article h3 { font-size: 1rem; font-weight: 700; margin: 20px 0 8px; }
+.article p, .article li { color: #c5cfde; font-size: 0.95rem; }
+.article p + p { margin-top: 10px; }
+.article ul, .article ol { padding-left: 20px; margin-top: 8px; }
+.article li + li { margin-top: 6px; }
+.formula { display: block; font-family: var(--mono); font-size: 0.82rem; color: var(--text); background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 12px 0; line-height: 1.7; }
+.table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--border); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 420px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; background: var(--bg-elev); }
+td { color: #c5cfde; font-family: var(--mono); }
+td:first-child { font-family: var(--font); }
+tr:last-child td { border-bottom: 0; }
+.callout { margin: 18px 0; border: 1px solid rgba(34, 211, 238, 0.35); background: rgba(6, 182, 212, 0.1); border-radius: var(--radius); padding: 16px 20px; }
+.disclaimer-box { margin-top: 20px; border: 1px solid rgba(245, 158, 11, 0.4); background: var(--amber-bg); border-radius: var(--radius); padding: 16px 20px; font-size: 0.9rem; }
+.disclaimer-box p + p { margin-top: 6px; }
+.footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+@media (max-width: 560px) {
+  .container { padding: 20px 14px 32px; }
+  .card { padding: 16px; }
+  .topbar-inner { padding: 10px 14px; gap: 4px; }
+  .nav a { padding: 5px 8px; }
+}
+.site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+.site-footer .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 10px; }
+.site-footer .footer-nav a { color: var(--muted); font-size: 0.85rem; padding: 8px 10px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 36px; }
+.site-footer .footer-nav a:hover { color: var(--text); background: var(--bg-elev); text-decoration: none; }
+.site-footer .footer-nav a[aria-current="page"] { color: var(--accent-hi); }
+.site-footer .footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--muted); }
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-badge">BS</span>
+      <span>Crypto Tools Lab</span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/staking-apy-calculator/">Staking APY</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/" class="active" aria-current="page">Guides</a></nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <span class="tool-tag">GUIDE · STAKING MATH</span>
+    <h1>Staking APR vs APY: Why the Headline Rate Misleads</h1>
+    <p>Two staking offers can display the same percentage and still pay different amounts. The difference is usually not the rate itself, but what the label hides: whether rewards compound, and how often.</p>
+  </section>
+
+  <article class="card article">
+    <h2>The problem: one number, two meanings</h2>
+    <p>You compare two staking options. Both show 12%. You pick one, stake for a year, and end up with less than the other would have paid. Nothing malfunctioned. One platform quoted APR and the other quoted APY, or both quoted APR but restaked rewards on different schedules. The headline number looked identical because the compounding assumption behind it was never stated.</p>
+    <p>This is the most common way staking comparisons go wrong, and it is avoidable once you separate the two terms. APR describes the rate. APY describes the outcome after compounding. Comparing one platform's APY against another's APR is comparing an outcome against a rate, and the APY will almost always look better for reasons that have nothing to do with generosity.</p>
+
+    <h2>APR: the nominal rate</h2>
+    <p>APR, the annual percentage rate, is the nominal yearly rate before compounding. If a network pays 12% APR and you never restake your rewards, 1,000 coins earn 120 coins over a year. That is simple interest: rewards are calculated only on your original principal, never on rewards already earned.</p>
+    <p>APR is useful because it is the raw input. It is also incomplete, because in most staking setups rewards do not sit idle. They are claimed and restaked, automatically or manually, and from that moment they earn rewards too. APR says nothing about how often that happens.</p>
+
+    <h2>APY: the effective rate after compounding</h2>
+    <p>APY, the annual percentage yield, is the effective yearly rate once compounding is included. It answers a narrower question: if this APR stayed constant for a full year and every reward was restaked on schedule, what percentage would the balance actually grow by?</p>
+    <code class="formula">APY = (1 + APR ÷ n)^n − 1
+n = compounding periods per year (365 daily, 52 weekly, 12 monthly, 1 annual)</code>
+    <p>At 12% APR the compounding schedule alone changes the result:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Compounding</th><th>n</th><th>APY at 12% APR</th><th>1,000 after 1 year</th></tr></thead>
+        <tbody>
+          <tr><td>Annual</td><td>1</td><td>12.00%</td><td>1,120.00</td></tr>
+          <tr><td>Monthly</td><td>12</td><td>12.68%</td><td>1,126.83</td></tr>
+          <tr><td>Weekly</td><td>52</td><td>12.73%</td><td>1,127.34</td></tr>
+          <tr><td>Daily</td><td>365</td><td>12.75%</td><td>1,127.47</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Notice the pattern: the jump from annual to monthly compounding is worth about 6.83 coins, while weekly to daily adds only about 0.13. Each increase in frequency helps less than the previous one. Daily compounding sounds dramatically better than monthly in marketing copy; in numbers, at this rate, it is worth roughly 0.07 percentage points. The gap widens at higher APRs and over longer periods, which is why the schedule matters more the longer you stake. You can test your own figures with the <a href="/staking-apy-calculator/">Staking APR to APY Calculator</a>, including a custom compounding frequency and a simple-interest comparison.</p>
+
+    <h2>Worked example over two years</h2>
+    <p>Take 1,000 coins at 12% APR, compounded daily, for two years. The APY is about 12.75%, the final balance is about 1,271.20, and total rewards are about 271.20. With simple interest — rewards never restaked — the same stake ends at 1,240.00. Compounding added about 31.20, roughly a quarter of one year's simple rewards, without any change in the advertised rate.</p>
+    <p>That extra amount is real, but it rests on assumptions worth naming: the APR never changed, every reward was restaked immediately, and no fee, commission or minimum amount got in the way. Real staking rarely matches all three.</p>
+
+    <h2>What the formula leaves out</h2>
+    <h3>Variable rates</h3>
+    <p>Most staking APRs float. They depend on how much of the supply is staked, network issuance and validator performance, so the rate shown today is a snapshot, not a promise for the year. An APY calculated from today's APR inherits that uncertainty. Treat both numbers as estimates at a moment in time, and check how the rate has moved historically if the platform publishes it.</p>
+    <h3>Restaking friction</h3>
+    <p>Compounding on paper is free; compounding on-chain may not be. Gas fees, minimum restake amounts, claim delays and validator commission all reduce what you actually capture. On a small stake, paying a transaction fee every day to restake tiny rewards can cost more than the extra compounding earns. In that case monthly restaking, or a platform that auto-compounds internally, can beat a nominally higher frequency.</p>
+    <h3>Lockup, unbonding and slashing</h3>
+    <p>Many networks lock staked coins, and unstaking can take days or weeks during which you may earn nothing and cannot sell. Validators can also be slashed for downtime or misbehaviour, cutting into principal, not just rewards. A slightly higher APY does not compensate for being unable to exit during a sharp price fall, or for delegating to an unreliable validator. These terms belong in the comparison next to the rate, not in the fine print you read afterwards.</p>
+    <h3>Price risk</h3>
+    <p>Rewards are paid in the staked asset. Earning 12.75% more coins is not the same as earning 12.75% more money: if the token price falls by a third while you stake, your balance is worth less in currency terms despite the rewards. APY measures coin growth, not purchasing power.</p>
+
+    <h2>How to compare offers fairly</h2>
+    <ol>
+      <li>Convert every offer to the same basis: APY against APY, or APR against APR at the same compounding frequency. If a platform only shows one number, find out which one it is.</li>
+      <li>Check whether rewards auto-compound or need manual restaking, and what each restake costs in fees and minimum amounts.</li>
+      <li>Note the lockup and unbonding period, and whether rewards continue during unbonding.</li>
+      <li>Check validator commission, uptime history and slashing conditions if you delegate.</li>
+      <li>Ask who holds the coins. Custodial staking adds platform risk that no APY figure reflects.</li>
+    </ol>
+    <div class="callout">
+      <p><strong>Run your own numbers:</strong> enter your principal, APR, compounding schedule and staking period in the <a href="/staking-apy-calculator/">Staking APR to APY Calculator</a> to see the effective APY, final balance, rewards, effective monthly rate and the simple-interest comparison side by side.</p>
+    </div>
+    <p>The short version: APR is the rate, APY is the result after compounding, and neither is a guarantee. Once every offer is converted to the same basis, the remaining decision is about lockup, reliability, custody and price risk — the factors the headline percentage never shows.</p>
+  </article>
+
+  <section class="disclaimer-box" id="disclaimer" aria-label="Disclaimer">
+    <p><strong>Educational, not financial advice.</strong></p>
+    <p>Staking rates are usually variable and can fall after you deposit. Validators can be slashed, rewards can pause, and lockup or unbonding periods can prevent you from selling during a price drop. Check the exact terms of the network or platform you use before staking.</p>
+  </section>
+
+  <footer class="footer">
+    <span>Informational &amp; mathematical tools only — not financial, investment, or trading advice.</span>
+    <span>Crypto Tools Lab · All calculations stay in your browser.</span>
+  </footer>
+
+<div id="bs-native-sponsor" data-slot="staking-apr-vs-apy-guide"></div>
+<footer class="site-footer" aria-label="Site footer">
+  <nav class="footer-nav" aria-label="All tools"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/staking-apy-calculator/">Staking APY</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/" aria-current="page">Guides</a></nav>
+  <div class="footer-note"><span>Crypto Tools Lab &middot; Informational &amp; mathematical tools only, not financial, investment, or trading advice.</span><span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span></div>
+</footer>
+</main>
+<script src="/assets/monetize.js" defer></script>
+</body>
+</html>
