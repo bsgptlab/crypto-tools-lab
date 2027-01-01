@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staking APR to APY Calculator | Crypto Tools Lab</title>
+  <meta name="description" content="Convert a staking APR to APY with daily, weekly, monthly, annual or custom compounding. Estimate final balance, rewards and simple-interest comparison. Free and client-side.">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/staking-apy-calculator/">
+  <meta property="og:site_name" content="Crypto Tools Lab">
+  <meta property="og:title" content="Staking APR to APY Calculator | Crypto Tools Lab">
+  <meta property="og:description" content="Convert a staking APR to APY with daily, weekly, monthly, annual or custom compounding. Estimate final balance, rewards and simple-interest comparison. Free and client-side.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/staking-apy-calculator/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/pin-share.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="1500">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators (portrait)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Staking APR to APY Calculator | Crypto Tools Lab">
+  <meta name="twitter:description" content="Convert a staking APR to APY with daily, weekly, monthly, annual or custom compounding. Estimate final balance, rewards and simple-interest comparison. Free and client-side.">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta name="twitter:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta name="twitter:site" content="@CryptoToolsLab">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://bs-crypto-tools.netlify.app/staking-apy-calculator/#app",
+      "name": "Staking APR to APY Calculator",
+      "url": "https://bs-crypto-tools.netlify.app/staking-apy-calculator/",
+      "description": "Convert a staking APR to APY with daily, weekly, monthly, annual or custom compounding. Estimate final balance, rewards and simple-interest comparison. Free and client-side.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isPartOf": { "@id": "https://bs-crypto-tools.netlify.app/#website" },
+      "publisher": { "@id": "https://bs-crypto-tools.netlify.app/#org" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Crypto Tools Lab", "item": "https://bs-crypto-tools.netlify.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Staking APR to APY Calculator", "item": "https://bs-crypto-tools.netlify.app/staking-apy-calculator/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is the difference between staking APR and APY?", "acceptedAnswer": { "@type": "Answer", "text": "APR is the nominal annual rate before compounding. APY is the effective annual rate after rewards are restaked and themselves earn rewards." } },
+        { "@type": "Question", "name": "Does more frequent compounding always help?", "acceptedAnswer": { "@type": "Answer", "text": "At the same APR, more frequent compounding raises APY, but the gain gets smaller as frequency rises and may be offset by fees, minimum restake amounts or delays." } },
+        { "@type": "Question", "name": "Are staking rewards guaranteed?", "acceptedAnswer": { "@type": "Answer", "text": "No. Rates can change, rewards can be reduced by slashing or downtime, and lockup or unbonding periods can delay access. This calculator is an estimate, not financial advice." } }
+      ]
+    }
+  ]
+}
+  </script>
+<style>
+:root {
+  --bg: #0b0f17; --bg-card: #121826; --bg-elev: #182133;
+  --border: #243047; --border-hi: #334566;
+  --text: #eef2f8; --muted: #93a3bc;
+  --accent: #06b6d4; --accent-hi: #22d3ee;
+  --green: #10b981; --green-bg: rgba(16, 185, 129, 0.12);
+  --red: #ef4444; --red-bg: rgba(239, 68, 68, 0.12);
+  --amber: #f59e0b; --amber-bg: rgba(245, 158, 11, 0.12);
+  --radius: 12px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html, body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.55; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { position: sticky; top: 0; z-index: 50; background: rgba(11, 15, 23, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.brand-badge { background: linear-gradient(135deg, #06b6d4, #10b981); color: #061018; font-size: 0.78rem; font-weight: 800; padding: 4px 8px; border-radius: 7px; letter-spacing: 0.04em; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav a { color: var(--muted); font-size: 0.88rem; font-weight: 500; padding: 7px 11px; border-radius: 8px; }
+.nav a:hover { background: var(--bg-elev); color: var(--text); text-decoration: none; }
+.nav a.active, .nav a[aria-current="page"] { background: var(--bg-elev); color: var(--accent-hi); }
+.container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 40px; }
+.hero { margin-bottom: 26px; }
+.hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+.hero p { color: var(--muted); max-width: 760px; font-size: 0.98rem; }
+.tool-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--accent-hi); background: rgba(6, 182, 212, 0.13); border: 1px solid rgba(34, 211, 238, 0.3); padding: 3px 8px; border-radius: 7px; margin-bottom: 12px; font-family: var(--mono); }
+.grid-2 { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 20px; align-items: start; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; min-width: 0; }
+.card h2 { font-size: 1.08rem; font-weight: 700; margin-bottom: 14px; }
+.card h3 { font-size: 0.96rem; font-weight: 700; margin: 20px 0 8px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin-bottom: 2px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+input[type="number"], select { width: 100%; min-width: 0; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; color: var(--text); font-family: var(--mono); font-size: 0.96rem; padding: 10px 12px; outline: none; transition: border-color 0.15s; }
+select { font-family: var(--font); }
+input:focus, select:focus { border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
+[aria-invalid="true"] { border-color: var(--red) !important; }
+.hint, .error, .warning { font-size: 0.78rem; line-height: 1.4; }
+.hint { color: var(--muted); }
+.error { color: #f87171; background: var(--red-bg); padding: 5px 8px; border-radius: 6px; }
+.warning { color: var(--amber); background: var(--amber-bg); padding: 5px 8px; border-radius: 6px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font); font-size: 0.88rem; font-weight: 700; padding: 10px 16px; border-radius: 9px; border: 1px solid transparent; cursor: pointer; }
+.btn-primary { background: linear-gradient(135deg, #06b6d4, #10b981); color: #061018; }
+.btn-primary:hover { opacity: 0.92; }
+.btn-secondary { background: var(--bg-elev); border-color: var(--border); color: var(--text); }
+.btn-secondary:hover { border-color: var(--border-hi); }
+.stat-hero { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+.stat-hero .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-hero .v { font-family: var(--mono); font-size: 1.68rem; font-weight: 800; margin-top: 4px; overflow-wrap: anywhere; }
+.stat-list { display: flex; flex-direction: column; gap: 10px; }
+.stat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg-elev); border-radius: 8px; border: 1px solid rgba(36, 48, 71, 0.75); gap: 12px; }
+.stat-row .k { font-size: 0.85rem; color: var(--muted); }
+.stat-row .v { font-family: var(--mono); font-size: 0.92rem; font-weight: 700; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.divider { margin-top: 6px; }
+.pos { color: var(--green); }
+.note { font-size: 0.81rem; color: var(--muted); margin-top: 12px; }
+#form-status { margin-bottom: 12px; }
+.section { margin-top: 20px; }
+.section p, .section li { color: #c5cfde; font-size: 0.9rem; }
+.section ul { padding-left: 20px; margin-top: 6px; }
+.section li + li { margin-top: 6px; }
+.formula { display: block; font-family: var(--mono); font-size: 0.82rem; color: var(--text); background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0; line-height: 1.7; }
+.disclaimer-box { margin-top: 20px; border: 1px solid rgba(245, 158, 11, 0.4); background: var(--amber-bg); border-radius: var(--radius); padding: 16px 20px; font-size: 0.9rem; }
+.disclaimer-box p + p { margin-top: 6px; }
+.footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .field-grid { grid-template-columns: 1fr; }
+  .container { padding: 20px 14px 32px; }
+  .card { padding: 16px; }
+  .topbar-inner { padding: 10px 14px; gap: 4px; }
+  .nav a { padding: 5px 8px; }
+  input[type="number"], select { font-size: 16px; }
+  .stat-hero .v { font-size: 1.4rem; }
+}
+.site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+.site-footer .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 10px; }
+.site-footer .footer-nav a { color: var(--muted); font-size: 0.85rem; padding: 8px 10px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 36px; }
+.site-footer .footer-nav a:hover { color: var(--text); background: var(--bg-elev); text-decoration: none; }
+.site-footer .footer-nav a[aria-current="page"] { color: var(--accent-hi); }
+.site-footer .footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--muted); }
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-badge">BS</span>
+      <span>Crypto Tools Lab</span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/staking-apy-calculator/" class="active" aria-current="page">Staking APY</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <span class="tool-tag">FREE · CLIENT-SIDE · APR TO APY</span>
+    <h1>Staking APR to APY Calculator</h1>
+    <p>Convert a nominal staking APR into the effective APY for your compounding schedule, and estimate the final balance and rewards over your staking period. All calculations run in your browser. Read the companion guide: <a href="/guides/staking-apr-vs-apy/">Staking APR vs APY</a>.</p>
+  </section>
+
+  <div class="grid-2" id="calculator">
+    <section class="card" aria-labelledby="input-heading">
+      <h2 id="input-heading">Staking inputs</h2>
+      <form id="calc-form" novalidate autocomplete="off">
+        <div id="form-status" class="error" role="alert" hidden></div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="principal">Principal amount</label>
+            <input id="principal" name="principal" type="number" inputmode="decimal" min="0" step="any" required aria-describedby="principal-hint principal-error">
+            <span class="hint" id="principal-hint">In coins or currency units — results use the same unit.</span>
+            <span class="error" id="principal-error" hidden></span>
+          </div>
+          <div class="field">
+            <label for="apr">Staking APR (%)</label>
+            <input id="apr" name="apr" type="number" inputmode="decimal" min="0" step="any" required aria-describedby="apr-hint apr-error">
+            <span class="hint" id="apr-hint">Nominal annual rate before compounding.</span>
+            <span class="error" id="apr-error" hidden></span>
+          </div>
+          <div class="field">
+            <label for="frequency">Compounding frequency</label>
+            <select id="frequency" name="frequency">
+              <option value="365" selected>Daily (365 per year)</option>
+              <option value="52">Weekly (52 per year)</option>
+              <option value="12">Monthly (12 per year)</option>
+              <option value="1">Annual (1 per year)</option>
+              <option value="custom">Custom per year</option>
+            </select>
+          </div>
+          <div class="field" id="custom-field" hidden>
+            <label for="custom">Compounds per year</label>
+            <input id="custom" name="custom" type="number" inputmode="numeric" min="1" step="1" aria-describedby="custom-hint custom-error" disabled>
+            <span class="hint" id="custom-hint">Whole number, for example 4 for quarterly.</span>
+            <span class="error" id="custom-error" hidden></span>
+          </div>
+          <div class="field">
+            <label for="years">Years staked</label>
+            <input id="years" name="years" type="number" inputmode="decimal" min="0" step="any" required aria-describedby="years-hint years-error">
+            <span class="hint" id="years-hint">Fractional years are allowed, for example 0.5.</span>
+            <span class="error" id="years-error" hidden></span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Calculate</button>
+          <button class="btn btn-secondary" type="reset">Clear</button>
+        </div>
+        <noscript><p class="warning">Enable JavaScript to use this calculator.</p></noscript>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="result-heading">
+      <h2 id="result-heading">Estimated results</h2>
+      <div id="results-live" aria-live="polite" aria-atomic="false">
+        <p id="invalid-results" class="note">Enter a principal, APR and staking period to see results.</p>
+        <div id="results" hidden>
+          <div class="stat-hero">
+            <div class="k">Effective APY</div>
+            <div class="v pos" id="out-apy">—</div>
+            <div class="note" id="out-apy-note">—</div>
+          </div>
+          <div class="stat-list">
+            <div class="stat-row"><span class="k">Final balance (compounded)</span><span class="v" id="out-final">—</span></div>
+            <div class="stat-row"><span class="k">Total staking rewards</span><span class="v pos" id="out-rewards">—</span></div>
+            <div class="stat-row"><span class="k">Effective monthly rate</span><span class="v" id="out-monthly-rate">—</span></div>
+            <div class="stat-row"><span class="k">Average monthly rewards</span><span class="v" id="out-monthly-avg">—</span></div>
+            <div class="stat-row divider"><span class="k">Final balance (simple interest)</span><span class="v" id="out-simple-final">—</span></div>
+            <div class="stat-row"><span class="k">Simple-interest rewards</span><span class="v" id="out-simple-rewards">—</span></div>
+            <div class="stat-row"><span class="k">Extra from compounding</span><span class="v pos" id="out-gain">—</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Assumes the APR stays constant, every reward is restaked on schedule, and there are no fees, taxes, slashing or price changes. Amounts are in the same unit as your principal.</p>
+    </section>
+  </div>
+
+  <section class="card section" id="how-it-works" aria-labelledby="how-heading">
+    <h2 id="how-heading">How it works</h2>
+    <p>APR is the nominal annual rate. APY is what you effectively earn in a year when rewards are restaked and start earning rewards of their own. The more often that happens, the wider the gap between APR and APY — but each step up in frequency adds less than the one before.</p>
+    <code class="formula">APY = (1 + APR ÷ n)^n − 1
+Final balance = principal × (1 + APR ÷ n)^(n × years)
+Rewards = final balance − principal
+Effective monthly rate = (1 + APY)^(1/12) − 1
+Simple-interest final = principal × (1 + APR × years)</code>
+    <p>Here APR is a decimal (12% = 0.12) and n is the number of compounding periods per year: 365 daily, 52 weekly, 12 monthly, 1 annual, or your custom value. Worked example: 1,000 at 12% APR compounded daily for 2 years gives an APY of about 12.75%, a final balance of about 1,271.20 and rewards of about 271.20, versus 1,240.00 with simple interest.</p>
+    <h3>What this model leaves out</h3>
+    <ul>
+      <li>Variable rates: most staking APRs float with network participation and token issuance, so the rate you start with is rarely the rate you finish with.</li>
+      <li>Restaking friction: gas fees, minimum restake amounts, claim delays and validator commission reduce the compounding you actually capture.</li>
+      <li>Token price: rewards are paid in the staked asset. More coins can still be worth less in currency terms if the price falls.</li>
+    </ul>
+  </section>
+
+  <section class="card section" id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently asked questions</h2>
+    <h3>What is the difference between staking APR and APY?</h3>
+    <p>APR is the nominal annual rate before compounding. APY is the effective annual rate after rewards are restaked and themselves earn rewards. Two offers with the same APR can pay differently if one compounds daily and the other only annually.</p>
+    <h3>Does more frequent compounding always help?</h3>
+    <p>At the same APR, more frequent compounding raises APY, but the gain shrinks as frequency rises: going from annual to monthly matters far more than going from weekly to daily. Fees or minimum restake amounts can easily erase the small extra gain.</p>
+    <h3>Which rate should I compare between platforms?</h3>
+    <p>Compare APY with APY, or APR with APR at the same compounding frequency — never one platform's APY against another's APR. Then check lockup, unbonding time, commission and custody before deciding.</p>
+    <h3>Are staking rewards guaranteed?</h3>
+    <p>No. Rates can change, rewards can be reduced by slashing or validator downtime, and lockup or unbonding periods can delay access to your funds. This calculator is an estimate, not financial advice.</p>
+  </section>
+
+  <section class="disclaimer-box" id="disclaimer" aria-label="Disclaimer">
+    <p><strong>Educational, not financial advice.</strong></p>
+    <p>Staking rates are usually variable and can fall after you deposit. Validators can be slashed, rewards can pause, and lockup or unbonding periods can prevent you from selling during a price drop. Check the exact terms of the network or platform you use before staking.</p>
+  </section>
+
+  <footer class="footer">
+    <span>Informational &amp; mathematical tools only — not financial, investment, or trading advice.</span>
+    <span>Crypto Tools Lab · All calculations stay in your browser.</span>
+  </footer>
+
+<div id="bs-native-sponsor" data-slot="staking-apy-calculator"></div>
+<footer class="site-footer" aria-label="Site footer">
+  <nav class="footer-nav" aria-label="All tools"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/staking-apy-calculator/" aria-current="page">Staking APY</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
+  <div class="footer-note"><span>Crypto Tools Lab &middot; Informational &amp; mathematical tools only, not financial, investment, or trading advice.</span><span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span></div>
+</footer>
+</main>
+<script>
+/* CALC_START */
+function parseNumber(raw) {
+  if (typeof raw === "number") return raw;
+  if (raw === null || raw === undefined) return NaN;
+  var s = String(raw).trim();
+  if (s === "") return NaN;
+  return Number(s);
+}
+
+function calculate(input) {
+  var errors = {};
+  var principal = parseNumber(input.principal);
+  var aprPct = parseNumber(input.apr);
+  var years = parseNumber(input.years);
+  var n;
+  if (input.frequency === "custom") {
+    n = parseNumber(input.custom);
+    if (!Number.isFinite(n) || !Number.isInteger(n) || n < 1 || n > 100000) {
+      errors.custom = "Enter a whole number of compounds per year, from 1 to 100,000.";
+    }
+  } else {
+    n = parseNumber(input.frequency);
+    if ([1, 12, 52, 365].indexOf(n) === -1) errors.frequency = "Choose a compounding frequency.";
+  }
+  if (!Number.isFinite(principal) || principal <= 0) errors.principal = "Enter a principal greater than 0.";
+  if (!Number.isFinite(aprPct) || aprPct < 0) errors.apr = "Enter an APR of 0% or more.";
+  if (!Number.isFinite(years) || years <= 0) errors.years = "Enter a staking period greater than 0 years.";
+  if (Object.keys(errors).length) return { ok: false, errors: errors };
+
+  var apr = aprPct / 100;
+  var apy = Math.pow(1 + apr / n, n) - 1;
+  var finalBalance = principal * Math.pow(1 + apr / n, n * years);
+  var rewards = finalBalance - principal;
+  var monthlyRate = Math.pow(1 + apy, 1 / 12) - 1;
+  var monthlyAvg = rewards / (years * 12);
+  var simpleFinal = principal * (1 + apr * years);
+  var simpleRewards = simpleFinal - principal;
+  var gain = finalBalance - simpleFinal;
+
+  var values = [apy, finalBalance, rewards, monthlyRate, monthlyAvg, simpleFinal, simpleRewards, gain];
+  if (!values.every(Number.isFinite)) {
+    return { ok: false, errors: {}, generalError: "These inputs produce values outside the calculable range. Use less extreme values." };
+  }
+  return {
+    ok: true, errors: errors, n: n, aprPct: aprPct,
+    apyPct: apy * 100, finalBalance: finalBalance, rewards: rewards,
+    monthlyRatePct: monthlyRate * 100, monthlyAvg: monthlyAvg,
+    simpleFinal: simpleFinal, simpleRewards: simpleRewards, gain: gain
+  };
+}
+/* CALC_END */
+
+(function () {
+  "use strict";
+  var form = document.getElementById("calc-form");
+  var fields = ["principal", "apr", "custom", "years"];
+  function $(id) { return document.getElementById(id); }
+
+  function amount(v) {
+    var a = Math.abs(v);
+    var opts = a > 0 && a < 0.01
+      ? { maximumSignificantDigits: 4 }
+      : (a >= 1e15
+        ? { notation: "scientific", maximumSignificantDigits: 6 }
+        : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var s = new Intl.NumberFormat("en-US", opts).format(a);
+    return (v < 0 ? "−" : "") + s;
+  }
+  function pct(v) {
+    var a = Math.abs(v);
+    var s = a !== 0 && (a < 0.0001 || a >= 1e12)
+      ? a.toExponential(4)
+      : new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 4 }).format(a);
+    return (v < 0 ? "−" : "") + s + "%";
+  }
+  function showMessage(id, message) {
+    var el = $(id);
+    el.textContent = message || "";
+    el.hidden = !message;
+  }
+
+  function update(showErrors) {
+    var custom = $("frequency").value === "custom";
+    $("custom-field").hidden = !custom;
+    $("custom").disabled = !custom;
+
+    var input = { frequency: $("frequency").value };
+    fields.forEach(function (name) {
+      var el = $(name);
+      input[name] = el.validity.badInput ? NaN : el.value;
+    });
+    var r = calculate(input);
+    var empty = ["principal", "apr", "years"].every(function (name) { return $(name).value.trim() === ""; });
+
+    fields.forEach(function (name) {
+      var message = (showErrors && !empty) ? (r.errors[name] || "") : "";
+      showMessage(name + "-error", message);
+      $(name).setAttribute("aria-invalid", message ? "true" : "false");
+    });
+    var general = "";
+    if (!r.ok && showErrors && !empty) general = r.generalError || r.errors.frequency || "Please correct the highlighted inputs.";
+    showMessage("form-status", general);
+    $("results").hidden = !r.ok;
+    $("invalid-results").hidden = r.ok;
+    if (!r.ok) {
+      $("invalid-results").textContent = empty
+        ? "Enter a principal, APR and staking period to see results."
+        : "Results are hidden until all inputs are valid.";
+      return;
+    }
+    $("out-apy").textContent = pct(r.apyPct);
+    $("out-apy-note").textContent = pct(r.aprPct) + " APR compounded " + r.n + (r.n === 1 ? " time" : " times") + " per year";
+    $("out-final").textContent = amount(r.finalBalance);
+    $("out-rewards").textContent = amount(r.rewards);
+    $("out-monthly-rate").textContent = pct(r.monthlyRatePct);
+    $("out-monthly-avg").textContent = amount(r.monthlyAvg);
+    $("out-simple-final").textContent = amount(r.simpleFinal);
+    $("out-simple-rewards").textContent = amount(r.simpleRewards);
+    $("out-gain").textContent = amount(r.gain);
+  }
+
+  form.addEventListener("input", function () { update(true); });
+  form.addEventListener("change", function () { update(true); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); update(true); });
+  form.addEventListener("reset", function () { setTimeout(function () { update(false); }, 0); });
+  update(false);
+})();
+</script>
+<script src="/assets/tools-lab-share.js" defer></script>
+<script defer>
+window.addEventListener("DOMContentLoaded", function(){
+  if (!window.ToolsLabShare) return;
+  ToolsLabShare.init({
+  fields: [
+    {n:'principal', id:'principal', min:0}, {n:'apr', id:'apr', min:0},
+    {n:'frequency', id:'frequency', t:'enum', v:['365','52','12','1','custom']},
+    {n:'custom', id:'custom', min:1}, {n:'years', id:'years', min:0}
+  ],
+  mount: '#calc-form .actions, #calc-form'
+  });
+});
+</script>
+<script src="/assets/monetize.js" defer></script>
+</body>
+</html>
