@@ -1,0 +1,22 @@
+# Crypto Tools Lab
+
+> Free, private, client-side crypto calculators. No sign-up, no tracking, no wallet connection. Informational and mathematical tools only — not financial, investment, or trading advice.
+
+## Tools
+- [Crypto PnL & Fee Calculator](https://bs-crypto-tools.netlify.app/pnl-calculator/): Gross and net PnL, maker/taker fees, breakeven, margin ROI, estimated liquidation price, PNG trade card.
+- [Position Size & Risk/Reward](https://bs-crypto-tools.netlify.app/position-size-calculator/): Position size from account balance and exact risk percentage.
+- [DCA & Average Entry](https://bs-crypto-tools.netlify.app/dca-calculator/): Weighted average entry, total invested, breakeven target.
+- [Live BTC & ETH Fee Calculator](https://bs-crypto-tools.netlify.app/gas-fee-calculator/): Live Bitcoin sat/vB and Ethereum Gwei converted to USD transfer costs.
+- [Token FDV & Unlock Dilution](https://bs-crypto-tools.netlify.app/fdv-dilution-calculator/): Market cap, FDV ratio, locked supply overhang, diluted prices.
+- [Liquidation Price & Funding Cost](https://bs-crypto-tools.netlify.app/liquidation-funding-calculator/): Simplified isolated/cross perpetual liquidation and funding estimate.
+- [Wallet & Tx Quick Explorer](https://bs-crypto-tools.netlify.app/wallet-tx-explorer/): Identify address/hash format and open a free public explorer.
+- [2027 Crypto Macro Calendar](https://bs-crypto-tools.netlify.app/macro-calendar-2027/): Official 2027 FOMC, CPI, employment and PCE dates in local time.
+- [Token Red-Flag Checklist](https://bs-crypto-tools.netlify.app/token-red-flag-checklist/): 18 due-diligence questions scored Low/Medium/High risk.
+
+## Guides
+- [Guides index](https://bs-crypto-tools.netlify.app/guides/)
+- [Crypto gas and network fees](https://bs-crypto-tools.netlify.app/guides/crypto-gas-network-fees/)
+- [DCA vs lump sum](https://bs-crypto-tools.netlify.app/guides/dca-vs-lump-sum/)
+- [FDV vs market cap and token unlocks](https://bs-crypto-tools.netlify.app/guides/fdv-vs-market-cap-token-unlocks/)
+- [How to spot a crypto scam token](https://bs-crypto-tools.netlify.app/guides/how-to-spot-a-crypto-scam-token/)
+- [Position sizing and risk per trade](https://bs-crypto-tools.netlify.app/guides/position-sizing-risk-per-trade/)
