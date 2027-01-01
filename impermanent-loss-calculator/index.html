@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impermanent Loss Calculator | Crypto Tools Lab</title>
+  <meta name="description" content="Calculate impermanent loss for a 50/50 liquidity pool, compare LP value with holding, and find the fees needed to break even. Free, private and client-side.">
+  <link rel="canonical" href="https://bs-crypto-tools.netlify.app/impermanent-loss-calculator/">
+  <meta property="og:site_name" content="Crypto Tools Lab">
+  <meta property="og:title" content="Impermanent Loss Calculator | Crypto Tools Lab">
+  <meta property="og:description" content="Calculate impermanent loss for a 50/50 liquidity pool, compare LP value with holding, and find the fees needed to break even. Free, private and client-side.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bs-crypto-tools.netlify.app/impermanent-loss-calculator/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta property="og:image" content="https://bs-crypto-tools.netlify.app/assets/pin-share.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="1500">
+  <meta property="og:image:alt" content="Crypto Tools Lab, free crypto calculators (portrait)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Impermanent Loss Calculator | Crypto Tools Lab">
+  <meta name="twitter:description" content="Calculate impermanent loss for a 50/50 liquidity pool, compare LP value with holding, and find the fees needed to break even. Free, private and client-side.">
+  <meta name="twitter:image" content="https://bs-crypto-tools.netlify.app/assets/og-share.jpg">
+  <meta name="twitter:image:alt" content="Crypto Tools Lab, free crypto calculators">
+  <meta name="twitter:site" content="@CryptoToolsLab">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://bs-crypto-tools.netlify.app/impermanent-loss-calculator/#app",
+      "name": "Impermanent Loss Calculator",
+      "url": "https://bs-crypto-tools.netlify.app/impermanent-loss-calculator/",
+      "description": "Calculate impermanent loss for a 50/50 liquidity pool, compare LP value with holding, and find the fees needed to break even. Free, private and client-side.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isPartOf": { "@id": "https://bs-crypto-tools.netlify.app/#website" },
+      "publisher": { "@id": "https://bs-crypto-tools.netlify.app/#org" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Crypto Tools Lab", "item": "https://bs-crypto-tools.netlify.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Impermanent Loss Calculator", "item": "https://bs-crypto-tools.netlify.app/impermanent-loss-calculator/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What does a price ratio change of +100% mean?", "acceptedAnswer": { "@type": "Answer", "text": "It means one token has doubled in price relative to the other token in the pair, so the price ratio r is 2. In a 50/50 pool that gives impermanent loss of about -5.72% versus holding." } },
+        { "@type": "Question", "name": "Is impermanent loss the same as losing money overall?", "acceptedAnswer": { "@type": "Answer", "text": "No. Impermanent loss compares the LP position with simply holding the original tokens. The LP position can still be worth more than the deposit while still trailing the hold value." } },
+        { "@type": "Question", "name": "How much in fees do I need to break even?", "acceptedAnswer": { "@type": "Answer", "text": "Fees need to cover the dollar gap between the hold value and the LP value before fees. This calculator shows that amount as the break-even fee needed." } },
+        { "@type": "Question", "name": "Does this calculator cover concentrated liquidity or weighted pools?", "acceptedAnswer": { "@type": "Answer", "text": "No. It models a classic 50/50 constant-product pool only. Concentrated liquidity, weighted pools, stable-swap curves and single-sided deposits behave differently." } }
+      ]
+    }
+  ]
+}
+  </script>
+<style>
+:root {
+  --bg: #0b0f17; --bg-card: #121826; --bg-elev: #182133;
+  --border: #243047; --border-hi: #334566;
+  --text: #eef2f8; --muted: #93a3bc;
+  --accent: #06b6d4; --accent-hi: #22d3ee;
+  --green: #10b981; --green-bg: rgba(16, 185, 129, 0.12);
+  --red: #ef4444; --red-bg: rgba(239, 68, 68, 0.12);
+  --amber: #f59e0b; --amber-bg: rgba(245, 158, 11, 0.12);
+  --radius: 12px;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html, body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.55; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { position: sticky; top: 0; z-index: 50; background: rgba(11, 15, 23, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--text); }
+.brand:hover { text-decoration: none; }
+.brand-badge { background: linear-gradient(135deg, #06b6d4, #10b981); color: #061018; font-size: 0.78rem; font-weight: 800; padding: 4px 8px; border-radius: 7px; letter-spacing: 0.04em; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav a { color: var(--muted); font-size: 0.88rem; font-weight: 500; padding: 7px 11px; border-radius: 8px; }
+.nav a:hover { background: var(--bg-elev); color: var(--text); text-decoration: none; }
+.nav a.active, .nav a[aria-current="page"] { background: var(--bg-elev); color: var(--accent-hi); }
+.container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 40px; }
+.hero { margin-bottom: 26px; }
+.hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+.hero p { color: var(--muted); max-width: 760px; font-size: 0.98rem; }
+.tool-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--accent-hi); background: rgba(6, 182, 212, 0.13); border: 1px solid rgba(34, 211, 238, 0.3); padding: 3px 8px; border-radius: 7px; margin-bottom: 12px; font-family: var(--mono); }
+.grid-2 { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 20px; align-items: start; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; min-width: 0; }
+.card h2 { font-size: 1.08rem; font-weight: 700; margin-bottom: 14px; }
+.card h3 { font-size: 0.96rem; font-weight: 700; margin: 20px 0 8px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin-bottom: 2px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+input[type="number"], select { width: 100%; min-width: 0; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; color: var(--text); font-family: var(--mono); font-size: 0.96rem; padding: 10px 12px; outline: none; transition: border-color 0.15s; }
+select { font-family: var(--font); }
+input:focus, select:focus { border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
+[aria-invalid="true"] { border-color: var(--red) !important; }
+.hint, .error, .warning { font-size: 0.78rem; line-height: 1.4; }
+.hint { color: var(--muted); }
+.error { color: #f87171; background: var(--red-bg); padding: 5px 8px; border-radius: 6px; }
+.warning { color: var(--amber); background: var(--amber-bg); padding: 5px 8px; border-radius: 6px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font); font-size: 0.88rem; font-weight: 700; padding: 10px 16px; border-radius: 9px; border: 1px solid transparent; cursor: pointer; }
+.btn-primary { background: linear-gradient(135deg, #06b6d4, #10b981); color: #061018; }
+.btn-primary:hover { opacity: 0.92; }
+.btn-secondary { background: var(--bg-elev); border-color: var(--border); color: var(--text); }
+.btn-secondary:hover { border-color: var(--border-hi); }
+.stat-hero { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+.stat-hero .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-hero .v { font-family: var(--mono); font-size: 1.68rem; font-weight: 800; margin-top: 4px; overflow-wrap: anywhere; }
+.stat-list { display: flex; flex-direction: column; gap: 10px; }
+.stat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg-elev); border-radius: 8px; border: 1px solid rgba(36, 48, 71, 0.75); gap: 12px; }
+.stat-row .k { font-size: 0.85rem; color: var(--muted); }
+.stat-row .v { font-family: var(--mono); font-size: 0.92rem; font-weight: 700; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.divider { margin-top: 6px; }
+.pos { color: var(--green); }
+.neg { color: #f87171; }
+.neu { color: var(--text); }
+.note { font-size: 0.81rem; color: var(--muted); margin-top: 12px; }
+#form-status { margin-bottom: 12px; }
+.section { margin-top: 20px; }
+.section p, .section li { color: #c5cfde; font-size: 0.9rem; }
+.section p + p { margin-top: 8px; }
+.section ul { padding-left: 20px; margin-top: 6px; }
+.section li + li { margin-top: 6px; }
+.formula { display: block; font-family: var(--mono); font-size: 0.82rem; color: var(--text); background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0; line-height: 1.7; }
+.table-wrap { overflow-x: auto; margin-top: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 420px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+td { font-family: var(--mono); color: #c5cfde; }
+.disclaimer-box { margin-top: 20px; border: 1px solid rgba(245, 158, 11, 0.4); background: var(--amber-bg); border-radius: var(--radius); padding: 16px 20px; font-size: 0.9rem; }
+.disclaimer-box p + p { margin-top: 6px; }
+.footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .field-grid { grid-template-columns: 1fr; }
+  .container { padding: 20px 14px 32px; }
+  .card { padding: 16px; }
+  .topbar-inner { padding: 10px 14px; gap: 4px; }
+  .nav a { padding: 5px 8px; }
+  input[type="number"], select { font-size: 16px; }
+  .stat-hero .v { font-size: 1.4rem; }
+}
+.site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+.site-footer .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 10px; }
+.site-footer .footer-nav a { color: var(--muted); font-size: 0.85rem; padding: 8px 10px; border-radius: 8px; display: inline-flex; align-items: center; min-height: 36px; }
+.site-footer .footer-nav a:hover { color: var(--text); background: var(--bg-elev); text-decoration: none; }
+.site-footer .footer-nav a[aria-current="page"] { color: var(--accent-hi); }
+.site-footer .footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--muted); }
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-badge">BS</span>
+      <span>Crypto Tools Lab</span>
+    </a>
+    <nav class="nav" aria-label="Primary"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/impermanent-loss-calculator/" class="active" aria-current="page">Impermanent Loss</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <span class="tool-tag">FREE · CLIENT-SIDE · 50/50 POOL</span>
+    <h1>Impermanent Loss Calculator</h1>
+    <p>Work out how far a 50/50 liquidity-pool position trails simply holding the same tokens, and how much in fees you need to close that gap. All calculations run in your browser; nothing you enter leaves this page.</p>
+  </section>
+
+  <div class="grid-2" id="calculator">
+    <section class="card" aria-labelledby="input-heading">
+      <h2 id="input-heading">Pool inputs</h2>
+      <form id="calc-form" novalidate autocomplete="off">
+        <div id="form-status" class="error" role="alert" hidden></div>
+        <div class="field-grid">
+          <div class="field full">
+            <label for="mode">How do you want to enter the price move?</label>
+            <select id="mode" name="mode">
+              <option value="change" selected>Price ratio change (%)</option>
+              <option value="prices">Initial and final price</option>
+            </select>
+            <span class="hint">The ratio is one token priced in terms of the other. If token A doubles against token B, the change is +100%, whichever token you call A.</span>
+          </div>
+          <div class="field full" id="change-field">
+            <label for="change">Price ratio change (%)</label>
+            <input id="change" name="change" type="number" inputmode="decimal" step="any" required aria-describedby="change-hint change-error">
+            <span class="hint" id="change-hint">Use a negative value for a fall: −50 means the ratio halved. Must be greater than −100.</span>
+            <span class="error" id="change-error" hidden></span>
+          </div>
+          <div class="field" id="initial-field" hidden>
+            <label for="initial">Initial price of A in B</label>
+            <input id="initial" name="initial" type="number" inputmode="decimal" min="0" step="any" aria-describedby="initial-error" disabled>
+            <span class="error" id="initial-error" hidden></span>
+          </div>
+          <div class="field" id="final-field" hidden>
+            <label for="final">Final price of A in B</label>
+            <input id="final" name="final" type="number" inputmode="decimal" min="0" step="any" aria-describedby="final-hint final-error" disabled>
+            <span class="hint" id="final-hint">Both prices in the same unit, for example USD if B is a stablecoin.</span>
+            <span class="error" id="final-error" hidden></span>
+          </div>
+          <div class="field">
+            <label for="pool">Pool type</label>
+            <select id="pool" name="pool">
+              <option value="50-50" selected>50/50 constant-product</option>
+            </select>
+            <span class="hint">Weighted and concentrated pools are not modelled here.</span>
+          </div>
+          <div class="field">
+            <label for="deposit">Deposit value (USD)</label>
+            <input id="deposit" name="deposit" type="number" inputmode="decimal" min="0" step="any" required aria-describedby="deposit-hint deposit-error">
+            <span class="hint" id="deposit-hint">Total value deposited, split equally between the two tokens.</span>
+            <span class="error" id="deposit-error" hidden></span>
+          </div>
+          <div class="field full">
+            <label for="fees">Fees earned (USD) — optional</label>
+            <input id="fees" name="fees" type="number" inputmode="decimal" min="0" step="any" aria-describedby="fees-hint fees-error">
+            <span class="hint" id="fees-hint">Trading fees and rewards you have actually earned, valued in USD. Leave blank to use 0.</span>
+            <span class="error" id="fees-error" hidden></span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Calculate</button>
+          <button class="btn btn-secondary" type="reset">Clear</button>
+        </div>
+        <noscript><p class="warning">Enable JavaScript to use this calculator.</p></noscript>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="result-heading">
+      <h2 id="result-heading">Estimated results</h2>
+      <div id="results-live" aria-live="polite" aria-atomic="false">
+        <p id="invalid-results" class="note">Enter a price move and a deposit value to see the result.</p>
+        <div id="results" hidden>
+          <div class="stat-hero">
+            <div class="k">Impermanent loss vs holding</div>
+            <div class="v neu" id="out-il-pct">—</div>
+            <div class="note" id="out-ratio">—</div>
+          </div>
+          <div class="stat-list">
+            <div class="stat-row"><span class="k">Impermanent loss (USD)</span><span class="v" id="out-il-usd">—</span></div>
+            <div class="stat-row divider"><span class="k">Value if you had held (HODL)</span><span class="v" id="out-hodl">—</span></div>
+            <div class="stat-row"><span class="k">LP value before fees</span><span class="v" id="out-lp">—</span></div>
+            <div class="stat-row"><span class="k">LP value plus fees earned</span><span class="v" id="out-lp-fees">—</span></div>
+            <div class="stat-row divider"><span class="k">Net vs holding, after fees (USD)</span><span class="v" id="out-net">—</span></div>
+            <div class="stat-row"><span class="k">Net vs holding, after fees (%)</span><span class="v" id="out-net-pct">—</span></div>
+            <div class="stat-row divider"><span class="k">Break-even fee needed (total)</span><span class="v" id="out-breakeven">—</span></div>
+            <div class="stat-row"><span class="k" id="out-remaining-label">Fees still needed</span><span class="v" id="out-remaining">—</span></div>
+          </div>
+          <p class="note" id="out-verdict"></p>
+        </div>
+      </div>
+      <p class="note">Dollar values treat token B as the reference asset whose own price stays unchanged — exact for a stablecoin pair, an approximation otherwise. The IL percentage itself depends only on the price ratio.</p>
+    </section>
+  </div>
+
+  <section class="card section" id="how-it-works" aria-labelledby="how-heading">
+    <h2 id="how-heading">How it works</h2>
+    <p>A classic 50/50 pool keeps the two sides equal in value. When one token rises against the other, arbitrageurs buy the cheap side from the pool until the values balance again, so you end up holding more of the token that fell and less of the one that rose. Impermanent loss is the shortfall against having kept the original tokens untouched.</p>
+    <h3>Formula and method</h3>
+    <code class="formula">r = final price ratio ÷ initial price ratio
+    (= 1 + change% ÷ 100, or final price ÷ initial price)
+
+IL = 2 × sqrt(r) ÷ (1 + r) − 1
+
+HODL value      = deposit × (1 + r) ÷ 2
+LP value        = deposit × sqrt(r)   [= HODL × (1 + IL)]
+IL in USD       = LP value − HODL value
+Break-even fee  = HODL value − LP value
+Net after fees  = LP value + fees earned − HODL value</code>
+    <ul>
+      <li>The deposit is assumed to start split equally by value, with no later deposits, withdrawals, gas costs, slippage or price impact.</li>
+      <li>Dollar values assume token B (the reference side) keeps its price, so the hold value moves only with token A. If both tokens move in dollar terms, the IL percentage still holds, but the dollar figures scale with B.</li>
+      <li>Fees are added as a simple dollar amount. In a real pool, fees compound inside the position and change its token mix slightly; this model ignores that second-order effect.</li>
+      <li>IL is zero only when the ratio returns to where it started. It is symmetric: a ratio that doubles (r = 2) and one that halves (r = 0.5) give the same IL percentage, but different dollar amounts because the hold value differs.</li>
+    </ul>
+    <h3>Reference points</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Price ratio change</th><th scope="col">Ratio r</th><th scope="col">Impermanent loss</th></tr></thead>
+        <tbody>
+          <tr><td>+25%</td><td>1.25</td><td>−0.62%</td></tr>
+          <tr><td>+50%</td><td>1.50</td><td>−2.02%</td></tr>
+          <tr><td>+100%</td><td>2.00</td><td>−5.72%</td></tr>
+          <tr><td>−50%</td><td>0.50</td><td>−5.72%</td></tr>
+          <tr><td>+300%</td><td>4.00</td><td>−20.00%</td></tr>
+          <tr><td>+900%</td><td>10.00</td><td>−42.50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">New to the idea? Read the plain-language guide: <a href="/guides/impermanent-loss-explained/">Impermanent loss explained</a>.</p>
+  </section>
+
+  <section class="card section" id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently asked questions</h2>
+    <h3>What does a price ratio change of +100% mean?</h3>
+    <p>One token has doubled in price relative to the other, so r = 2. In a 50/50 pool that is about −5.72% versus holding, before fees.</p>
+    <h3>Is impermanent loss the same as losing money overall?</h3>
+    <p>No. It is measured against holding, not against your deposit. If token A doubles, a $1,000 deposit becomes about $1,414 in the pool versus $1,500 held — you are up on the deposit and still behind holding.</p>
+    <h3>How much in fees do I need to break even?</h3>
+    <p>Enough to cover the dollar gap between the hold value and the LP value before fees. The calculator shows that total, and how much is still missing after the fees you entered.</p>
+    <h3>Why is it called impermanent?</h3>
+    <p>Because the shortfall shrinks if the price ratio moves back toward your entry ratio, and disappears if it fully returns. If you withdraw while the ratio is away from entry, the shortfall becomes permanent.</p>
+    <h3>Does this cover concentrated liquidity or weighted pools?</h3>
+    <p>No. It models a classic 50/50 constant-product pool only. Concentrated ranges, weighted pools, stable-swap curves and single-sided deposits all behave differently.</p>
+  </section>
+
+  <section class="disclaimer-box" id="disclaimer" aria-label="Disclaimer">
+    <p><strong>Educational, not financial advice.</strong></p>
+    <p>Real pool results also depend on trading volume, fee tier, gas, slippage, token rewards and smart-contract risk. This tool estimates one effect in isolation and does not recommend any pool or token.</p>
+  </section>
+
+  <footer class="footer">
+    <span>Informational &amp; mathematical tools only — not financial, investment, or trading advice.</span>
+    <span>Crypto Tools Lab · All calculations stay in your browser.</span>
+  </footer>
+
+<div id="bs-native-sponsor" data-slot="impermanent-loss-calculator"></div>
+<footer class="site-footer" aria-label="Site footer">
+  <nav class="footer-nav" aria-label="All tools"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/impermanent-loss-calculator/" aria-current="page">Impermanent Loss</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
+  <div class="footer-note"><span>Crypto Tools Lab &middot; Informational &amp; mathematical tools only, not financial, investment, or trading advice.</span><span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span></div>
+</footer>
+</main>
+<script>
+/* CALC_START */
+function parseNumber(raw) {
+  if (typeof raw === "number") return raw;
+  if (raw === null || raw === undefined) return NaN;
+  var s = String(raw).trim();
+  if (s === "") return NaN;
+  return Number(s);
+}
+
+function calculate(input) {
+  var errors = {};
+  var mode = input.mode;
+  if (mode !== "change" && mode !== "prices") errors.mode = "Choose how to enter the price move.";
+  if (input.pool !== undefined && input.pool !== "50-50") errors.pool = "Only the 50/50 pool is modelled here.";
+
+  var deposit = parseNumber(input.deposit);
+  var feesRaw = input.fees;
+  var fees = (feesRaw === "" || feesRaw === null || feesRaw === undefined ||
+    (typeof feesRaw === "string" && feesRaw.trim() === "")) ? 0 : parseNumber(feesRaw);
+
+  var r = NaN;
+  if (mode === "change") {
+    var change = parseNumber(input.change);
+    if (!Number.isFinite(change) || change <= -100) {
+      errors.change = "Enter a change greater than −100%. A ratio cannot fall to zero or below.";
+    } else {
+      r = 1 + change / 100;
+    }
+  } else if (mode === "prices") {
+    var initial = parseNumber(input.initial);
+    var final = parseNumber(input.final);
+    if (!Number.isFinite(initial) || initial <= 0) errors.initial = "Enter an initial price greater than 0.";
+    if (!Number.isFinite(final) || final <= 0) errors.final = "Enter a final price greater than 0.";
+    if (!errors.initial && !errors.final) r = final / initial;
+  }
+
+  if (!Number.isFinite(deposit) || deposit <= 0) errors.deposit = "Enter a deposit value greater than 0.";
+  if (!Number.isFinite(fees) || fees < 0) errors.fees = "Enter fees earned of 0 or more, or leave the field blank.";
+
+  if (Object.keys(errors).length) return { ok: false, errors: errors };
+
+  var sqrtR = Math.sqrt(r);
+  var il = 2 * sqrtR / (1 + r) - 1;
+  var hodl = deposit * (1 + r) / 2;
+  var lp = deposit * sqrtR;
+  var ilUsd = lp - hodl;
+  var breakEvenFee = hodl - lp;
+  var lpPlusFees = lp + fees;
+  var net = lpPlusFees - hodl;
+  var netPct = hodl > 0 ? net / hodl * 100 : NaN;
+
+  var values = [r, il, hodl, lp, ilUsd, breakEvenFee, lpPlusFees, net, netPct];
+  if (!(r > 0) || !values.every(Number.isFinite)) {
+    return { ok: false, errors: {}, generalError: "These inputs produce values outside the calculable range. Use less extreme values." };
+  }
+
+  return {
+    ok: true,
+    errors: errors,
+    mode: mode,
+    r: r,
+    changePct: (r - 1) * 100,
+    ilPct: il * 100,
+    ilUsd: ilUsd,
+    deposit: deposit,
+    fees: fees,
+    hodl: hodl,
+    lp: lp,
+    lpPlusFees: lpPlusFees,
+    net: net,
+    netPct: netPct,
+    breakEvenFee: breakEvenFee,
+    remainingFee: breakEvenFee - fees
+  };
+}
+/* CALC_END */
+
+(function () {
+  "use strict";
+  var form = document.getElementById("calc-form");
+  var fields = ["change", "initial", "final", "deposit", "fees"];
+
+  function $(id) { return document.getElementById(id); }
+
+  function money(n) {
+    var a = Math.abs(n);
+    var small = a > 0 && a < 0.01;
+    var opts = small
+      ? { style: "currency", currency: "USD", maximumSignificantDigits: 4 }
+      : (a >= 1e15
+        ? { notation: "scientific", maximumSignificantDigits: 6 }
+        : { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var s = new Intl.NumberFormat("en-US", opts).format(a);
+    if (a >= 1e15) s = "$" + s;
+    return (n < 0 ? "−" : "") + s;
+  }
+
+  function num(n, digits) {
+    var a = Math.abs(n);
+    if (a !== 0 && (a < 0.000001 || a >= 1e15)) return n.toExponential(4).replace("-", "−");
+    var s = new Intl.NumberFormat("en-US", { maximumFractionDigits: digits === undefined ? 4 : digits }).format(a);
+    return (n < 0 && s !== "0" ? "−" : "") + s;
+  }
+
+  function signedPct(n) {
+    if (n === 0) return "0%";
+    return (n > 0 ? "+" : "−") + num(Math.abs(n), 2) + "%";
+  }
+
+  function setColour(id, n) {
+    $(id).className = "v " + (n > 0 ? "pos" : n < 0 ? "neg" : "neu");
+  }
+
+  function showMessage(id, message) {
+    var el = $(id);
+    el.textContent = message || "";
+    el.hidden = !message;
+  }
+
+  function anyInput() {
+    return fields.some(function (name) { return $(name).value.trim() !== ""; });
+  }
+
+  function update() {
+    var mode = $("mode").value;
+    var prices = mode === "prices";
+    $("change-field").hidden = prices;
+    $("change").disabled = prices;
+    $("initial-field").hidden = !prices;
+    $("final-field").hidden = !prices;
+    $("initial").disabled = !prices;
+    $("final").disabled = !prices;
+
+    var input = { mode: mode, pool: $("pool").value };
+    fields.forEach(function (name) {
+      var el = $(name);
+      input[name] = el.validity.badInput ? NaN : el.value;
+    });
+
+    var started = anyInput();
+    var r = calculate(input);
+    fields.forEach(function (name) {
+      var message = started ? (r.errors[name] || "") : "";
+      showMessage(name + "-error", message);
+      $(name).setAttribute("aria-invalid", message ? "true" : "false");
+    });
+
+    var hasErrors = !r.ok;
+    var general = r.generalError || r.errors.mode || r.errors.pool || "";
+    if (hasErrors && started && !general) general = "Please correct the highlighted inputs.";
+    showMessage("form-status", started ? general : "");
+    $("results").hidden = hasErrors;
+    $("invalid-results").hidden = !hasErrors;
+    $("invalid-results").textContent = started
+      ? "Results are hidden until all inputs are valid."
+      : "Enter a price move and a deposit value to see the result.";
+    if (hasErrors) return;
+
+    $("out-il-pct").textContent = signedPct(r.ilPct);
+    $("out-il-pct").className = "v " + (r.ilPct < 0 ? "neg" : "neu");
+    $("out-ratio").textContent = "Price ratio r = " + num(r.r, 6) +
+      " (" + signedPct(r.changePct) + " versus entry), 50/50 pool";
+    $("out-il-usd").textContent = money(r.ilUsd);
+    setColour("out-il-usd", r.ilUsd);
+    $("out-hodl").textContent = money(r.hodl);
+    $("out-lp").textContent = money(r.lp);
+    $("out-lp-fees").textContent = money(r.lpPlusFees);
+    $("out-net").textContent = money(r.net);
+    setColour("out-net", r.net);
+    $("out-net-pct").textContent = signedPct(r.netPct);
+    setColour("out-net-pct", r.netPct);
+    $("out-breakeven").textContent = money(r.breakEvenFee);
+    if (r.remainingFee > 0) {
+      $("out-remaining-label").textContent = "Fees still needed";
+      $("out-remaining").textContent = money(r.remainingFee);
+      setColour("out-remaining", -1);
+    } else {
+      $("out-remaining-label").textContent = "Fee surplus above break-even";
+      $("out-remaining").textContent = money(-r.remainingFee);
+      setColour("out-remaining", r.remainingFee < 0 ? 1 : 0);
+    }
+
+    var verdict;
+    if (r.breakEvenFee === 0) {
+      verdict = "The price ratio is unchanged, so there is no impermanent loss and any fees are pure gain versus holding.";
+    } else if (r.net >= 0) {
+      verdict = "Fees of " + money(r.fees) + " cover the " + money(r.breakEvenFee) +
+        " shortfall, so the LP position is ahead of holding by " + money(r.net) + " under these inputs.";
+    } else {
+      verdict = "Fees of " + money(r.fees) + " do not yet cover the " + money(r.breakEvenFee) +
+        " shortfall. Another " + money(r.remainingFee) + " in fees is needed to match holding.";
+    }
+    $("out-verdict").textContent = verdict;
+  }
+
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    update();
+  });
+  form.addEventListener("reset", function () {
+    setTimeout(update, 0);
+  });
+  update();
+})();
+</script>
+<script src="/assets/tools-lab-share.js" defer></script>
+<script defer>
+window.addEventListener("DOMContentLoaded", function(){
+  if (!window.ToolsLabShare) return;
+  ToolsLabShare.init({
+  fields: [
+    {n:'mode', id:'mode', t:'enum', v:['change','prices']},
+    {n:'change', id:'change'}, {n:'initial', id:'initial', min:0}, {n:'final', id:'final', min:0},
+    {n:'pool', id:'pool', t:'enum', v:['50-50']},
+    {n:'deposit', id:'deposit', min:0}, {n:'fees', id:'fees', min:0}
+  ],
+  mount: '#calc-form .actions, #calc-form'
+  });
+});
+</script>
+<script src="/assets/monetize.js" defer></script>
+</body>
+</html>
