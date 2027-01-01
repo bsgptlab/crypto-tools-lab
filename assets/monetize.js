@@ -52,7 +52,7 @@
       kind: "sponsor",
       badge: "DIRECT CRYPTO SPONSOR",
       title: "Sponsor Crypto Tools Lab — Direct On-Chain Placement",
-      description: "Reach self-custody and active crypto traders across 5 client-side calculators with zero popups, zero ad trackers, and direct crypto settlement.",
+      description: "Reach self-custody and active crypto traders across 11 free client-side tools with zero popups, zero ad trackers, and direct crypto settlement.",
       fallbackCtaLabel: "Book Sponsor Slot",
       fallbackCtaUrl: PARTNER_CONFIG.sponsor_cta
     },
@@ -103,7 +103,14 @@
       activeDesc: "Non-custodial swap partner for cross-chain and on-chain execution. Always check liquidity depth and unlock schedules first.",
       fallbackCtaLabel: "Sponsor FDV Slot (Crypto)",
       fallbackCtaUrl: "mailto:" + PARTNER_CONFIG.sponsorEmail + "?subject=" + encodeURIComponent("Sponsor FDV Calculator Slot (Direct Crypto)")
-    }
+    },
+    "liquidation": { kind: "perps", badge: "PERP EXECUTION PARTNER", title: "Know Your Liquidation Price Before You Enter?", description: "High-intent placement for non-custodial perpetual DEXs and fee-rebate partners, beside liquidation and funding math.", activeTitle: "Trade With Your Liquidation Price in View", activeDesc: "Verified non-custodial perpetual execution partner. Always verify funding rates and liquidation price before entering.", fallbackCtaLabel: "Sponsor Liquidation Slot (Crypto)", fallbackCtaUrl: "mailto:" + PARTNER_CONFIG.sponsorEmail + "?subject=" + encodeURIComponent("Sponsor Liquidation Calculator Slot (Direct Crypto)") },
+    "explorer": { kind: "sponsor", badge: "WALLET / EXPLORER PARTNER", title: "Checking a Wallet or Transaction?", description: "Clean static placement for self-custody wallets and block-explorer tools. Zero popups, direct crypto settlement.", fallbackCtaLabel: "Sponsor Explorer Slot (Crypto)", fallbackCtaUrl: "mailto:" + PARTNER_CONFIG.sponsorEmail + "?subject=" + encodeURIComponent("Sponsor Wallet Explorer Slot (Direct Crypto)") },
+    "calendar": { kind: "sponsor", badge: "DIRECT SPONSOR — MACRO CALENDAR", title: "Traders Plan Around These Dates", description: "Weekly direct crypto sponsor slot beside verified 2027 FOMC, CPI, jobs and PCE dates.", fallbackCtaLabel: "Sponsor Calendar Slot (Crypto)", fallbackCtaUrl: "mailto:" + PARTNER_CONFIG.sponsorEmail + "?subject=" + encodeURIComponent("Sponsor Macro Calendar Slot (Direct Crypto)") },
+    "redflag": { kind: "sponsor", badge: "SECURITY / DUE-DILIGENCE PARTNER", title: "Checking a Token Before You Buy?", description: "Placement for token-security, audit and due-diligence tools beside an 18-question red-flag checklist.", fallbackCtaLabel: "Sponsor Checklist Slot (Crypto)", fallbackCtaUrl: "mailto:" + PARTNER_CONFIG.sponsorEmail + "?subject=" + encodeURIComponent("Sponsor Red-Flag Checklist Slot (Direct Crypto)") },
+    "impermanent-loss-calculator": { kind: "swap", badge: "DEX / LP PARTNER", title: "Providing Liquidity? Check the Break-Even Fees First", description: "Ideal placement for DEX and liquidity-pool partners beside impermanent-loss math.", activeTitle: "Swap or Provide Liquidity Non-Custodially", activeDesc: "Direct wallet-to-wallet swap partner with no account custody. Always verify pool fees and price range first.", fallbackCtaLabel: "Sponsor IL Slot (Crypto)", fallbackCtaUrl: "mailto:" + PARTNER_CONFIG.sponsorEmail + "?subject=" + encodeURIComponent("Sponsor Impermanent Loss Slot (Direct Crypto)") },
+    "staking-apy-calculator": { kind: "sponsor", badge: "STAKING / YIELD PARTNER", title: "Comparing Staking Yields?", description: "Placement for staking and yield partners beside APR-to-APY conversion. Always verify lock-up and validator risk.", fallbackCtaLabel: "Sponsor Staking Slot (Crypto)", fallbackCtaUrl: "mailto:" + PARTNER_CONFIG.sponsorEmail + "?subject=" + encodeURIComponent("Sponsor Staking APY Slot (Direct Crypto)") },
+    "arena": { kind: "sponsor", badge: "DIRECT CRYPTO SPONSOR", title: "Sponsor Crypto Tools Lab — Direct On-Chain Placement", description: "Reach crypto traders and players across 11 free client-side tools and a free browser arena. Zero popups, direct crypto settlement.", fallbackCtaLabel: "Book Sponsor Slot", fallbackCtaUrl: PARTNER_CONFIG.sponsor_cta }
   };
 
   function injectStyles() {
