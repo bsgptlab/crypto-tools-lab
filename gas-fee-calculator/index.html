@@ -351,7 +351,7 @@ input[type="number"], input[type="text"] { font-size: 16px; }
         <button type="button" class="btn btn-primary" id="applyFallbackBtn">Load Example Baseline</button>
         <button type="button" class="btn btn-secondary" id="resetBtn">Clear Inputs</button>
       </div>
-      <p class="note">Public data sources: <code>mempool.space</code>, <code>coins.llama.fi</code>, public Ethereum RPC, and <code>api.alternative.me</code>. All math runs locally in your browser.</p>
+      <p class="note">Public data sources: BTC fees <code>mempool.space</code>, BTC/ETH prices <code>coins.llama.fi</code>, ETH gas public Ethereum RPC (<code>ethereum-rpc.publicnode.com</code>, fallback <code>cloudflare-eth.com</code>), Fear &amp; Greed <code>api.alternative.me</code>. All math runs locally in your browser.</p>
     </section>
 
     <div>
@@ -445,7 +445,7 @@ input[type="number"], input[type="text"] { font-size: 16px; }
   </div>
 </section>
 <footer class="site-footer" aria-label="Site footer">
-  <nav class="footer-nav" aria-label="All tools"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/" aria-current="page">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/guides/">Guides</a></nav>
+  <nav class="footer-nav" aria-label="All tools"><a href="/">Hub</a><a href="/pnl-calculator/">PnL &amp; Fees</a><a href="/position-size-calculator/">Position Size</a><a href="/dca-calculator/">DCA</a><a href="/gas-fee-calculator/" aria-current="page">Live Fees</a><a href="/fdv-dilution-calculator/">FDV Dilution</a><a href="/liquidation-funding-calculator/">Liquidation &amp; Funding</a><a href="/wallet-tx-explorer/">Wallet &amp; Tx Explorer</a><a href="/macro-calendar-2027/">2027 Macro Calendar</a><a href="/token-red-flag-checklist/">Red-Flag Checklist</a><a href="/impermanent-loss-calculator/">Impermanent Loss</a><a href="/staking-apy-calculator/">Staking APY</a><a href="/arena/">Arena</a><a href="/guides/">Guides</a></nav>
   <div class="footer-note"><span>Crypto Tools Lab &middot; Informational &amp; mathematical tools only, not financial, investment, or trading advice.</span><span>Contact &amp; Sponsors: <a href="mailto:bs.gpt.maus@gmail.com">bs.gpt.maus@gmail.com</a></span></div>
 </footer>
 </main>
@@ -588,18 +588,22 @@ input[type="number"], input[type="text"] { font-size: 16px; }
         okCount++;
       }
 
-      var nowStr = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      var feedNames = ["BTC fees (mempool.space)", "BTC/ETH prices (coins.llama.fi)", "ETH gas (public RPC)", "Fear & Greed (alternative.me)"];
+      var failed = feedNames.filter(function(_, i){ return res[i].status !== "fulfilled"; });
+      var checkedAt = new Date();
+      var utcStr = checkedAt.toISOString().replace("T", " ").slice(0, 19) + " UTC";
       if (okCount === 4) {
         dot.className = "status-dot";
-        st.textContent = "All 4 live feeds synced (" + nowStr + ")";
+        st.textContent = "All 4 live feeds synced · " + utcStr;
       } else if (okCount > 0) {
         dot.className = "status-dot loading";
-        st.textContent = okCount + "/4 live feeds synced (" + nowStr + ") — enter missing values manually.";
+        st.textContent = okCount + "/4 live feeds synced · " + utcStr + " — unavailable: " + failed.join(", ") + ". Enter missing values manually.";
       } else {
         dot.className = "status-dot offline";
-        st.textContent = "Live feeds unreachable — use manual inputs or Load Example Baseline.";
+        st.textContent = "Live feeds unreachable · " + utcStr + " — use manual inputs or Load Example Baseline.";
       }
-      document.getElementById("lastUpdated").textContent = "Last checked: " + nowStr + " (local browser time).";
+      window.__gasCheckedAt = okCount > 0 ? checkedAt.getTime() : null;
+      document.getElementById("lastUpdated").textContent = "Last checked: " + utcStr + " (your local time: " + checkedAt.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + "). Values older than 5 minutes are marked stale — refresh before broadcasting.";
       render();
     });
   }
@@ -621,6 +625,16 @@ input[type="number"], input[type="text"] { font-size: 16px; }
     ids.forEach(function(id){ el[id].value = ""; });
     render();
   });
+
+  setInterval(function(){
+    if (!window.__gasCheckedAt) return;
+    var ageMin = Math.floor((Date.now() - window.__gasCheckedAt) / 60000);
+    if (ageMin >= 5) {
+      var stEl = document.getElementById("liveStatus");
+      if (stEl && stEl.textContent.indexOf("Stale") !== 0) stEl.textContent = "Stale (" + ageMin + " min old) — refresh live data. Last: " + stEl.textContent;
+      document.getElementById("liveDot").className = "status-dot loading";
+    }
+  }, 30000);
 
   loadLive();
 })();

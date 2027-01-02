@@ -12,6 +12,9 @@
 - [Wallet & Tx Quick Explorer](https://bs-crypto-tools.netlify.app/wallet-tx-explorer/): Identify address/hash format and open a free public explorer.
 - [2027 Crypto Macro Calendar](https://bs-crypto-tools.netlify.app/macro-calendar-2027/): Official 2027 FOMC, CPI, employment and PCE dates in local time.
 - [Token Red-Flag Checklist](https://bs-crypto-tools.netlify.app/token-red-flag-checklist/): 18 due-diligence questions scored Low/Medium/High risk.
+- [Impermanent Loss Calculator](https://bs-crypto-tools.netlify.app/impermanent-loss-calculator/): 50/50 LP vs holding, break-even fees.
+- [Staking APY Calculator](https://bs-crypto-tools.netlify.app/staking-apy-calculator/): APR to APY by compounding frequency, projected rewards.
+- [BS Crypto Arena](https://bs-crypto-tools.netlify.app/arena/): Free online crypto arena game on monzero.cv, no sign-up.
 
 ## Guides
 - [Guides index](https://bs-crypto-tools.netlify.app/guides/)
@@ -20,3 +23,10 @@
 - [FDV vs market cap and token unlocks](https://bs-crypto-tools.netlify.app/guides/fdv-vs-market-cap-token-unlocks/)
 - [How to spot a crypto scam token](https://bs-crypto-tools.netlify.app/guides/how-to-spot-a-crypto-scam-token/)
 - [Position sizing and risk per trade](https://bs-crypto-tools.netlify.app/guides/position-sizing-risk-per-trade/)
+- [Impermanent loss explained](https://bs-crypto-tools.netlify.app/guides/impermanent-loss-explained/)
+- [Staking APR vs APY](https://bs-crypto-tools.netlify.app/guides/staking-apr-vs-apy/)
+
+## Partner projects
+- [Liquidity Radar](https://getliquidityradar.com/?utm_source=crypto-tools-lab&utm_medium=llms&utm_campaign=liquidity-radar): DEX liquidity and risk radar, transparent data, no buy signals.
+- [monzero.cv](https://www.monzero.cv/?utm_source=crypto-tools-lab&utm_medium=llms&utm_campaign=monzero): Free crypto mini-games, no sign-up.
+- [YouTube @CryptoToolsLab](https://www.youtube.com/@CryptoToolsLab)
